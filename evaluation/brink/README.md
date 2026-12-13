@@ -93,6 +93,32 @@ The current question-cleaning code checks that the question contains its subject
 
 Filtering subjects with internal-ID patterns such as `/na_`, `/tu_`, `/e_`, and `/gr_` before question generation is a proposed improvement described in the detailed rule README. Questions about named drugs and other medical concepts are more directly interpretable, but still require review.
 
+## Question complexity (hop count)
+
+Each retained question is backed by one or more supporting facts, listed in the `grounding` column of `val_cleaned_final.tsv` and separated by `|` before the `=>`. The number of supporting facts is the question's **hop count**: a 1-hop question is answered directly from a single stated fact, while a 2-hop question requires chaining two facts through a shared variable. This count can be derived two independent ways — counting `|`-separated facts in `grounding`, or counting antecedent triples in the `rule` column — and both agree on every row; the hop count is also constant within each `rule_index`.
+
+In the 299 retained validation questions, no mined rule chains more than two facts, so this sample has only two complexity tiers:
+
+| Hops | Rule indices | Questions | Share |
+|---:|---:|---:|---:|
+| 1 (easy) | 17 | 44 | 14.7% |
+| 2 (complex) | 98 | 255 | 85.3% |
+
+### Example questions by hop count
+
+Long internal IDs (`su_<hash>...`) are abbreviated with `…` for table readability; the full strings are in `val_cleaned_final.tsv`.
+
+| Hops | Rule index | Question | Answer | Supporting fact(s) |
+|---:|---|---|---|---|
+| 1 | Rule_0 | What class of recommendation does `mcdonagh-2023-esc-guidelines_n0096/tu_0008` have? | `ClassOfRecommendation_I` | `...tu_0008 hasLevelOfEvidence LevelOfEvidence_A` |
+| 1 | Rule_2 | What is the level of evidence for `zeppenfeld-2022-esc-guidelines-va-and-scd_n0085/na_0007`? | `LevelOfEvidence_C` | `...na_0007 hasClassOfRecommendation ClassOfRecommendation_IIa` |
+| 1 | Rule_17 | Which entity is the target of `su_66f14f76…_p0092/na_0018`? | `su_66f14f76…_p0092/e_0069` | `...e_0069 occursInAssertion ...na_0018` |
+| 2 | Rule_100 | What is the direction of `su_768e18f1…_p0034/na_0011`? | `FOR` | `...tu_0011 hasLevelOfEvidence LevelOfEvidence_B` \| `...tu_0011 hasNormativeAssertion ...na_0011` |
+| 2 | Rule_101 | apomorphine is an instance of what type of chemical entity? | `type_of_chemical_entity` | `aporphine_alkaloids instance_of structural_class_of_chemical_entities` \| `apomorphine subclass_of aporphine_alkaloids` |
+| 2 | Rule_104 | What is orlistat an instance of? | `type_of_chemical_entity` | `obesity drug_or_therapy_used_for_treatment orlistat` \| `obesity instance_of symptom_type` |
+
+The 1-hop examples mostly bind to internal text-unit/assertion IDs (see the limitations above), while the chemical- and drug-taxonomy rules (e.g. Rule_101, Rule_104) tend to produce 2-hop questions about named, interpretable medical concepts.
+
 ## Result files
 
 - [Mining rationale and full command](data/AgentKG/modal_output/RULES_README.md)
