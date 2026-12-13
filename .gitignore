@@ -7,3 +7,6 @@ incomplete_facts*.tsv.gz
 # Knowledge graph exports in N-Triples format.
 *.nt
 *.nt.gz
+
+# Local Git history backups.
+/.local-backups/

@@ -1,0 +1,14 @@
+# Local configuration and Python caches.
+.env
+.env.*
+!.env.example
+.idea/
+__pycache__/
+*.pyc
+*.pckl
+
+# Downloaded datasets, generated AgentKG results, and AMIE artifacts.
+evaluation\brink\data\AgentKG\agentKG.nt
+evaluation\brink\data\AgentKG\facts.tsv
+*.jar
+/amie_output*.txt
