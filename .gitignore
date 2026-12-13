@@ -1,12 +1,6 @@
-# Local fact tables, including versioned and incomplete graph exports.
-facts*.tsv
-facts*.tsv.gz
-incomplete_facts*.tsv
-incomplete_facts*.tsv.gz
-
-# Knowledge graph exports in N-Triples format.
-*.nt
-*.nt.gz
+# Keep only these two AgentKG data files local.
+/evaluation/brink/data/AgentKG/agentKG.nt
+/evaluation/brink/data/AgentKG/facts.tsv
 
 # Local Git history backups.
 /.local-backups/
