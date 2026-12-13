@@ -8,7 +8,7 @@ __pycache__/
 *.pckl
 
 # Downloaded datasets, generated AgentKG results, and AMIE artifacts.
-evaluation\brink\data\AgentKG\agentKG.nt
-evaluation\brink\data\AgentKG\facts.tsv
+/datasets/
+/data/AgentKG/
 *.jar
 /amie_output*.txt
