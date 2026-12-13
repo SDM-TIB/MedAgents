@@ -1,0 +1,800 @@
+{
+  "total_rules_processed": 132,
+  "rules_with_groundings": 130,
+  "files_created": 130,
+  "rules_skipped": 2,
+  "results": [
+    {
+      "rule_index": 0,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_A => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 694,
+      "files_created": true
+    },
+    {
+      "rule_index": 1,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_B => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 707,
+      "files_created": true
+    },
+    {
+      "rule_index": 2,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a hasLevelOfEvidence LevelOfEvidence_C",
+      "num_groundings": 935,
+      "files_created": true
+    },
+    {
+      "rule_index": 3,
+      "rule": "?a direction NOT_STATED => ?a recommendationStatus NOT_A_RECOMMENDATION",
+      "num_groundings": 6651,
+      "files_created": true
+    },
+    {
+      "rule_index": 4,
+      "rule": "?a direction FOR => ?a recommendationStatus PRESENT",
+      "num_groundings": 25392,
+      "files_created": true
+    },
+    {
+      "rule_index": 5,
+      "rule": "?a operation PERFORM => ?a recommendationStatus PRESENT",
+      "num_groundings": 7829,
+      "files_created": true
+    },
+    {
+      "rule_index": 6,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a recommendationStatus PRESENT",
+      "num_groundings": 1115,
+      "files_created": true
+    },
+    {
+      "rule_index": 7,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I => ?a recommendationStatus PRESENT",
+      "num_groundings": 2084,
+      "files_created": true
+    },
+    {
+      "rule_index": 8,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_B => ?a recommendationStatus PRESENT",
+      "num_groundings": 1236,
+      "files_created": true
+    },
+    {
+      "rule_index": 9,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_C => ?a recommendationStatus PRESENT",
+      "num_groundings": 2389,
+      "files_created": true
+    },
+    {
+      "rule_index": 10,
+      "rule": "?a recommendationStatus NOT_A_RECOMMENDATION => ?a direction NOT_STATED",
+      "num_groundings": 6651,
+      "files_created": true
+    },
+    {
+      "rule_index": 11,
+      "rule": "?a recommendationStatus PRESENT => ?a direction FOR",
+      "num_groundings": 25392,
+      "files_created": true
+    },
+    {
+      "rule_index": 12,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a direction FOR",
+      "num_groundings": 1096,
+      "files_created": true
+    },
+    {
+      "rule_index": 13,
+      "rule": "?a operation PERFORM => ?a direction FOR",
+      "num_groundings": 6977,
+      "files_created": true
+    },
+    {
+      "rule_index": 14,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I => ?a direction FOR",
+      "num_groundings": 2052,
+      "files_created": true
+    },
+    {
+      "rule_index": 15,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_B => ?a direction FOR",
+      "num_groundings": 1141,
+      "files_created": true
+    },
+    {
+      "rule_index": 16,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_C => ?a direction FOR",
+      "num_groundings": 2080,
+      "files_created": true
+    },
+    {
+      "rule_index": 17,
+      "rule": "?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 44848,
+      "files_created": true
+    },
+    {
+      "rule_index": 18,
+      "rule": "?b hasTargetEntity ?a => ?a occursInAssertion ?b",
+      "num_groundings": 44848,
+      "files_created": true
+    },
+    {
+      "rule_index": 19,
+      "rule": "?b hasConditionEntity ?a => ?a occursInAssertion ?b",
+      "num_groundings": 24209,
+      "files_created": true
+    },
+    {
+      "rule_index": 20,
+      "rule": "?b hasParameterEntity ?a => ?a occursInAssertion ?b",
+      "num_groundings": 21565,
+      "files_created": true
+    },
+    {
+      "rule_index": 21,
+      "rule": "?b hasPopulationEntity ?a => ?a occursInAssertion ?b",
+      "num_groundings": 11991,
+      "files_created": true
+    },
+    {
+      "rule_index": 22,
+      "rule": "?d hasGradeValue ClassOfRecommendation_IIb ?a hasSourceGradeRecord ?d => ?a hasClassOfRecommendation ClassOfRecommendation_IIb",
+      "num_groundings": 1064,
+      "files_created": true
+    },
+    {
+      "rule_index": 23,
+      "rule": "?d hasGradeValue ClassOfRecommendation_IIa ?a hasSourceGradeRecord ?d => ?a hasClassOfRecommendation ClassOfRecommendation_IIa",
+      "num_groundings": 2097,
+      "files_created": true
+    },
+    {
+      "rule_index": 24,
+      "rule": "?c hasClassOfRecommendation ClassOfRecommendation_I ?c hasSourceGradeRecord ?a => ?a hasGradeValue ClassOfRecommendation_I",
+      "num_groundings": 3800,
+      "files_created": true
+    },
+    {
+      "rule_index": 25,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_C ?c hasSourceGradeRecord ?a => ?a hasGradeValue LevelOfEvidence_C",
+      "num_groundings": 4357,
+      "files_created": true
+    },
+    {
+      "rule_index": 26,
+      "rule": "?c hasTargetEntity ?a ?c operation PERFORM => ?a entityType PROCEDURE_OR_INTERVENTION",
+      "num_groundings": 6564,
+      "files_created": true
+    },
+    {
+      "rule_index": 27,
+      "rule": "?c direction NOT_STATED ?c hasTargetEntity ?a => ?a entityType MEDICATION",
+      "num_groundings": 8022,
+      "files_created": true
+    },
+    {
+      "rule_index": 28,
+      "rule": "?c hasTargetEntity ?a ?c recommendationStatus NOT_A_RECOMMENDATION => ?a entityType MEDICATION",
+      "num_groundings": 7758,
+      "files_created": true
+    },
+    {
+      "rule_index": 29,
+      "rule": "?d hasGradeValue LevelOfEvidence_B ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_B",
+      "num_groundings": 2309,
+      "files_created": true
+    },
+    {
+      "rule_index": 30,
+      "rule": "?c hasConditionEntity ?a ?c operation PERFORM => ?a entityType CONDITION_OR_FINDING",
+      "num_groundings": 5999,
+      "files_created": true
+    },
+    {
+      "rule_index": 31,
+      "rule": "?d hasGradeValue LevelOfEvidence_A ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_A",
+      "num_groundings": 1430,
+      "files_created": true
+    },
+    {
+      "rule_index": 32,
+      "rule": "?c direction FOR ?c hasConditionEntity ?a => ?a entityType CONDITION_OR_FINDING",
+      "num_groundings": 16577,
+      "files_created": true
+    },
+    {
+      "rule_index": 33,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_A ?a recommendationStatus PRESENT => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 378,
+      "files_created": true
+    },
+    {
+      "rule_index": 34,
+      "rule": "?c hasConditionEntity ?a ?a occursInAssertion ?c => ?a entityType CONDITION_OR_FINDING",
+      "num_groundings": 21068,
+      "files_created": true
+    },
+    {
+      "rule_index": 35,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_B ?a recommendationStatus PRESENT => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 383,
+      "files_created": true
+    },
+    {
+      "rule_index": 36,
+      "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_A => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 373,
+      "files_created": true
+    },
+    {
+      "rule_index": 37,
+      "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_B => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 375,
+      "files_created": true
+    },
+    {
+      "rule_index": 38,
+      "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_C => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 815,
+      "files_created": true
+    },
+    {
+      "rule_index": 39,
+      "rule": "?d hasGradeValue ClassOfRecommendation_I ?a hasSourceGradeRecord ?d => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 3800,
+      "files_created": true
+    },
+    {
+      "rule_index": 40,
+      "rule": "?c hasConditionEntity ?a ?c recommendationStatus PRESENT => ?a entityType CONDITION_OR_FINDING",
+      "num_groundings": 18162,
+      "files_created": true
+    },
+    {
+      "rule_index": 41,
+      "rule": "?d hasLevelOfEvidence LevelOfEvidence_A ?a hasNormativeAssertion ?d => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 332,
+      "files_created": true
+    },
+    {
+      "rule_index": 42,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_A ?c hasNormativeAssertion ?a => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 334,
+      "files_created": true
+    },
+    {
+      "rule_index": 43,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_B ?c hasNormativeAssertion ?a => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+      "num_groundings": 370,
+      "files_created": true
+    },
+    {
+      "rule_index": 44,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?a recommendationStatus PRESENT => ?a hasLevelOfEvidence LevelOfEvidence_C",
+      "num_groundings": 504,
+      "files_created": true
+    },
+    {
+      "rule_index": 45,
+      "rule": "?d hasGradeValue ClassOfRecommendation_IIa ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_C",
+      "num_groundings": 936,
+      "files_created": true
+    },
+    {
+      "rule_index": 46,
+      "rule": "?d hasGradeValue LevelOfEvidence_C ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_C",
+      "num_groundings": 4357,
+      "files_created": true
+    },
+    {
+      "rule_index": 47,
+      "rule": "?d hasClassOfRecommendation ClassOfRecommendation_IIa ?a hasNormativeAssertion ?d => ?a hasLevelOfEvidence LevelOfEvidence_C",
+      "num_groundings": 480,
+      "files_created": true
+    },
+    {
+      "rule_index": 48,
+      "rule": "?c hasClassOfRecommendation ClassOfRecommendation_IIa ?c hasNormativeAssertion ?a => ?a hasLevelOfEvidence LevelOfEvidence_C",
+      "num_groundings": 481,
+      "files_created": true
+    },
+    {
+      "rule_index": 49,
+      "rule": "?a direction FOR ?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a recommendationStatus PRESENT",
+      "num_groundings": 1096,
+      "files_created": true
+    },
+    {
+      "rule_index": 50,
+      "rule": "?a direction FOR ?a hasClassOfRecommendation ClassOfRecommendation_I => ?a recommendationStatus PRESENT",
+      "num_groundings": 2052,
+      "files_created": true
+    },
+    {
+      "rule_index": 51,
+      "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_B => ?a recommendationStatus PRESENT",
+      "num_groundings": 1141,
+      "files_created": true
+    },
+    {
+      "rule_index": 52,
+      "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_C => ?a recommendationStatus PRESENT",
+      "num_groundings": 2080,
+      "files_created": true
+    },
+    {
+      "rule_index": 53,
+      "rule": "?d entityType CONDITION_OR_FINDING ?a hasConditionEntity ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 18162,
+      "files_created": true
+    },
+    {
+      "rule_index": 54,
+      "rule": "?d entityType PROCEDURE_OR_INTERVENTION ?a hasTargetEntity ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 14710,
+      "files_created": true
+    },
+    {
+      "rule_index": 55,
+      "rule": "?d entityType MEDICATION ?a hasTargetEntity ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 8460,
+      "files_created": true
+    },
+    {
+      "rule_index": 56,
+      "rule": "?d entityType TIME ?a hasParameterEntity ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 2947,
+      "files_created": true
+    },
+    {
+      "rule_index": 57,
+      "rule": "?d entityType VALUE ?a hasParameterEntity ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 2637,
+      "files_created": true
+    },
+    {
+      "rule_index": 58,
+      "rule": "?d entityType POPULATION ?a hasPopulationEntity ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 10088,
+      "files_created": true
+    },
+    {
+      "rule_index": 59,
+      "rule": "?a hasConditionEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 20958,
+      "files_created": true
+    },
+    {
+      "rule_index": 60,
+      "rule": "?d hasGradeValue ClassOfRecommendation_I ?a hasSourceGradeRecord ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 2438,
+      "files_created": true
+    },
+    {
+      "rule_index": 61,
+      "rule": "?d hasGradeValue LevelOfEvidence_B ?a hasSourceGradeRecord ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 1752,
+      "files_created": true
+    },
+    {
+      "rule_index": 62,
+      "rule": "?d hasGradeValue LevelOfEvidence_C ?a hasSourceGradeRecord ?d => ?a recommendationStatus PRESENT",
+      "num_groundings": 3286,
+      "files_created": true
+    },
+    {
+      "rule_index": 63,
+      "rule": "?c hasClassOfRecommendation ClassOfRecommendation_IIa ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 1092,
+      "files_created": true
+    },
+    {
+      "rule_index": 64,
+      "rule": "?c hasClassOfRecommendation ClassOfRecommendation_I ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 1982,
+      "files_created": true
+    },
+    {
+      "rule_index": 65,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_B ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 1149,
+      "files_created": true
+    },
+    {
+      "rule_index": 66,
+      "rule": "?a hasParameterEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 16034,
+      "files_created": true
+    },
+    {
+      "rule_index": 67,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_C ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 2224,
+      "files_created": true
+    },
+    {
+      "rule_index": 68,
+      "rule": "?a hasPopulationEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 10091,
+      "files_created": true
+    },
+    {
+      "rule_index": 69,
+      "rule": "?a deonticForce ?d ?a patientApplicability ?d => ?a recommendationStatus NOT_A_RECOMMENDATION",
+      "num_groundings": 5016,
+      "files_created": true
+    },
+    {
+      "rule_index": 70,
+      "rule": "?a direction ?d ?a patientApplicability ?d => ?a recommendationStatus NOT_A_RECOMMENDATION",
+      "num_groundings": 5016,
+      "files_created": true
+    },
+    {
+      "rule_index": 71,
+      "rule": "?c entityType POPULATION ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 10152,
+      "files_created": true
+    },
+    {
+      "rule_index": 72,
+      "rule": "?d entityType CONDITION_OR_FINDING ?a hasTargetEntity ?d => ?a operation ASSESS",
+      "num_groundings": 2006,
+      "files_created": true
+    },
+    {
+      "rule_index": 73,
+      "rule": "?c entityType PROCEDURE_OR_INTERVENTION ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 17231,
+      "files_created": true
+    },
+    {
+      "rule_index": 74,
+      "rule": "?c entityType MEDICATION ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 10006,
+      "files_created": true
+    },
+    {
+      "rule_index": 75,
+      "rule": "?a hasTargetEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 34473,
+      "files_created": true
+    },
+    {
+      "rule_index": 76,
+      "rule": "?a deonticForce ?d ?a direction ?d => ?a recommendationStatus NOT_A_RECOMMENDATION",
+      "num_groundings": 6651,
+      "files_created": true
+    },
+    {
+      "rule_index": 77,
+      "rule": "?c entityType CONDITION_OR_FINDING ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+      "num_groundings": 21610,
+      "files_created": true
+    },
+    {
+      "rule_index": 78,
+      "rule": "?f hasClassOfRecommendation ?b ?a hasNormativeAssertion ?f => ?a hasClassOfRecommendation ?b",
+      "num_groundings": 5167,
+      "files_created": true
+    },
+    {
+      "rule_index": 79,
+      "rule": "?e hasClassOfRecommendation ?b ?e hasNormativeAssertion ?a => ?a hasClassOfRecommendation ?b",
+      "num_groundings": 5167,
+      "files_created": true
+    },
+    {
+      "rule_index": 80,
+      "rule": "?e hasLevelOfEvidence ?b ?e hasSourceGradeRecord ?a => ?a hasGradeValue ?b",
+      "num_groundings": 9689,
+      "files_created": true
+    },
+    {
+      "rule_index": 81,
+      "rule": "?e hasClassOfRecommendation ?b ?e hasSourceGradeRecord ?a => ?a hasGradeValue ?b",
+      "num_groundings": 10081,
+      "files_created": true
+    },
+    {
+      "rule_index": 82,
+      "rule": "?f hasGradeValue ?b ?a hasSourceGradeRecord ?f => ?a hasClassOfRecommendation ?b",
+      "num_groundings": 10081,
+      "files_created": true
+    },
+    {
+      "rule_index": 83,
+      "rule": "?f hasLevelOfEvidence ?b ?a hasNormativeAssertion ?f => ?a hasLevelOfEvidence ?b",
+      "num_groundings": 4882,
+      "files_created": true
+    },
+    {
+      "rule_index": 84,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?a recommendationStatus PRESENT => ?a direction FOR",
+      "num_groundings": 1096,
+      "files_created": true
+    },
+    {
+      "rule_index": 85,
+      "rule": "?e hasLevelOfEvidence ?b ?e hasNormativeAssertion ?a => ?a hasLevelOfEvidence ?b",
+      "num_groundings": 4882,
+      "files_created": true
+    },
+    {
+      "rule_index": 86,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_B ?a recommendationStatus PRESENT => ?a direction FOR",
+      "num_groundings": 1141,
+      "files_created": true
+    },
+    {
+      "rule_index": 87,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I ?a recommendationStatus PRESENT => ?a direction FOR",
+      "num_groundings": 2052,
+      "files_created": true
+    },
+    {
+      "rule_index": 88,
+      "rule": "?d entityType PROCEDURE_OR_INTERVENTION ?a hasTargetEntity ?d => ?a direction FOR",
+      "num_groundings": 13583,
+      "files_created": true
+    },
+    {
+      "rule_index": 89,
+      "rule": "?f hasGradeValue ?b ?a hasSourceGradeRecord ?f => ?a hasLevelOfEvidence ?b",
+      "num_groundings": 9689,
+      "files_created": true
+    },
+    {
+      "rule_index": 90,
+      "rule": "?d entityType TIME ?a hasParameterEntity ?d => ?a direction FOR",
+      "num_groundings": 2834,
+      "files_created": true
+    },
+    {
+      "rule_index": 91,
+      "rule": "?a deonticForce ?d ?a patientApplicability ?d => ?a direction NOT_STATED",
+      "num_groundings": 5172,
+      "files_created": true
+    },
+    {
+      "rule_index": 92,
+      "rule": "?a direction ?d ?a patientApplicability ?d => ?a direction NOT_STATED",
+      "num_groundings": 0,
+      "files_created": false
+    },
+    {
+      "rule_index": 93,
+      "rule": "?d entityType CONDITION_OR_FINDING ?a hasConditionEntity ?d => ?a direction FOR",
+      "num_groundings": 16577,
+      "files_created": true
+    },
+    {
+      "rule_index": 94,
+      "rule": "?d entityType VALUE ?a hasParameterEntity ?d => ?a direction FOR",
+      "num_groundings": 2518,
+      "files_created": true
+    },
+    {
+      "rule_index": 95,
+      "rule": "?d hasGradeValue ClassOfRecommendation_I ?a hasSourceGradeRecord ?d => ?a direction FOR",
+      "num_groundings": 2397,
+      "files_created": true
+    },
+    {
+      "rule_index": 96,
+      "rule": "?d hasGradeValue LevelOfEvidence_B ?a hasSourceGradeRecord ?d => ?a direction FOR",
+      "num_groundings": 1612,
+      "files_created": true
+    },
+    {
+      "rule_index": 97,
+      "rule": "?c hasClassOfRecommendation ClassOfRecommendation_IIa ?c hasNormativeAssertion ?a => ?a direction FOR",
+      "num_groundings": 1074,
+      "files_created": true
+    },
+    {
+      "rule_index": 98,
+      "rule": "?d hasGradeValue LevelOfEvidence_C ?a hasSourceGradeRecord ?d => ?a direction FOR",
+      "num_groundings": 2849,
+      "files_created": true
+    },
+    {
+      "rule_index": 99,
+      "rule": "?d entityType POPULATION ?a hasPopulationEntity ?d => ?a direction FOR",
+      "num_groundings": 9225,
+      "files_created": true
+    },
+    {
+      "rule_index": 100,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_B ?c hasNormativeAssertion ?a => ?a direction FOR",
+      "num_groundings": 1054,
+      "files_created": true
+    },
+    {
+      "rule_index": 101,
+      "rule": "?d instance_of structural_class_of_chemical_entities ?a subclass_of ?d => ?a instance_of type_of_chemical_entity",
+      "num_groundings": 312,
+      "files_created": true
+    },
+    {
+      "rule_index": 102,
+      "rule": "?d instance_of group_or_class_of_chemical_substances ?a subclass_of ?d => ?a instance_of type_of_chemical_entity",
+      "num_groundings": 414,
+      "files_created": true
+    },
+    {
+      "rule_index": 103,
+      "rule": "?c hasClassOfRecommendation ClassOfRecommendation_I ?c hasNormativeAssertion ?a => ?a direction FOR",
+      "num_groundings": 1954,
+      "files_created": true
+    },
+    {
+      "rule_index": 104,
+      "rule": "?c drug_or_therapy_used_for_treatment ?a ?c instance_of symptom_type => ?a instance_of type_of_chemical_entity",
+      "num_groundings": 185,
+      "files_created": true
+    },
+    {
+      "rule_index": 105,
+      "rule": "?c drug_or_therapy_used_for_treatment ?a ?c instance_of symptom_or_sign => ?a instance_of type_of_chemical_entity",
+      "num_groundings": 526,
+      "files_created": true
+    },
+    {
+      "rule_index": 106,
+      "rule": "?c drug_or_therapy_used_for_treatment ?a ?c instance_of type_of_disease => ?a instance_of type_of_chemical_entity",
+      "num_groundings": 944,
+      "files_created": true
+    },
+    {
+      "rule_index": 107,
+      "rule": "?c hasLevelOfEvidence LevelOfEvidence_C ?c hasNormativeAssertion ?a => ?a direction FOR",
+      "num_groundings": 1935,
+      "files_created": true
+    },
+    {
+      "rule_index": 108,
+      "rule": "?a hasConditionEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 19117,
+      "files_created": true
+    },
+    {
+      "rule_index": 109,
+      "rule": "?a deonticForce ?d ?a direction ?d => ?a direction NOT_STATED",
+      "num_groundings": 0,
+      "files_created": false
+    },
+    {
+      "rule_index": 110,
+      "rule": "?a hasParameterEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 15321,
+      "files_created": true
+    },
+    {
+      "rule_index": 111,
+      "rule": "?c entityType POPULATION ?c occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 9289,
+      "files_created": true
+    },
+    {
+      "rule_index": 112,
+      "rule": "?a hasPopulationEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 9228,
+      "files_created": true
+    },
+    {
+      "rule_index": 113,
+      "rule": "?c entityType PROCEDURE_OR_INTERVENTION ?c occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 15973,
+      "files_created": true
+    },
+    {
+      "rule_index": 114,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?b occursInAssertion ?a => ?a hasConditionEntity ?b",
+      "num_groundings": 1615,
+      "files_created": true
+    },
+    {
+      "rule_index": 115,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_C ?b occursInAssertion ?a => ?a hasConditionEntity ?b",
+      "num_groundings": 2933,
+      "files_created": true
+    },
+    {
+      "rule_index": 116,
+      "rule": "?c entityType CONDITION_OR_FINDING ?c occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 19913,
+      "files_created": true
+    },
+    {
+      "rule_index": 117,
+      "rule": "?a hasTargetEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+      "num_groundings": 31566,
+      "files_created": true
+    },
+    {
+      "rule_index": 118,
+      "rule": "?b entityType CONDITION_OR_FINDING ?b occursInAssertion ?a => ?a hasConditionEntity ?b",
+      "num_groundings": 21068,
+      "files_created": true
+    },
+    {
+      "rule_index": 119,
+      "rule": "?a deonticForce ?b ?a recommendationStatus NOT_A_RECOMMENDATION => ?a direction ?b",
+      "num_groundings": 6651,
+      "files_created": true
+    },
+    {
+      "rule_index": 120,
+      "rule": "?a patientApplicability ?b ?a recommendationStatus NOT_A_RECOMMENDATION => ?a direction ?b",
+      "num_groundings": 5016,
+      "files_created": true
+    },
+    {
+      "rule_index": 121,
+      "rule": "?a deonticForce ?b ?a patientApplicability ?b => ?a direction ?b",
+      "num_groundings": 5294,
+      "files_created": true
+    },
+    {
+      "rule_index": 122,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_B ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 1705,
+      "files_created": true
+    },
+    {
+      "rule_index": 123,
+      "rule": "?a hasLevelOfEvidence LevelOfEvidence_C ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 3012,
+      "files_created": true
+    },
+    {
+      "rule_index": 124,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 1397,
+      "files_created": true
+    },
+    {
+      "rule_index": 125,
+      "rule": "?b occursInAssertion ?a ?a recommendationStatus NOT_A_RECOMMENDATION => ?a hasTargetEntity ?b",
+      "num_groundings": 9419,
+      "files_created": true
+    },
+    {
+      "rule_index": 126,
+      "rule": "?a direction NOT_STATED ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 10089,
+      "files_created": true
+    },
+    {
+      "rule_index": 127,
+      "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 2630,
+      "files_created": true
+    },
+    {
+      "rule_index": 128,
+      "rule": "?b occursInAssertion ?a ?a operation PERFORM => ?a hasTargetEntity ?b",
+      "num_groundings": 9173,
+      "files_created": true
+    },
+    {
+      "rule_index": 129,
+      "rule": "?b entityType MEDICATION ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 16531,
+      "files_created": true
+    },
+    {
+      "rule_index": 130,
+      "rule": "?b entityType POPULATION ?b occursInAssertion ?a => ?a hasPopulationEntity ?b",
+      "num_groundings": 11986,
+      "files_created": true
+    },
+    {
+      "rule_index": 131,
+      "rule": "?b entityType PROCEDURE_OR_INTERVENTION ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+      "num_groundings": 16123,
+      "files_created": true
+    }
+  ]
+}
