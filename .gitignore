@@ -1,0 +1,9 @@
+# Local fact tables, including versioned and incomplete graph exports.
+facts*.tsv
+facts*.tsv.gz
+incomplete_facts*.tsv
+incomplete_facts*.tsv.gz
+
+# Knowledge graph exports in N-Triples format.
+*.nt
+*.nt.gz
