@@ -1,0 +1,1322 @@
+[
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_A => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.069220028,
+    "std_confidence": 0.485994398,
+    "pca_confidence": 0.737513284,
+    "positive_examples": "694",
+    "body_size": "1428",
+    "pca_body_size": "941",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_B => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.070516657,
+    "std_confidence": 0.307792773,
+    "pca_confidence": 0.516058394,
+    "positive_examples": "707",
+    "body_size": "2297",
+    "pca_body_size": "1370",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a hasLevelOfEvidence LevelOfEvidence_C",
+    "head_coverage": 0.096750828,
+    "std_confidence": 0.446940727,
+    "pca_confidence": 0.60012837,
+    "positive_examples": "935",
+    "body_size": "2092",
+    "pca_body_size": "1558",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction NOT_STATED => ?a recommendationStatus NOT_A_RECOMMENDATION",
+    "head_coverage": 0.188424273,
+    "std_confidence": 0.91712631,
+    "pca_confidence": 0.91712631,
+    "positive_examples": "6651",
+    "body_size": "7252",
+    "pca_body_size": "7252",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.71936087,
+    "std_confidence": 0.999252292,
+    "pca_confidence": 0.999252292,
+    "positive_examples": "25392",
+    "body_size": "25411",
+    "pca_body_size": "25411",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a operation PERFORM => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.221797269,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "7829",
+    "body_size": "7829",
+    "pca_body_size": "7829",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.031588192,
+    "std_confidence": 0.532982792,
+    "pca_confidence": 0.997316637,
+    "positive_examples": "1115",
+    "body_size": "2092",
+    "pca_body_size": "1118",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.059040172,
+    "std_confidence": 0.54928835,
+    "pca_confidence": 0.99760651,
+    "positive_examples": "2084",
+    "body_size": "3794",
+    "pca_body_size": "2089",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_B => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.035016148,
+    "std_confidence": 0.538093165,
+    "pca_confidence": 0.968652038,
+    "positive_examples": "1236",
+    "body_size": "2297",
+    "pca_body_size": "1276",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_C => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.067680888,
+    "std_confidence": 0.549069179,
+    "pca_confidence": 0.990053875,
+    "positive_examples": "2389",
+    "body_size": "4351",
+    "pca_body_size": "2413",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a recommendationStatus NOT_A_RECOMMENDATION => ?a direction NOT_STATED",
+    "head_coverage": 0.188424273,
+    "std_confidence": 0.999699384,
+    "pca_confidence": 0.999699384,
+    "positive_examples": "6651",
+    "body_size": "6653",
+    "pca_body_size": "6653",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a recommendationStatus PRESENT => ?a direction FOR",
+    "head_coverage": 0.71936087,
+    "std_confidence": 0.914928116,
+    "pca_confidence": 0.914928116,
+    "positive_examples": "25392",
+    "body_size": "27753",
+    "pca_body_size": "27753",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a direction FOR",
+    "head_coverage": 0.031049918,
+    "std_confidence": 0.523900574,
+    "pca_confidence": 0.980322004,
+    "positive_examples": "1096",
+    "body_size": "2092",
+    "pca_body_size": "1118",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a operation PERFORM => ?a direction FOR",
+    "head_coverage": 0.197659924,
+    "std_confidence": 0.891173841,
+    "pca_confidence": 0.891173841,
+    "positive_examples": "6977",
+    "body_size": "7829",
+    "pca_body_size": "7829",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I => ?a direction FOR",
+    "head_coverage": 0.058133605,
+    "std_confidence": 0.54085398,
+    "pca_confidence": 0.982288176,
+    "positive_examples": "2052",
+    "body_size": "3794",
+    "pca_body_size": "2089",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_B => ?a direction FOR",
+    "head_coverage": 0.032324778,
+    "std_confidence": 0.496734872,
+    "pca_confidence": 0.894200627,
+    "positive_examples": "1141",
+    "body_size": "2297",
+    "pca_body_size": "1276",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_C => ?a direction FOR",
+    "head_coverage": 0.058926851,
+    "std_confidence": 0.478051023,
+    "pca_confidence": 0.861997513,
+    "positive_examples": "2080",
+    "body_size": "4351",
+    "pca_body_size": "2413",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 1.0,
+    "std_confidence": 0.440035715,
+    "pca_confidence": 0.977740958,
+    "positive_examples": "44848",
+    "body_size": "101919",
+    "pca_body_size": "45869",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?b hasTargetEntity ?a => ?a occursInAssertion ?b",
+    "head_coverage": 0.440035715,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "44848",
+    "body_size": "44848",
+    "pca_body_size": "44848",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?b hasConditionEntity ?a => ?a occursInAssertion ?b",
+    "head_coverage": 0.237531765,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "24209",
+    "body_size": "24209",
+    "pca_body_size": "24209",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?b hasParameterEntity ?a => ?a occursInAssertion ?b",
+    "head_coverage": 0.211589596,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "21565",
+    "body_size": "21565",
+    "pca_body_size": "21565",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?b hasPopulationEntity ?a => ?a occursInAssertion ?b",
+    "head_coverage": 0.117652253,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "11991",
+    "body_size": "11991",
+    "pca_body_size": "11991",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue ClassOfRecommendation_IIb ?a hasSourceGradeRecord ?d => ?a hasClassOfRecommendation ClassOfRecommendation_IIb",
+    "head_coverage": 0.106124077,
+    "std_confidence": 0.975252062,
+    "pca_confidence": 1.0,
+    "positive_examples": "1064",
+    "body_size": "1091",
+    "pca_body_size": "1064",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue ClassOfRecommendation_IIa ?a hasSourceGradeRecord ?d => ?a hasClassOfRecommendation ClassOfRecommendation_IIa",
+    "head_coverage": 0.208657491,
+    "std_confidence": 0.975746269,
+    "pca_confidence": 1.0,
+    "positive_examples": "2092",
+    "body_size": "2144",
+    "pca_body_size": "2092",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasClassOfRecommendation ClassOfRecommendation_I ?c hasSourceGradeRecord ?a => ?a hasGradeValue ClassOfRecommendation_I",
+    "head_coverage": 0.159385189,
+    "std_confidence": 0.531036623,
+    "pca_confidence": 0.531036623,
+    "positive_examples": "1711",
+    "body_size": "3222",
+    "pca_body_size": "3222",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_C ?c hasSourceGradeRecord ?a => ?a hasGradeValue LevelOfEvidence_C",
+    "head_coverage": 0.181089893,
+    "std_confidence": 0.552743816,
+    "pca_confidence": 0.553688408,
+    "positive_examples": "1944",
+    "body_size": "3517",
+    "pca_body_size": "3511",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasTargetEntity ?a ?c operation PERFORM => ?a entityType PROCEDURE_OR_INTERVENTION",
+    "head_coverage": 0.056635884,
+    "std_confidence": 0.715190589,
+    "pca_confidence": 0.715190589,
+    "positive_examples": "6323",
+    "body_size": "8841",
+    "pca_body_size": "8841",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c direction NOT_STATED ?c hasTargetEntity ?a => ?a entityType MEDICATION",
+    "head_coverage": 0.069507269,
+    "std_confidence": 0.790546047,
+    "pca_confidence": 0.790546047,
+    "positive_examples": "7760",
+    "body_size": "9816",
+    "pca_body_size": "9816",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasTargetEntity ?a ?c recommendationStatus NOT_A_RECOMMENDATION => ?a entityType MEDICATION",
+    "head_coverage": 0.067420259,
+    "std_confidence": 0.819934641,
+    "pca_confidence": 0.819934641,
+    "positive_examples": "7527",
+    "body_size": "9180",
+    "pca_body_size": "9180",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_B ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_B",
+    "head_coverage": 0.237686258,
+    "std_confidence": 0.728974929,
+    "pca_confidence": 0.993942016,
+    "positive_examples": "2297",
+    "body_size": "3151",
+    "pca_body_size": "2311",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasConditionEntity ?a ?c operation PERFORM => ?a entityType CONDITION_OR_FINDING",
+    "head_coverage": 0.049156687,
+    "std_confidence": 0.904565683,
+    "pca_confidence": 0.904565683,
+    "positive_examples": "5488",
+    "body_size": "6067",
+    "pca_body_size": "6067",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_A ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_A",
+    "head_coverage": 0.147764901,
+    "std_confidence": 0.716148445,
+    "pca_confidence": 0.988919668,
+    "positive_examples": "1428",
+    "body_size": "1994",
+    "pca_body_size": "1444",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c direction FOR ?c hasConditionEntity ?a => ?a entityType CONDITION_OR_FINDING",
+    "head_coverage": 0.12058078,
+    "std_confidence": 0.871326861,
+    "pca_confidence": 0.871326861,
+    "positive_examples": "13462",
+    "body_size": "15450",
+    "pca_body_size": "15450",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_A ?a recommendationStatus PRESENT => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.037701975,
+    "std_confidence": 0.509433962,
+    "pca_confidence": 0.752988048,
+    "positive_examples": "378",
+    "body_size": "742",
+    "pca_body_size": "502",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasConditionEntity ?a ?a occursInAssertion ?c => ?a entityType CONDITION_OR_FINDING",
+    "head_coverage": 0.156669025,
+    "std_confidence": 0.873719966,
+    "pca_confidence": 0.873719966,
+    "positive_examples": "17491",
+    "body_size": "20019",
+    "pca_body_size": "20019",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_B ?a recommendationStatus PRESENT => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.038200678,
+    "std_confidence": 0.30987055,
+    "pca_confidence": 0.527548209,
+    "positive_examples": "383",
+    "body_size": "1236",
+    "pca_body_size": "726",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_A => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.037203271,
+    "std_confidence": 0.546120059,
+    "pca_confidence": 0.807359307,
+    "positive_examples": "373",
+    "body_size": "683",
+    "pca_body_size": "462",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_B => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.037402753,
+    "std_confidence": 0.328659071,
+    "pca_confidence": 0.570776256,
+    "positive_examples": "375",
+    "body_size": "1141",
+    "pca_body_size": "657",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_C => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.08128865,
+    "std_confidence": 0.391826923,
+    "pca_confidence": 0.532679739,
+    "positive_examples": "815",
+    "body_size": "2080",
+    "pca_body_size": "1530",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue ClassOfRecommendation_I ?a hasSourceGradeRecord ?d => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.378416118,
+    "std_confidence": 0.852392721,
+    "pca_confidence": 1.0,
+    "positive_examples": "3794",
+    "body_size": "4451",
+    "pca_body_size": "3794",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasConditionEntity ?a ?c recommendationStatus PRESENT => ?a entityType CONDITION_OR_FINDING",
+    "head_coverage": 0.132457924,
+    "std_confidence": 0.870291902,
+    "pca_confidence": 0.870291902,
+    "positive_examples": "14788",
+    "body_size": "16992",
+    "pca_body_size": "16992",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasLevelOfEvidence LevelOfEvidence_A ?a hasNormativeAssertion ?d => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.030919609,
+    "std_confidence": 0.455212922,
+    "pca_confidence": 0.724299065,
+    "positive_examples": "310",
+    "body_size": "681",
+    "pca_body_size": "428",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_A ?c hasNormativeAssertion ?a => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.033313385,
+    "std_confidence": 0.443559097,
+    "pca_confidence": 0.726086957,
+    "positive_examples": "334",
+    "body_size": "753",
+    "pca_body_size": "460",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_B ?c hasNormativeAssertion ?a => ?a hasClassOfRecommendation ClassOfRecommendation_I",
+    "head_coverage": 0.036904049,
+    "std_confidence": 0.307564422,
+    "pca_confidence": 0.52407932,
+    "positive_examples": "370",
+    "body_size": "1203",
+    "pca_body_size": "706",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?a recommendationStatus PRESENT => ?a hasLevelOfEvidence LevelOfEvidence_C",
+    "head_coverage": 0.052152318,
+    "std_confidence": 0.452017937,
+    "pca_confidence": 0.602150538,
+    "positive_examples": "504",
+    "body_size": "1115",
+    "pca_body_size": "837",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue ClassOfRecommendation_IIa ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_C",
+    "head_coverage": 0.096750828,
+    "std_confidence": 0.436100746,
+    "pca_confidence": 0.59706258,
+    "positive_examples": "935",
+    "body_size": "2144",
+    "pca_body_size": "1566",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_C ?a hasSourceGradeRecord ?d => ?a hasLevelOfEvidence LevelOfEvidence_C",
+    "head_coverage": 0.450227649,
+    "std_confidence": 0.758939473,
+    "pca_confidence": 0.996792669,
+    "positive_examples": "4351",
+    "body_size": "5733",
+    "pca_body_size": "4365",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasClassOfRecommendation ClassOfRecommendation_IIa ?a hasNormativeAssertion ?d => ?a hasLevelOfEvidence LevelOfEvidence_C",
+    "head_coverage": 0.044805464,
+    "std_confidence": 0.430845771,
+    "pca_confidence": 0.600554785,
+    "positive_examples": "433",
+    "body_size": "1005",
+    "pca_body_size": "721",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasClassOfRecommendation ClassOfRecommendation_IIa ?c hasNormativeAssertion ?a => ?a hasLevelOfEvidence LevelOfEvidence_C",
+    "head_coverage": 0.049772351,
+    "std_confidence": 0.438868613,
+    "pca_confidence": 0.602002503,
+    "positive_examples": "481",
+    "body_size": "1096",
+    "pca_body_size": "799",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasClassOfRecommendation ClassOfRecommendation_IIa => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.031049918,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "1096",
+    "body_size": "1096",
+    "pca_body_size": "1096",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasClassOfRecommendation ClassOfRecommendation_I => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.058133605,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "2052",
+    "body_size": "2052",
+    "pca_body_size": "2052",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_B => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.032324778,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "1141",
+    "body_size": "1141",
+    "pca_body_size": "1141",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction FOR ?a hasLevelOfEvidence LevelOfEvidence_C => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.058926851,
+    "std_confidence": 1.0,
+    "pca_confidence": 1.0,
+    "positive_examples": "2080",
+    "body_size": "2080",
+    "pca_body_size": "2080",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType CONDITION_OR_FINDING ?a hasConditionEntity ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.319649839,
+    "std_confidence": 0.850840811,
+    "pca_confidence": 0.850840811,
+    "positive_examples": "11283",
+    "body_size": "13261",
+    "pca_body_size": "13261",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType PROCEDURE_OR_INTERVENTION ?a hasTargetEntity ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.380588135,
+    "std_confidence": 0.916558641,
+    "pca_confidence": 0.916558641,
+    "positive_examples": "13434",
+    "body_size": "14657",
+    "pca_body_size": "14657",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType MEDICATION ?a hasTargetEntity ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.166836648,
+    "std_confidence": 0.514772727,
+    "pca_confidence": 0.514772727,
+    "positive_examples": "5889",
+    "body_size": "11440",
+    "pca_body_size": "11440",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType TIME ?a hasParameterEntity ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.077143181,
+    "std_confidence": 0.860075805,
+    "pca_confidence": 0.860075805,
+    "positive_examples": "2723",
+    "body_size": "3166",
+    "pca_body_size": "3166",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType VALUE ?a hasParameterEntity ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.059408465,
+    "std_confidence": 0.658812441,
+    "pca_confidence": 0.658812441,
+    "positive_examples": "2097",
+    "body_size": "3183",
+    "pca_body_size": "3183",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType POPULATION ?a hasPopulationEntity ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.273839878,
+    "std_confidence": 0.84685474,
+    "pca_confidence": 0.84685474,
+    "positive_examples": "9666",
+    "body_size": "11414",
+    "pca_body_size": "11414",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasConditionEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.354042722,
+    "std_confidence": 0.854262082,
+    "pca_confidence": 0.854262082,
+    "positive_examples": "12497",
+    "body_size": "14629",
+    "pca_body_size": "14629",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue ClassOfRecommendation_I ?a hasSourceGradeRecord ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.069069069,
+    "std_confidence": 0.54774208,
+    "pca_confidence": 0.997953336,
+    "positive_examples": "2438",
+    "body_size": "4451",
+    "pca_body_size": "2443",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_B ?a hasSourceGradeRecord ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.048727973,
+    "std_confidence": 0.545858458,
+    "pca_confidence": 0.975609756,
+    "positive_examples": "1720",
+    "body_size": "3151",
+    "pca_body_size": "1763",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_C ?a hasSourceGradeRecord ?d => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.090855006,
+    "std_confidence": 0.559392988,
+    "pca_confidence": 0.991651206,
+    "positive_examples": "3207",
+    "body_size": "5733",
+    "pca_body_size": "3234",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasClassOfRecommendation ClassOfRecommendation_IIa ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.030936597,
+    "std_confidence": 0.996350365,
+    "pca_confidence": 0.996350365,
+    "positive_examples": "1092",
+    "body_size": "1096",
+    "pca_body_size": "1096",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasClassOfRecommendation ClassOfRecommendation_I ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.05615049,
+    "std_confidence": 0.996480644,
+    "pca_confidence": 0.996480644,
+    "positive_examples": "1982",
+    "body_size": "1989",
+    "pca_body_size": "1989",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_B ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.032551419,
+    "std_confidence": 0.955112219,
+    "pca_confidence": 0.955112219,
+    "positive_examples": "1149",
+    "body_size": "1203",
+    "pca_body_size": "1203",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasParameterEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.28721174,
+    "std_confidence": 0.786318157,
+    "pca_confidence": 0.786318157,
+    "positive_examples": "10138",
+    "body_size": "12893",
+    "pca_body_size": "12893",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_C ?c hasNormativeAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.063006403,
+    "std_confidence": 0.981898455,
+    "pca_confidence": 0.981898455,
+    "positive_examples": "2224",
+    "body_size": "2265",
+    "pca_body_size": "2265",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasPopulationEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.273924868,
+    "std_confidence": 0.84674665,
+    "pca_confidence": 0.84674665,
+    "positive_examples": "9669",
+    "body_size": "11419",
+    "pca_body_size": "11419",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a deonticForce ?d ?a patientApplicability ?d => ?a recommendationStatus NOT_A_RECOMMENDATION",
+    "head_coverage": 0.142104369,
+    "std_confidence": 0.923076923,
+    "pca_confidence": 0.923076923,
+    "positive_examples": "5016",
+    "body_size": "5434",
+    "pca_body_size": "5434",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction ?d ?a patientApplicability ?d => ?a recommendationStatus NOT_A_RECOMMENDATION",
+    "head_coverage": 0.142104369,
+    "std_confidence": 0.943566591,
+    "pca_confidence": 0.943566591,
+    "positive_examples": "5016",
+    "body_size": "5316",
+    "pca_body_size": "5316",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c entityType POPULATION ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.274689784,
+    "std_confidence": 0.844231606,
+    "pca_confidence": 0.844231606,
+    "positive_examples": "9696",
+    "body_size": "11485",
+    "pca_body_size": "11485",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType CONDITION_OR_FINDING ?a hasTargetEntity ?d => ?a operation ASSESS",
+    "head_coverage": 0.049544193,
+    "std_confidence": 0.638643753,
+    "pca_confidence": 0.679683638,
+    "positive_examples": "1375",
+    "body_size": "2153",
+    "pca_body_size": "2023",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c entityType PROCEDURE_OR_INTERVENTION ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.409088334,
+    "std_confidence": 0.91058141,
+    "pca_confidence": 0.91058141,
+    "positive_examples": "14440",
+    "body_size": "15858",
+    "pca_body_size": "15858",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c entityType MEDICATION ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.183183183,
+    "std_confidence": 0.535797149,
+    "pca_confidence": 0.535797149,
+    "positive_examples": "6466",
+    "body_size": "12068",
+    "pca_body_size": "12068",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasTargetEntity ?d ?d occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.761346252,
+    "std_confidence": 0.792626456,
+    "pca_confidence": 0.792626456,
+    "positive_examples": "26874",
+    "body_size": "33905",
+    "pca_body_size": "33905",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a deonticForce ?d ?a direction ?d => ?a recommendationStatus NOT_A_RECOMMENDATION",
+    "head_coverage": 0.188424273,
+    "std_confidence": 0.891913638,
+    "pca_confidence": 0.891913638,
+    "positive_examples": "6651",
+    "body_size": "7457",
+    "pca_body_size": "7457",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c entityType CONDITION_OR_FINDING ?c occursInAssertion ?a => ?a recommendationStatus PRESENT",
+    "head_coverage": 0.367301264,
+    "std_confidence": 0.861576289,
+    "pca_confidence": 0.861576289,
+    "positive_examples": "12965",
+    "body_size": "15048",
+    "pca_body_size": "15048",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?f hasClassOfRecommendation ?b ?a hasNormativeAssertion ?f => ?a hasClassOfRecommendation ?b",
+    "head_coverage": 0.456413325,
+    "std_confidence": 0.958324607,
+    "pca_confidence": 1.0,
+    "positive_examples": "4576",
+    "body_size": "4775",
+    "pca_body_size": "4576",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?e hasClassOfRecommendation ?b ?e hasNormativeAssertion ?a => ?a hasClassOfRecommendation ?b",
+    "head_coverage": 0.515360064,
+    "std_confidence": 0.963812722,
+    "pca_confidence": 0.972520233,
+    "positive_examples": "5167",
+    "body_size": "5361",
+    "pca_body_size": "5313",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?e hasLevelOfEvidence ?b ?e hasSourceGradeRecord ?a => ?a hasGradeValue ?b",
+    "head_coverage": 0.406986493,
+    "std_confidence": 0.554511994,
+    "pca_confidence": 0.556915233,
+    "positive_examples": "4369",
+    "body_size": "7879",
+    "pca_body_size": "7845",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?e hasClassOfRecommendation ?b ?e hasSourceGradeRecord ?a => ?a hasGradeValue ?b",
+    "head_coverage": 0.435211924,
+    "std_confidence": 0.565001814,
+    "pca_confidence": 0.56575442,
+    "positive_examples": "4672",
+    "body_size": "8269",
+    "pca_body_size": "8258",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?f hasGradeValue ?b ?a hasSourceGradeRecord ?f => ?a hasClassOfRecommendation ?b",
+    "head_coverage": 1.0,
+    "std_confidence": 0.429323856,
+    "pca_confidence": 0.583110387,
+    "positive_examples": "10026",
+    "body_size": "23353",
+    "pca_body_size": "17194",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?f hasLevelOfEvidence ?b ?a hasNormativeAssertion ?f => ?a hasLevelOfEvidence ?b",
+    "head_coverage": 0.438431291,
+    "std_confidence": 0.919687432,
+    "pca_confidence": 0.999528191,
+    "positive_examples": "4237",
+    "body_size": "4607",
+    "pca_body_size": "4239",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?a recommendationStatus PRESENT => ?a direction FOR",
+    "head_coverage": 0.031049918,
+    "std_confidence": 0.982959641,
+    "pca_confidence": 0.982959641,
+    "positive_examples": "1096",
+    "body_size": "1115",
+    "pca_body_size": "1115",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?e hasLevelOfEvidence ?b ?e hasNormativeAssertion ?a => ?a hasLevelOfEvidence ?b",
+    "head_coverage": 0.505173841,
+    "std_confidence": 0.970190779,
+    "pca_confidence": 0.981306533,
+    "positive_examples": "4882",
+    "body_size": "5032",
+    "pca_body_size": "4975",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_B ?a recommendationStatus PRESENT => ?a direction FOR",
+    "head_coverage": 0.032324778,
+    "std_confidence": 0.923139159,
+    "pca_confidence": 0.923139159,
+    "positive_examples": "1141",
+    "body_size": "1236",
+    "pca_body_size": "1236",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I ?a recommendationStatus PRESENT => ?a direction FOR",
+    "head_coverage": 0.058133605,
+    "std_confidence": 0.984644914,
+    "pca_confidence": 0.984644914,
+    "positive_examples": "2052",
+    "body_size": "2084",
+    "pca_body_size": "2084",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType PROCEDURE_OR_INTERVENTION ?a hasTargetEntity ?d => ?a direction FOR",
+    "head_coverage": 0.350926398,
+    "std_confidence": 0.845125196,
+    "pca_confidence": 0.845125196,
+    "positive_examples": "12387",
+    "body_size": "14657",
+    "pca_body_size": "14657",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?f hasGradeValue ?b ?a hasSourceGradeRecord ?f => ?a hasLevelOfEvidence ?b",
+    "head_coverage": 1.0,
+    "std_confidence": 0.413822635,
+    "pca_confidence": 0.574759129,
+    "positive_examples": "9664",
+    "body_size": "23353",
+    "pca_body_size": "16814",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType TIME ?a hasParameterEntity ?d => ?a direction FOR",
+    "head_coverage": 0.073998527,
+    "std_confidence": 0.825015793,
+    "pca_confidence": 0.825015793,
+    "positive_examples": "2612",
+    "body_size": "3166",
+    "pca_body_size": "3166",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a deonticForce ?d ?a patientApplicability ?d => ?a direction NOT_STATED",
+    "head_coverage": 0.146523882,
+    "std_confidence": 0.951785057,
+    "pca_confidence": 0.951785057,
+    "positive_examples": "5172",
+    "body_size": "5434",
+    "pca_body_size": "5434",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a direction ?d ?a patientApplicability ?d => ?a direction NOT_STATED",
+    "head_coverage": 0.146495552,
+    "std_confidence": 0.972723853,
+    "pca_confidence": 0.972723853,
+    "positive_examples": "5171",
+    "body_size": "5316",
+    "pca_body_size": "5316",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType CONDITION_OR_FINDING ?a hasConditionEntity ?d => ?a direction FOR",
+    "head_coverage": 0.290186413,
+    "std_confidence": 0.772415353,
+    "pca_confidence": 0.772415353,
+    "positive_examples": "10243",
+    "body_size": "13261",
+    "pca_body_size": "13261",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType VALUE ?a hasParameterEntity ?d => ?a direction FOR",
+    "head_coverage": 0.056632104,
+    "std_confidence": 0.628023877,
+    "pca_confidence": 0.628023877,
+    "positive_examples": "1999",
+    "body_size": "3183",
+    "pca_body_size": "3183",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue ClassOfRecommendation_I ?a hasSourceGradeRecord ?d => ?a direction FOR",
+    "head_coverage": 0.06790753,
+    "std_confidence": 0.538530667,
+    "pca_confidence": 0.981170692,
+    "positive_examples": "2397",
+    "body_size": "4451",
+    "pca_body_size": "2443",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_B ?a hasSourceGradeRecord ?d => ?a direction FOR",
+    "head_coverage": 0.044790073,
+    "std_confidence": 0.501745478,
+    "pca_confidence": 0.896766875,
+    "positive_examples": "1581",
+    "body_size": "3151",
+    "pca_body_size": "1763",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasClassOfRecommendation ClassOfRecommendation_IIa ?c hasNormativeAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.030426653,
+    "std_confidence": 0.979927007,
+    "pca_confidence": 0.979927007,
+    "positive_examples": "1074",
+    "body_size": "1096",
+    "pca_body_size": "1096",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d hasGradeValue LevelOfEvidence_C ?a hasSourceGradeRecord ?d => ?a direction FOR",
+    "head_coverage": 0.078729673,
+    "std_confidence": 0.484737485,
+    "pca_confidence": 0.859307359,
+    "positive_examples": "2779",
+    "body_size": "5733",
+    "pca_body_size": "3234",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d entityType POPULATION ?a hasPopulationEntity ?d => ?a direction FOR",
+    "head_coverage": 0.250184146,
+    "std_confidence": 0.773698966,
+    "pca_confidence": 0.773698966,
+    "positive_examples": "8831",
+    "body_size": "11414",
+    "pca_body_size": "11414",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_B ?c hasNormativeAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.029860049,
+    "std_confidence": 0.876142976,
+    "pca_confidence": 0.876142976,
+    "positive_examples": "1054",
+    "body_size": "1203",
+    "pca_body_size": "1203",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d instance_of structural_class_of_chemical_entities ?a subclass_of ?d => ?a instance_of type_of_chemical_entity",
+    "head_coverage": 0.059888916,
+    "std_confidence": 0.624685139,
+    "pca_confidence": 0.6342711,
+    "positive_examples": "248",
+    "body_size": "397",
+    "pca_body_size": "391",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?d instance_of group_or_class_of_chemical_substances ?a subclass_of ?d => ?a instance_of type_of_chemical_entity",
+    "head_coverage": 0.099975851,
+    "std_confidence": 0.81496063,
+    "pca_confidence": 0.829659319,
+    "positive_examples": "414",
+    "body_size": "508",
+    "pca_body_size": "499",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasClassOfRecommendation ClassOfRecommendation_I ?c hasNormativeAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.055357244,
+    "std_confidence": 0.982403218,
+    "pca_confidence": 0.982403218,
+    "positive_examples": "1954",
+    "body_size": "1989",
+    "pca_body_size": "1989",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c drug_or_therapy_used_for_treatment ?a ?c instance_of symptom_type => ?a instance_of type_of_chemical_entity",
+    "head_coverage": 0.038155035,
+    "std_confidence": 0.708520179,
+    "pca_confidence": 0.877777778,
+    "positive_examples": "158",
+    "body_size": "223",
+    "pca_body_size": "180",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c drug_or_therapy_used_for_treatment ?a ?c instance_of symptom_or_sign => ?a instance_of type_of_chemical_entity",
+    "head_coverage": 0.084037672,
+    "std_confidence": 0.713114754,
+    "pca_confidence": 0.818823529,
+    "positive_examples": "348",
+    "body_size": "488",
+    "pca_body_size": "425",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c drug_or_therapy_used_for_treatment ?a ?c instance_of type_of_disease => ?a instance_of type_of_chemical_entity",
+    "head_coverage": 0.125815021,
+    "std_confidence": 0.677503251,
+    "pca_confidence": 0.806501548,
+    "positive_examples": "521",
+    "body_size": "769",
+    "pca_body_size": "646",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c hasLevelOfEvidence LevelOfEvidence_C ?c hasNormativeAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.05481897,
+    "std_confidence": 0.854304636,
+    "pca_confidence": 0.854304636,
+    "positive_examples": "1935",
+    "body_size": "2265",
+    "pca_body_size": "2265",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasConditionEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.320499745,
+    "std_confidence": 0.773326953,
+    "pca_confidence": 0.773326953,
+    "positive_examples": "11313",
+    "body_size": "14629",
+    "pca_body_size": "14629",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a deonticForce ?d ?a direction ?d => ?a direction NOT_STATED",
+    "head_coverage": 0.205394073,
+    "std_confidence": 0.972240848,
+    "pca_confidence": 0.972240848,
+    "positive_examples": "7250",
+    "body_size": "7457",
+    "pca_body_size": "7457",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasParameterEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.272480027,
+    "std_confidence": 0.745986194,
+    "pca_confidence": 0.745986194,
+    "positive_examples": "9618",
+    "body_size": "12893",
+    "pca_body_size": "12893",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c entityType POPULATION ?c occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.251034053,
+    "std_confidence": 0.77152808,
+    "pca_confidence": 0.77152808,
+    "positive_examples": "8861",
+    "body_size": "11485",
+    "pca_body_size": "11485",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasPopulationEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.250269137,
+    "std_confidence": 0.773622909,
+    "pca_confidence": 0.773622909,
+    "positive_examples": "8834",
+    "body_size": "11419",
+    "pca_body_size": "11419",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?c entityType PROCEDURE_OR_INTERVENTION ?c occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.377585132,
+    "std_confidence": 0.840459074,
+    "pca_confidence": 0.840459074,
+    "positive_examples": "13328",
+    "body_size": "15858",
+    "pca_body_size": "15858",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?b occursInAssertion ?a => ?a hasConditionEntity ?b",
+    "head_coverage": 0.066710727,
+    "std_confidence": 0.374709977,
+    "pca_confidence": 0.99568434,
+    "positive_examples": "1615",
+    "body_size": "4310",
+    "pca_body_size": "1622",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_C ?b occursInAssertion ?a => ?a hasConditionEntity ?b",
+    "head_coverage": 0.12115329,
+    "std_confidence": 0.337981102,
+    "pca_confidence": 0.993900373,
+    "positive_examples": "2933",
+    "body_size": "8678",
+    "pca_body_size": "2951",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?c entityType CONDITION_OR_FINDING ?c occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.335996374,
+    "std_confidence": 0.788144604,
+    "pca_confidence": 0.788144604,
+    "positive_examples": "11860",
+    "body_size": "15048",
+    "pca_body_size": "15048",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasTargetEntity ?d ?d occursInAssertion ?a => ?a direction FOR",
+    "head_coverage": 0.697404952,
+    "std_confidence": 0.726058104,
+    "pca_confidence": 0.726058104,
+    "positive_examples": "24617",
+    "body_size": "33905",
+    "pca_body_size": "33905",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?b entityType CONDITION_OR_FINDING ?b occursInAssertion ?a => ?a hasConditionEntity ?b",
+    "head_coverage": 0.870254864,
+    "std_confidence": 0.853992704,
+    "pca_confidence": 0.995275888,
+    "positive_examples": "21068",
+    "body_size": "24670",
+    "pca_body_size": "21168",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?a deonticForce ?b ?a recommendationStatus NOT_A_RECOMMENDATION => ?a direction ?b",
+    "head_coverage": 0.188424273,
+    "std_confidence": 0.999699384,
+    "pca_confidence": 0.999699384,
+    "positive_examples": "6651",
+    "body_size": "6653",
+    "pca_body_size": "6653",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a patientApplicability ?b ?a recommendationStatus NOT_A_RECOMMENDATION => ?a direction ?b",
+    "head_coverage": 0.142104369,
+    "std_confidence": 0.753945588,
+    "pca_confidence": 0.753945588,
+    "positive_examples": "5016",
+    "body_size": "6653",
+    "pca_body_size": "6653",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a deonticForce ?b ?a patientApplicability ?b => ?a direction ?b",
+    "head_coverage": 0.149980169,
+    "std_confidence": 0.97423629,
+    "pca_confidence": 0.97423629,
+    "positive_examples": "5294",
+    "body_size": "5434",
+    "pca_body_size": "5434",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_B ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.038017303,
+    "std_confidence": 0.368171021,
+    "pca_confidence": 0.981012658,
+    "positive_examples": "1705",
+    "body_size": "4631",
+    "pca_body_size": "1738",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?a hasLevelOfEvidence LevelOfEvidence_C ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.067160186,
+    "std_confidence": 0.347084582,
+    "pca_confidence": 0.983349657,
+    "positive_examples": "3012",
+    "body_size": "8678",
+    "pca_body_size": "3063",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_IIa ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.031149661,
+    "std_confidence": 0.32412993,
+    "pca_confidence": 0.983802817,
+    "positive_examples": "1397",
+    "body_size": "4310",
+    "pca_body_size": "1420",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?b occursInAssertion ?a ?a recommendationStatus NOT_A_RECOMMENDATION => ?a hasTargetEntity ?b",
+    "head_coverage": 0.210020514,
+    "std_confidence": 0.49402077,
+    "pca_confidence": 0.998621713,
+    "positive_examples": "9419",
+    "body_size": "19066",
+    "pca_body_size": "9432",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?a direction NOT_STATED ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.224959864,
+    "std_confidence": 0.495214254,
+    "pca_confidence": 0.998416625,
+    "positive_examples": "10089",
+    "body_size": "20373",
+    "pca_body_size": "10105",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?a hasClassOfRecommendation ClassOfRecommendation_I ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.058642526,
+    "std_confidence": 0.369745536,
+    "pca_confidence": 0.981709593,
+    "positive_examples": "2630",
+    "body_size": "7113",
+    "pca_body_size": "2679",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?b occursInAssertion ?a ?a operation PERFORM => ?a hasTargetEntity ?b",
+    "head_coverage": 0.204535319,
+    "std_confidence": 0.402872326,
+    "pca_confidence": 0.985496347,
+    "positive_examples": "9173",
+    "body_size": "22769",
+    "pca_body_size": "9308",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?b entityType MEDICATION ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.368600606,
+    "std_confidence": 0.895940599,
+    "pca_confidence": 0.986984298,
+    "positive_examples": "16531",
+    "body_size": "18451",
+    "pca_body_size": "16749",
+    "functional_variable": "?b"
+  },
+  {
+    "rule": "?b entityType POPULATION ?b occursInAssertion ?a => ?a hasPopulationEntity ?b",
+    "head_coverage": 0.999583021,
+    "std_confidence": 0.982297984,
+    "pca_confidence": 0.997337327,
+    "positive_examples": "11986",
+    "body_size": "12202",
+    "pca_body_size": "12018",
+    "functional_variable": "?a"
+  },
+  {
+    "rule": "?b entityType PROCEDURE_OR_INTERVENTION ?b occursInAssertion ?a => ?a hasTargetEntity ?b",
+    "head_coverage": 0.359503211,
+    "std_confidence": 0.851716852,
+    "pca_confidence": 0.988716502,
+    "positive_examples": "16123",
+    "body_size": "18930",
+    "pca_body_size": "16307",
+    "functional_variable": "?b"
+  }
+]
