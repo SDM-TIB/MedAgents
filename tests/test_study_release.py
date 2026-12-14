@@ -132,7 +132,12 @@ def test_export_is_sealed_reproducible_and_passes_the_guard(study, capsys):
     assert not record["checks"]["blocked"] and not record["checks"]["pending"]
     assert record["withheld"][UPSTREAM] == 1 and sum(record["withheld"].values()) == 2
     assert record["tables"] == {
-        "verified": ["evidence_chain.tsv", "tables/dev_primary.md", "tables/dev_primary.tex", "tables/dev_primary.tsv"],
+        "verified": [
+            "evidence_chain.tsv",
+            "tables/dev_primary.md",
+            "tables/dev_primary.tex",
+            "tables/dev_primary.tsv",
+        ],
         "absent": [],
     }
 

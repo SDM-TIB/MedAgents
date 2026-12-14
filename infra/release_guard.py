@@ -30,6 +30,16 @@ SELECTED = "agent/models/SELECTED.yaml"
 BENCHMARK = {"benchmark/" + p for p in ("dev.jsonl", "test.jsonl", "evidence.tsv", "verification.tsv")}
 BENCHMARK_JSONL = {"benchmark/dev.jsonl", "benchmark/test.jsonl"}
 CATALOG = {"corpus/" + p + ".tsv" for p in ("documents", "families", "pages")}
+# Guideline page images in the presentation, published with the approval recorded in docs/RIGHTS.md.
+# Only these exact bytes at these paths may ship. Any other binary stays blocked.
+PRESENTATION_IMAGES = {
+    "paper/presentation/img/esc-hf-2021-p0022.png": "fa62a650286d29f064c34a2f0ecc782990f66d78b31992ca0eeef8277b111331",
+    "paper/presentation/img/esc-hf-main.png": "18b6feb2352a17a22b98d01b714519f2efba9a0e82a59093107bfdd8c73f7265",
+    "paper/presentation/img/esc-hf-patient.png": "4fe337a2ffe6371c677f54fb4a8cff1d6d984b5b4165dc797ffbf07fa32ae492",
+    "paper/presentation/img/esc-hf-supp.png": "122d20650398e45980f02e69b0a921899d9f0983e968800ac075134a3fe1db7a",
+    "paper/presentation/img/esc-hf-update.png": "138383d0823d963288e77ba2c7bc4e507772bf38c569b30488ab7a733fcb8f9f",
+    "paper/presentation/img/fig-2.png": "e9421c64f6f1f9f534ce7f4a78ed288b87d8a8498827b71570479f14f7a6d87f",
+}
 MODELS = {"qwen4", "inkling2", "lfm3", "astra"}
 MODEL_FILES = {f"agent/models/{name}.yaml" for name in MODELS}
 JUDGES = {"eval/judge.yaml", "eval/gemma.json"}
@@ -168,7 +178,12 @@ def path_issue(name, scope):
         return "private-path"
     if scope == "corpus" and not CORPUS_PATH.fullmatch(name):
         return "outside-corpus-scope"
-    if path.suffix not in TEXT_TYPES and path.name not in ROOT_FILES and name != IMAGE:
+    if (
+        path.suffix not in TEXT_TYPES
+        and path.name not in ROOT_FILES
+        and name != IMAGE
+        and name not in PRESENTATION_IMAGES
+    ):
         return "unexpected-file-type"
     return None
 
@@ -247,7 +262,10 @@ def contained_values(text, *, allow_benchmark=False):
                 if (
                     {"run_id", "question_id", "type", "seq"} <= value.keys()
                     or {"role", "content"} <= value.keys()
-                    or (not allow_benchmark and {"question", "criteria", "answerable", "evidence"} <= value.keys())
+                    or (
+                        not allow_benchmark
+                        and {"question", "criteria", "answerable", "evidence"} <= value.keys()
+                    )
                     or {"raw_output", "tool_result", "page_ocr", "ocr_text", "transcript"} & value.keys()
                 ):
                     yield None
@@ -445,7 +463,12 @@ def check_full(files, digests, report):
         report.reject("unverified-inventory")
     p1 = {p for p in files if re.fullmatch(r"protocols/P1[\w.-]*\.md", p)} | {"protocols/P1.md"}
     benchmark = check_lock(
-        LOCK, files, digests, BENCHMARK | CATALOG | p1 | {"protocols/P1.sha256"}, report, distinct_splits=True
+        LOCK,
+        files,
+        digests,
+        BENCHMARK | CATALOG | p1 | {"protocols/P1.sha256"},
+        report,
+        distinct_splits=True,
     )
     model_files = MODEL_FILES | {
         p for p in files if re.fullmatch(r"agent/models/[^/]+\.yaml", p) and p != SELECTED
@@ -517,6 +540,9 @@ def inspect(root, entries, scope, protected, *, index=False):
         digest = sha(raw)
         if digest in protected:
             report.reject("protected-fingerprint", name)
+        elif name in PRESENTATION_IMAGES:
+            if digest != PRESENTATION_IMAGES[name]:
+                report.reject("unverified-presentation-image", name)
         elif name != IMAGE and (issue := content_issue(raw, protected, name=name)):
             report.reject(issue, name)
         files[name], digests[name] = raw, digest

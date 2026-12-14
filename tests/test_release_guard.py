@@ -271,7 +271,11 @@ def test_public_locks_verify_benchmark_files_and_detect_drift(full, capsys):
     args = ["--candidate", str(full)]
     assert guard.main(args) == 0
     assert json.loads(capsys.readouterr().out)["passed"]
-    put(full, "benchmark/test.jsonl", b'{"question":"tampered","criteria":[],"answerable":false,"evidence":[]}\n')
+    put(
+        full,
+        "benchmark/test.jsonl",
+        b'{"question":"tampered","criteria":[],"answerable":false,"evidence":[]}\n',
+    )
     assert guard.main(args) == 1
     assert "invalid-lock benchmark/LOCK.sha256" in capsys.readouterr().out
 
@@ -341,6 +345,19 @@ def test_only_the_frozen_container_bootstrap_has_a_reviewed_remote_home():
     assert scanner.content_issue(payload, set(), name="copy.py") == "private-path"
     assert scanner.content_issue(payload, set(), name=scanner.LAUNCHER) is None
     assert scanner.content_issue(payload + b"\n", set(), name=scanner.LAUNCHER) == "private-path"
-    assert scanner.content_issue(
-        payload, {scanner.sha(payload.strip())}, name=scanner.LAUNCHER
-    ) == "protected-fingerprint"
+    assert (
+        scanner.content_issue(payload, {scanner.sha(payload.strip())}, name=scanner.LAUNCHER)
+        == "protected-fingerprint"
+    )
+
+
+def test_presentation_images_ship_only_with_pinned_bytes(full, monkeypatch):
+    name = "paper/presentation/img/fig-2.png"
+    image = b"\x89PNG\r\n\x1a\n\x00synthetic"
+    monkeypatch.setitem(guard.PRESENTATION_IMAGES, name, guard.sha(image))
+    put(full, name, image)
+    assert name not in str(check(full, "full")["blocked"])
+    put(full, name, image + b"changed")
+    assert "unverified-presentation-image" in check(full, "full")["blocked"]
+    put(full, "paper/presentation/img/other.png", image)
+    assert "unexpected-file-type" in check(full, "full")["blocked"]

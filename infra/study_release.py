@@ -116,6 +116,8 @@ SHIPPED_BY_NAME = frozenset(
         "infra/umls/schema.sql",
         "infra/umls/setup.sh",
         "paper/evidence_chain.tsv",
+        "paper/presentation/index.html",
+        *guard.PRESENTATION_IMAGES,
         "paper/provenance.json",
         "paper/deck.css",
         "paper/edition.json",

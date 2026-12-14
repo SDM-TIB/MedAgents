@@ -17,12 +17,14 @@ A checksum identifies bytes and does not authorize access or reuse.
 The benchmark files benchmark/dev.jsonl, benchmark/test.jsonl,
 benchmark/evidence.tsv, benchmark/verification.tsv and
 benchmark/brink_medical_review_map.tsv, the question-level evidence chain
-paper/evidence_chain.tsv and the tables under paper/tables/ are published
-with the approval recorded in docs/RIGHTS.md. No license has been granted for
-them yet. Publication alone does not grant permission to copy, modify or
-redistribute them. No general CC BY grant has been made for the benchmark,
-annotations, transcripts, catalog, traces or derived artifacts. Future grants must identify each cleared
-item and version explicitly. See docs/RIGHTS.md for the decision procedure.
+paper/evidence_chain.tsv, the tables under paper/tables/ and the
+presentation under paper/presentation/ with its six guideline page images
+are published with the approval recorded in docs/RIGHTS.md. No license has
+been granted for them yet. Publication alone does not grant permission to
+copy, modify or redistribute them. No general CC BY grant has been made for
+the benchmark, annotations, transcripts, catalog, traces or derived
+artifacts. Future grants must identify each cleared item and version
+explicitly. See docs/RIGHTS.md for the decision procedure.
 
 Nothing here restricts rights already available from the original licensors,
 applicable exceptions and limitations, or uses for which permission is not
