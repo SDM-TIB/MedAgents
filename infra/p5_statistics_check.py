@@ -3,10 +3,21 @@
 Inputs are finished, accepted evaluation artifacts: ``manifest.json``, ``scores.tsv``, ``scores.jsonl``,
 ``response_audit.jsonl`` and ``summary.json`` of a P5 score run, ``deltas.jsonl``, ``preferences.jsonl`` and
 ``summary.json`` of a P5 comparison, the selection record and the receipts of one registered study phase.
-The check rebuilds every denominator, the strict primary endpoint, the paired differences, the whole-family
+The check rebuilds every denominator, the primary endpoint, the paired differences, the whole-family
 percentile intervals and the P3 selection rule from the individual rows and compares them with the reported
-summaries. It uses sixteen tabular columns per question and nothing else: no question, answer, reference,
-claim, atom, judge reason or image. By default no file that holds free text is opened: the rows come from
+summaries. It uses the tabular columns per question and nothing else: no question, answer, reference,
+claim, atom, judge reason or image.
+
+Two registered score schemas are read, recognized by the header of ``scores.tsv``:
+
+    P5-v2   protocols/P5-v2.md: fifteen columns, primary endpoint ``correct``. A gap is correct by genuine
+            abstention; an answerable question is correct when the decision is correct and every reference
+            criterion is met (``content_pass``). ``evidence_pass`` and ``strict`` no longer exist.
+    P5-v1   protocols/P5.md 1.3.1: sixteen columns, primary endpoint ``strict``, retained read-only for the
+            original sealed runs. The P3 selection record and the phase receipts point to these runs, and
+            P5-v2.md section 3 keeps them untouched. The P3 selection rule is registered on v1 strict.
+
+One comparison, selection or phase never mixes the two schemas. By default no file that holds free text is opened: the rows come from
 ``scores.tsv``. With ``--json-rows`` the lines of ``scores.jsonl`` and ``preferences.jsonl`` are parsed as
 well, reduced to the listed fields and compared; their other fields are dropped unseen. Nothing is written,
 no model is called and no judgment is repeated. It needs the Python standard library only and shares no
@@ -39,7 +50,7 @@ from itertools import pairwise
 from pathlib import Path
 from random import Random
 
-# Registered constants of protocols/P5.md 1.3.1 and protocols/P3.md 1.1.2, restated on purpose.
+# Registered constants of protocols/P5.md 1.3.1, protocols/P5-v2.md and protocols/P3.md 1.1.2, restated on purpose.
 SEED = 20261213
 REPLICATES = 10_000
 MINIMUM_FAMILIES = 20
@@ -54,8 +65,7 @@ REPORTED_REASONS = FAILED_STATUS + (
     "unnecessary_abstention",
 )
 AUDIENCES = ("expert", "patient")
-DECIDING_LAYERS = frozenset({"abstention", "atomize", "content", "evidence"})  # Can change strict success.
-COLUMNS = (
+COLUMNS = (  # P5-v2, the active schema.
     "question_id",
     "family_id",
     "audience",
@@ -65,14 +75,39 @@ COLUMNS = (
     "decision",
     "decision_reason",
     "content_pass",
-    "evidence_pass",
     "audience_pass",
     "skill_correct",
-    "strict",
+    "correct",
     "elapsed_seconds",
     "judge_errors",
     "judge_group",
 )
+COLUMNS_V1 = (  # P5 1.3.1, retained read-only for the original sealed runs.
+    *COLUMNS[:9],
+    "evidence_pass",
+    "audience_pass",
+    "skill_correct",
+    "strict",
+    *COLUMNS[12:],
+)
+SCHEMAS = {
+    "P5-v2": {
+        "columns": COLUMNS,
+        "endpoint": "correct",
+        "label": "Correct (P5 v2)",
+        "judged": ("content_pass", "audience_pass"),
+        "deciding": frozenset({"abstention", "content"}),  # Judge layers that can change correct.
+        "foreign": ("strict", "evidence_pass"),
+    },
+    "P5-v1": {
+        "columns": COLUMNS_V1,
+        "endpoint": "strict",
+        "label": "Strict success",
+        "judged": ("content_pass", "evidence_pass", "audience_pass"),
+        "deciding": frozenset({"abstention", "atomize", "content", "evidence"}),
+        "foreign": ("correct",),
+    },
+}
 DELTA_FIELDS = ("question_id", "family_id", "audience", "answerable", "baseline_route", "candidate_route")
 DELTA_FIELDS += ("baseline", "candidate", "delta")
 PREFERENCE_FIELDS = ("question_id", "family_id", "audience", "answerable", "equal_input_protocol")
@@ -81,17 +116,7 @@ GENERATOR_NOTE = (
     "The protocol fixes the seed but no generator. Used here: CPython Mersenne Twister, one position "
     "floor(random() * families) per draw, families in sorted order, stream restarted for every interval."
 )
-SCORE_LIMITS = (
-    "Judge verdicts are taken as recorded. No judgment is repeated, recomputed or shown.",
-    (
-        "strict is checked against decision, content_pass and evidence_pass. Faithful atomization lies in the "
-        "judgment bodies and is visible here only as an upper count (changed_decomposition)."
-    ),
-    (
-        "Not recomputed: criterion_counts, atom_counts, unassessed_atoms, answers_without_decomposition, "
-        "unseen_citations, unlinked_answer, changed_decomposition, meaning, generator_metadata and the judge "
-        "transport fields of summary.json."
-    ),
+_SHARED_LIMITS = (
     (
         "Whether every locked question is present needs the question file, which is never opened. Use "
         "--expect-questions, a sealed screen or the cross-arm comparison of a phase."
@@ -103,6 +128,33 @@ SCORE_LIMITS = (
         "the answers and supports no clinical statement."
     ),
 )
+SCORE_LIMITS = {
+    "P5-v2": (
+        "Judge verdicts are taken as recorded. No judgment is repeated, recomputed or shown.",
+        (
+            "correct is checked against decision and content_pass. Whether content_pass equals 'every "
+            "reference criterion met' lies in the judgment bodies; p5_level_check.py checks that."
+        ),
+        (
+            "Not recomputed: criterion_counts, meaning, generator_metadata, judge_calls, judge_registration "
+            "and the judge transport fields of summary.json."
+        ),
+        *_SHARED_LIMITS,
+    ),
+    "P5-v1": (
+        "Judge verdicts are taken as recorded. No judgment is repeated, recomputed or shown.",
+        (
+            "strict is checked against decision, content_pass and evidence_pass. Faithful atomization lies in "
+            "the judgment bodies and is visible here only as an upper count (changed_decomposition)."
+        ),
+        (
+            "Not recomputed: criterion_counts, atom_counts, unassessed_atoms, answers_without_decomposition, "
+            "unseen_citations, unlinked_answer, changed_decomposition, meaning, generator_metadata and the "
+            "judge transport fields of summary.json."
+        ),
+        *_SHARED_LIMITS,
+    ),
+}
 COMPARE_LIMITS = (
     "Both arms are taken from their score runs as recorded. No judgment or preference is repeated.",
     (
@@ -176,16 +228,45 @@ def read_lines(path: Path, fields: tuple[str, ...], optional: tuple[str, ...] = 
 # Inputs
 
 
-def score_row(raw: dict, source: str) -> dict:
-    """Validate the sixteen tabular columns of one question."""
-    row = {column: raw[column] for column in COLUMNS}
+def schema_of(fields) -> str:
+    """The registered schema whose columns a record or header carries, exactly for a header."""
+    fields = list(fields)
+    for name, schema in SCHEMAS.items():
+        if fields == list(schema["columns"]):
+            return name
+    present = set(fields)
+    found = [
+        name
+        for name, schema in SCHEMAS.items()
+        if set(schema["columns"]) <= present and not present & set(schema["foreign"])
+    ]
+    need(len(found) == 1, "The record carries neither the P5-v2 nor the P5-v1 columns")
+    return found[0]
+
+
+def schema_name(rows: list[dict]) -> str:
+    names = {row["schema"] for row in rows}
+    need(len(names) == 1, "P5-v1 and P5-v2 score rows are mixed")
+    return names.pop()
+
+
+def endpoint(rows: list[dict]) -> str:
+    """The primary endpoint column of the rows: strict under P5-v1, correct under P5-v2."""
+    return SCHEMAS[schema_name(rows)]["endpoint"]
+
+
+def score_row(raw: dict, source: str, schema: str | None = None) -> dict:
+    """Validate the tabular columns of one question under its registered schema."""
+    schema = schema or schema_of(raw)
+    spec = SCHEMAS[schema]
+    row = {column: raw[column] for column in spec["columns"]}
     for column in ("question_id", "family_id", "status", "decision_reason", "judge_group"):
         need(isinstance(row[column], str) and row[column], f"{source}: invalid {column}")
     need(row["audience"] in AUDIENCES, f"{source}: invalid audience")
     need(row["model"] is None or isinstance(row["model"], str), f"{source}: invalid model")
-    for column in ("answerable", "decision", "strict"):
+    for column in ("answerable", "decision", spec["endpoint"]):
         need(type(row[column]) is bool, f"{source}: invalid {column}")
-    for column in ("content_pass", "evidence_pass", "audience_pass", "skill_correct"):
+    for column in (*spec["judged"], "skill_correct"):
         need(row[column] is None or type(row[column]) is bool, f"{source}: invalid {column}")
     seconds = row["elapsed_seconds"]
     timed = type(seconds) in (int, float) and math.isfinite(seconds) and seconds >= 0
@@ -194,6 +275,7 @@ def score_row(raw: dict, source: str) -> dict:
     errors = row["judge_errors"]
     typed = isinstance(errors, dict) and all(isinstance(reason, str) for reason in errors.values())
     need(typed, f"{source}: invalid judge_errors")
+    row["schema"] = schema
     return row
 
 
@@ -206,23 +288,27 @@ def table_rows(path: Path) -> list[dict]:
             records = list(reader)
     except (OSError, ValueError, csv.Error) as error:
         raise Rejected(f"Unreadable {path.name} ({type(error).__name__})") from None
-    need(reader.fieldnames == list(COLUMNS), "scores.tsv has unexpected columns")
+    header = list(reader.fieldnames or ())
+    known = [name for name, spec in SCHEMAS.items() if header == list(spec["columns"])]
+    need(known, "scores.tsv has neither the P5-v2 nor the P5-v1 columns")
+    schema = known[0]
+    spec = SCHEMAS[schema]
     rows = []
     for number, record in enumerate(records, start=2):
         source = f"scores.tsv row {number}"
         need(None not in record and None not in record.values(), f"{source}: wrong number of cells")
         raw = dict(record)
         try:
-            for column in ("answerable", "decision", "strict"):
+            for column in ("answerable", "decision", spec["endpoint"]):
                 raw[column] = flag[raw[column]]
-            for column in ("content_pass", "evidence_pass", "audience_pass", "skill_correct"):
+            for column in (*spec["judged"], "skill_correct"):
                 raw[column] = flag[raw[column]] if raw[column] else None
             raw["model"] = raw["model"] or None
             raw["elapsed_seconds"] = float(raw["elapsed_seconds"]) if raw["elapsed_seconds"] else None
             raw["judge_errors"] = json.loads(raw["judge_errors"])
         except (KeyError, ValueError):
             raise Rejected(f"{source}: malformed cell") from None
-        rows.append(score_row(raw, source))
+        rows.append(score_row(raw, source, schema))
     return rows
 
 
@@ -262,14 +348,26 @@ def load_score(folder: Path, tabular_only: bool = False) -> dict:
     )
     rows = table_rows(folder / "scores.tsv")
     need(rows, "scores.tsv holds no question")
+    schema = rows[0]["schema"]
+    if manifest["parameters"].get("rescore_protocol") == "P5-v2":
+        need(
+            schema == "P5-v2", "The run records rescore_protocol P5-v2 but scores.tsv has the P5-v1 columns"
+        )
     need(len({row["question_id"] for row in rows}) == len(rows), "scores.tsv repeats a question")
     mismatches = []
     if not tabular_only:
-        raw = read_lines(folder / "scores.jsonl", COLUMNS)
-        lines = [score_row(item, f"scores.jsonl line {number}") for number, item in enumerate(raw, 1)]
+        columns, foreign = SCHEMAS[schema]["columns"], SCHEMAS[schema]["foreign"]
+        raw = read_lines(folder / "scores.jsonl", columns, optional=foreign)
+        need(
+            not any(field in item for item in raw for field in foreign),
+            f"scores.jsonl carries fields of another schema than the {schema} columns of scores.tsv",
+        )
+        lines = [
+            score_row(item, f"scores.jsonl line {number}", schema) for number, item in enumerate(raw, 1)
+        ]
         same_order = [row["question_id"] for row in lines] == [row["question_id"] for row in rows]
         need(same_order, "scores.tsv and scores.jsonl list different questions")
-        for column in COLUMNS[1:]:
+        for column in columns[1:]:
             differing = [
                 a["question_id"] for a, b in zip(rows, lines, strict=True) if a[column] != b[column]
             ]
@@ -281,6 +379,7 @@ def load_score(folder: Path, tabular_only: bool = False) -> dict:
     return {
         "folder": folder,
         "name": manifest["run_id"],
+        "schema": schema,
         "manifest": manifest,
         "parameters": manifest["parameters"],
         "rows": rows,
@@ -361,8 +460,9 @@ def rate(count: int, total: int) -> dict:
     return {"count": count, "denominator": total, "rate": Fraction(count, total) if total else None}
 
 
-def strict_interval(rows: list[dict]) -> dict:
-    return family_bootstrap((row["family_id"], int(row["strict"])) for row in rows)
+def endpoint_interval(rows: list[dict], field: str) -> dict:
+    """Family interval of the primary endpoint (strict or correct) over the given rows."""
+    return family_bootstrap((row["family_id"], int(row[field])) for row in rows)
 
 
 def by_route(rows: list[dict], initial: str, field: str) -> dict:
@@ -391,6 +491,8 @@ def by_route(rows: list[dict], initial: str, field: str) -> dict:
 
 def summarize(rows: list[dict], initial: str) -> dict:
     """Every question stays in its denominator, whatever happened to its answer or its judgment."""
+    schema = schema_name(rows)
+    field = SCHEMAS[schema]["endpoint"]
     answerable = [row for row in rows if row["answerable"]]
     gaps = [row for row in rows if not row["answerable"]]
     reasons = Counter(row["decision_reason"] for row in rows)
@@ -401,27 +503,26 @@ def summarize(rows: list[dict], initial: str) -> dict:
         subset = [row for row in answerable if row["audience"] == audience]
         routed = [row for row in subset if row["skill_correct"] is not None]
         readers[audience] = {
-            "strict": strict_interval(subset),
+            field: endpoint_interval(subset, field),
             "audience_success": rate(sum(row["audience_pass"] is True for row in subset), len(subset)),
             "skill_correct": rate(sum(row["skill_correct"] for row in routed), len(routed)),
         }
     judge_errors = Counter(
         f"{layer}/{reason}" for row in rows for layer, reason in row["judge_errors"].items()
     )
-    return {
+    summary = {
         "n": len(rows),
         "families": len({row["family_id"] for row in rows}),
-        "strict": strict_interval(rows),
-        "strict_count": sum(row["strict"] for row in rows),
-        "strict_answerable": strict_interval(answerable),
+        field: endpoint_interval(rows, field),
+        f"{field}_count": sum(row[field] for row in rows),
+        f"{field}_answerable": endpoint_interval(answerable, field),
         "decision": rate(reasons["correct"], len(rows)),
         "gap_answer": rate(reasons["gap_answer"], len(gaps)),
-        "correct_abstention": rate(sum(row["strict"] for row in gaps), len(gaps)),
+        "correct_abstention": rate(sum(row[field] for row in gaps), len(gaps)),
         "unnecessary_abstention": rate(reasons["unnecessary_abstention"], len(answerable)),
         "decision_counts": dict(reasons),
         "error_counts": {reason: reasons[reason] for reason in REPORTED_REASONS},
         "content_success": rate(sum(row["content_pass"] is True for row in answerable), len(answerable)),
-        "evidence_success": rate(sum(row["evidence_pass"] is True for row in answerable), len(answerable)),
         "judge_errors": dict(judge_errors),
         "judge_error_questions": sum(bool(row["judge_errors"]) for row in rows),
         "answerable_by_audience": readers,
@@ -432,12 +533,24 @@ def summarize(rows: list[dict], initial: str) -> dict:
             "p95": quantile(times, Fraction(95, 100)) if times else None,
             "total_observed": sum(times, Fraction(0)) if times else None,
         },
-        "route_sensitivity": by_route(rows, initial, "strict"),
+        "route_sensitivity": by_route(rows, initial, field),
     }
+    if schema == "P5-v1":
+        passed = sum(row["evidence_pass"] is True for row in answerable)
+        summary["evidence_success"] = rate(passed, len(answerable))
+    return summary
 
 
 def row_findings(rows: list[dict]) -> tuple[list[str], int]:
-    """Internal contradictions of single rows, and failures explained only by decomposition fidelity."""
+    """Internal contradictions of single rows, and failures explained only by decomposition fidelity.
+
+    The fidelity count exists under P5-v1 only. P5-v2 defines correct exactly, so it is always zero there.
+    """
+    if not rows:
+        return [], 0
+    schema = schema_name(rows)
+    if schema == "P5-v2":
+        return v2_findings(rows), 0
     found: dict[str, list[str]] = {}
     fidelity = 0
     for row in rows:
@@ -473,16 +586,64 @@ def row_findings(rows: list[dict]) -> tuple[list[str], int]:
     return [f"rows: {text}: {listed(ids)}" for text, ids in found.items()], fidelity
 
 
+def allowed_reasons(status: str, answerable: bool) -> set[str]:
+    """Decision reasons that the P5 decision level allows for a recorded status."""
+    if status == "answered":
+        return {"correct" if answerable else "gap_answer"}
+    if status == "insufficient":
+        return {"unnecessary_abstention" if answerable else "correct"}
+    if status == "invalid_abstention":
+        return {"unverified_abstention", "invalid_abstention" if answerable else "gap_answer"}
+    return {status} if status in FAILED_STATUS else set()
+
+
+def v2_findings(rows: list[dict]) -> list[str]:
+    """Row contradictions under protocols/P5-v2.md section 2.
+
+    correct on a gap is the decision alone (genuine abstention). correct on an answerable question is a
+    correct decision together with content_pass, which means every reference criterion is met. A content
+    verdict exists only for an answered, answerable question, and a missing one needs a content judge error.
+    """
+    found: dict[str, list[str]] = {}
+    for row in rows:
+        status, reason, answerable = row["status"], row["decision_reason"], row["answerable"]
+        answered = status == "answered"
+        errors = row["judge_errors"]
+        problems = {
+            "status and decision_reason contradict each other": reason
+            not in allowed_reasons(status, answerable),
+            "decision is not exactly the reason correct": row["decision"] != (reason == "correct"),
+            "correct differs from a correct abstention on a gap": not answerable
+            and row["correct"] != row["decision"],
+            "correct differs from a correct decision with every criterion met": answerable
+            and row["correct"] != (row["decision"] and row["content_pass"] is True),
+            "judged layers on an answer that was never assessed": not answered
+            and any(row[layer] is not None for layer in ("content_pass", "audience_pass")),
+            "content judged on a gap": not answerable and row["content_pass"] is not None,
+            "content verdict and content judge error contradict each other": answerable
+            and answered
+            and (row["content_pass"] is None) != ("content" in errors),
+            "unverified abstention without a recorded abstention judge error": (
+                reason == "unverified_abstention" and "abstention" not in errors
+            ),
+        }
+        for text, present in problems.items():
+            if present:
+                found.setdefault(text, []).append(row["question_id"])
+    return [f"rows: {text}: {listed(ids)}" for text, ids in found.items()]
+
+
 def still_possible(row: dict) -> bool:
     """A failed question that another outcome of a failed deciding judge call could turn into a success."""
-    if row["strict"] or not DECIDING_LAYERS & row["judge_errors"].keys():
+    spec = SCHEMAS[row["schema"]]
+    if row[spec["endpoint"]] or not spec["deciding"] & row["judge_errors"].keys():
         return False
     if not row["answerable"]:
         return row["decision_reason"] == "unverified_abstention"
     return (
         row["status"] == "answered"
         and row["content_pass"] is not False
-        and row["evidence_pass"] is not False
+        and row.get("evidence_pass") is not False
     )
 
 
@@ -491,6 +652,7 @@ def pair_rows(baseline: list[dict], candidate: list[dict]) -> list[tuple[dict, d
     left = {row["question_id"]: row for row in baseline}
     right = {row["question_id"]: row for row in candidate}
     need(left.keys() == right.keys(), "The two arms hold different questions")
+    schema_name([*baseline, *candidate])  # Both arms under one schema.
     pairs = [(left[question], right[question]) for question in sorted(left)]
     matched = all(x[key] == y[key] for x, y in pairs for key in ("family_id", "audience", "answerable"))
     need(matched, "The two arms differ in family, audience or answerability")
@@ -499,17 +661,19 @@ def pair_rows(baseline: list[dict], candidate: list[dict]) -> list[tuple[dict, d
 
 def paired(pairs: list[tuple[dict, dict]]) -> dict:
     """Candidate minus baseline per question, always over the complete denominator."""
-    deltas = [(x["family_id"], int(y["strict"]) - int(x["strict"])) for x, y in pairs]
+    field = endpoint([row for pair in pairs for row in pair]) if pairs else "correct"
+    deltas = [(x["family_id"], int(y[field]) - int(x[field])) for x, y in pairs]
     return {
         **family_bootstrap(deltas),
-        "baseline": sum(x["strict"] for x, _ in pairs),
-        "candidate": sum(y["strict"] for _, y in pairs),
+        "baseline": sum(x[field] for x, _ in pairs),
+        "candidate": sum(y[field] for _, y in pairs),
         "improved": sum(delta == 1 for _, delta in deltas),
         "worsened": sum(delta == -1 for _, delta in deltas),
     }
 
 
 def comparison(pairs: list[tuple[dict, dict]], initial: str) -> dict:
+    key = endpoint([row for pair in pairs for row in pair]) + "_delta"
     timed = [
         (x["family_id"], y["elapsed_seconds"] - x["elapsed_seconds"])
         for x, y in pairs
@@ -520,7 +684,7 @@ def comparison(pairs: list[tuple[dict, dict]], initial: str) -> dict:
         routes.setdefault((x["judge_group"], y["judge_group"]), []).append((x, y))
     unaffected = [(x, y) for x, y in pairs if {x["judge_group"], y["judge_group"]} <= {initial, "no_judge"}]
     return {
-        "strict_delta": paired(pairs),
+        key: paired(pairs),
         "direction": "candidate_minus_baseline",
         "answerable": paired([(x, y) for x, y in pairs if x["answerable"]]),
         "gaps": paired([(x, y) for x, y in pairs if not x["answerable"]]),
@@ -529,7 +693,7 @@ def comparison(pairs: list[tuple[dict, dict]], initial: str) -> dict:
         "decision_transitions": dict(Counter(f"{x['status']}_to_{y['status']}" for x, y in pairs)),
         "route_sensitivity": {
             "descriptive_only": True,
-            "endpoint": "strict_delta",
+            "endpoint": key,
             "by_group": [
                 {"baseline_route": a, "candidate_route": b, "delta": paired(routes[a, b])}
                 for a, b in sorted(routes)
@@ -705,19 +869,29 @@ def signature(rows: list[dict]) -> str:
     return sha256(json.dumps(identity).encode()).hexdigest()
 
 
-def run_notes(manifest: dict) -> list[str]:
+def run_notes(manifest: dict, schema: str) -> list[str]:
     notes = []
     if manifest.get("dirty"):
         notes.append("The run manifest records a dirty working tree.")
     if manifest.get("version") != "P5-1.3.1":
         found = code(manifest.get("version"))
-        notes.append(f"The run records evaluator version {found}. This check restates P5 1.3.1.")
+        notes.append(f"The run records evaluator version {found}. This check restates P5 1.3.1 and P5-v2.")
+    rescored = (manifest.get("parameters") or {}).get("rescore_protocol")
+    if schema == "P5-v2" and rescored == "P5-v2":
+        source = code((manifest.get("parameters") or {}).get("rescore_from"))
+        notes.append(f"Offline P5-v2 rescore of {source}, checked under protocols/P5-v2.md.")
+    elif schema == "P5-v2":
+        notes.append("P5-v2 columns without a recorded rescore: checked under protocols/P5-v2.md.")
+    else:
+        notes.append("P5-v1 columns: checked under protocols/P5.md 1.3.1 (strict), not under P5-v2.")
     return notes
 
 
 def score_report(run: dict, expect_questions: int | None = None) -> dict:
     rows, summary, parameters = run["rows"], run["summary"], run["parameters"]
-    deviations, notes = list(run["mismatches"]), run_notes(run["manifest"])
+    schema = schema_name(rows)
+    field = SCHEMAS[schema]["endpoint"]
+    deviations, notes = list(run["mismatches"]), run_notes(run["manifest"], schema)
     findings, fidelity = row_findings(rows)
     deviations += findings
     initial = parameters.get("judge_provider")
@@ -740,7 +914,7 @@ def score_report(run: dict, expect_questions: int | None = None) -> dict:
     if run["audit"]["duplicate"] != expected["error_counts"]["duplicate"]:
         deviations.append("response_audit.jsonl: duplicate entries differ from the duplicate rows")
     changed = summary.get("changed_decomposition")
-    if fidelity > (changed if type(changed) is int else 0):
+    if schema == "P5-v1" and fidelity > (changed if type(changed) is int else 0):
         deviations.append(
             f"rows: {fidelity} strict failures have a correct decision, content and evidence, "
             f"more than changed_decomposition = {show(changed)} can explain"
@@ -749,9 +923,9 @@ def score_report(run: dict, expect_questions: int | None = None) -> dict:
         deviations.append(f"rows: {len(rows)} questions scored, {expect_questions} expected")
     if not run["digests"].get("scores.jsonl"):
         notes.append("scores.jsonl was not opened and not compared with scores.tsv. --json-rows does that.")
-    if expected["strict"]["families"] < MINIMUM_FAMILIES:
+    if expected[field]["families"] < MINIMUM_FAMILIES:
         notes.append(f"Fewer than {MINIMUM_FAMILIES} families. Every interval is descriptive.")
-    unresolved = sum(not row["strict"] and bool(row["judge_errors"]) for row in rows)
+    unresolved = sum(not row[field] and bool(row["judge_errors"]) for row in rows)
     if unresolved:
         notes.append(
             f"{unresolved} failed questions carry a judge error. They count as failures and the "
@@ -760,6 +934,8 @@ def score_report(run: dict, expect_questions: int | None = None) -> dict:
     answerable = [row for row in rows if row["answerable"]]
     return {
         "check": "score",
+        "schema": schema,
+        "endpoint": field,
         "run": run["name"],
         "commit": run["manifest"].get("commit"),
         "generator": expected["generator"],
@@ -772,8 +948,8 @@ def score_report(run: dict, expect_questions: int | None = None) -> dict:
             "answerable": len(answerable),
             "gaps": len(rows) - len(answerable),
             **{a: sum(row["audience"] == a for row in rows) for a in AUDIENCES},
-            "strict": expected["strict_count"],
-            "strict_answerable": sum(row["strict"] for row in answerable),
+            field: expected[f"{field}_count"],
+            f"{field}_answerable": sum(row[field] for row in answerable),
             "technical_failures": {reason: expected["error_counts"][reason] for reason in TECHNICAL},
             "other_failures": {
                 reason: count
@@ -787,15 +963,15 @@ def score_report(run: dict, expect_questions: int | None = None) -> dict:
             "missing_latency": expected["elapsed_seconds"]["missing"],
         },
         "primary": {
-            "strict": brief(expected["strict"]),
-            "strict_answerable": brief(expected["strict_answerable"]),
+            field: brief(expected[field]),
+            f"{field}_answerable": brief(expected[f"{field}_answerable"]),
             "correct_abstention": expected["correct_abstention"],
-            **{f"strict_{a}": brief(expected["answerable_by_audience"][a]["strict"]) for a in AUDIENCES},
+            **{f"{field}_{a}": brief(expected["answerable_by_audience"][a][field]) for a in AUDIENCES},
         },
         "checked": {"rows": len(rows), "summary_values": cells},
         "deviations": deviations,
         "notes": notes,
-        "not_verifiable": list(SCORE_LIMITS),
+        "not_verifiable": list(SCORE_LIMITS[schema]),
     }
 
 
@@ -809,10 +985,16 @@ def compare_report(folder: Path, arms: dict[str, dict], tabular_only: bool = Fal
     )
     manifest = load_manifest(folder, "compare", files)
     bound = manifest.get("inputs_sha256") or {}
+    transitive = []
     for role, arm in arms.items():
         need(parameters.get(role) == arm["name"], f"{role} is not the score run named by the comparison")
         for name in ("manifest.json", "summary.json") + (() if tabular_only else ("scores.jsonl",)):
             listed_as = [v for key, v in bound.items() if Path(key).parts[-2:] == (arm["name"], name)]
+            if name == "summary.json" and not listed_as:
+                # The offline P5-v2 rescore binds the arm manifest only. That manifest lists the summary
+                # digest, which load_score has verified, so the summary is bound one step removed.
+                transitive.append(role)
+                continue
             need(
                 listed_as == [digest(arm["folder"] / name)], f"{role} {name} is not bound by the comparison"
             )
@@ -824,7 +1006,15 @@ def compare_report(folder: Path, arms: dict[str, dict], tabular_only: bool = Fal
         "The arms differ in split, judge settings or registered route",
     )
     pairs = pair_rows(arms["baseline"]["rows"], arms["candidate"]["rows"])
-    deviations, notes = [], run_notes(manifest)
+    schema = schema_name([*arms["baseline"]["rows"], *arms["candidate"]["rows"]])
+    field = SCHEMAS[schema]["endpoint"]
+    deviations, notes = [], run_notes(manifest, schema)
+    if transitive:
+        notes.append(
+            "summary.json of the "
+            + " and ".join(transitive)
+            + " arm is bound through the arm manifest only, not listed in the comparison manifest."
+        )
     expected = comparison(pairs, initial)
     complete = all(arm["summary"].get("complete_judgments") is True for arm in arms.values())
 
@@ -834,9 +1024,9 @@ def compare_report(folder: Path, arms: dict[str, dict], tabular_only: bool = Fal
             **{key: x[key] for key in DELTA_FIELDS[:4]},
             "baseline_route": x["judge_group"],
             "candidate_route": y["judge_group"],
-            "baseline": x["strict"],
-            "candidate": y["strict"],
-            "delta": int(y["strict"]) - int(x["strict"]),
+            "baseline": x[field],
+            "candidate": y[field],
+            "delta": int(y[field]) - int(x[field]),
         }
         for x, y in pairs
     ]
@@ -877,11 +1067,13 @@ def compare_report(folder: Path, arms: dict[str, dict], tabular_only: bool = Fal
     recorded = {role: arms[role]["parameters"].get("judge_switch") for role in arms}
     if summary.get("arm_judge_switches") != recorded:
         deviations.append("summary.json.arm_judge_switches: differs from the score manifests")
-    delta = expected["strict_delta"]
+    delta = expected[f"{field}_delta"]
     if delta["families"] < MINIMUM_FAMILIES:
         notes.append(f"Fewer than {MINIMUM_FAMILIES} families. The paired interval is descriptive.")
     return {
         "check": "compare",
+        "schema": schema,
+        "endpoint": field,
         "run": manifest["run_id"],
         "commit": manifest.get("commit"),
         "baseline": arms["baseline"]["name"],
@@ -894,13 +1086,13 @@ def compare_report(folder: Path, arms: dict[str, dict], tabular_only: bool = Fal
             "families": delta["families"],
             "answerable": expected["answerable"]["n"],
             "gaps": expected["gaps"]["n"],
-            "baseline_strict": delta["baseline"],
-            "candidate_strict": delta["candidate"],
+            f"baseline_{field}": delta["baseline"],
+            f"candidate_{field}": delta["candidate"],
             "improved": delta["improved"],
             "worsened": delta["worsened"],
             "missing_latency_pairs": expected["missing_latency_pairs"],
         },
-        "primary": {key: brief(expected[key]) for key in ("strict_delta", "answerable", "gaps")},
+        "primary": {key: brief(expected[key]) for key in (f"{field}_delta", "answerable", "gaps")},
         "writing": writing
         and {
             group: {
@@ -946,6 +1138,10 @@ def selection_report(
 ) -> dict:
     """Ranking, bounds under judge errors and their comparison with the recorded selection."""
     need(set(runs) == set(CANDIDATES), "Need exactly one score run for each of " + ", ".join(CANDIDATES))
+    need(
+        schema_name([row for run in runs.values() for row in run["rows"]]) == "P5-v1",
+        "The P3 selection is registered on P5-v1 strict success. P5-v2 runs cannot reproduce it",
+    )
     deviations, notes = [], []
     reference = signature(runs[CANDIDATES[0]]["rows"])
     for name, run in runs.items():
@@ -975,7 +1171,7 @@ def selection_report(
         rows = runs[name]["rows"]
         lower = sum(row["strict"] for row in rows)
         unresolved = sum(not row["strict"] and bool(row["judge_errors"]) for row in rows)
-        interval = strict_interval(rows)
+        interval = endpoint_interval(rows, "strict")
         records[name] = {
             "run": runs[name]["name"],
             "n": len(rows),
@@ -1336,6 +1532,8 @@ def check_phase(area: Path, runs_root: Path | None, selected: Path | None, **mod
         scored[key] = run
         reports.append({"arm": key, **score_report(run)})
     reference = next(iter(scored.values()), None)
+    if scored:
+        schema_name([row for run in scored.values() for row in run["rows"]])  # One schema per phase.
     for report, run in zip(reports, scored.values(), strict=True):
         if signature(run["rows"]) != signature(reference["rows"]):
             report["deviations"].append(
@@ -1418,21 +1616,22 @@ def render(report: dict) -> str:
     if kind == "score":
         counts, primary = report["counts"], report["primary"]
         arm = f" · arm {report['arm']}" if "arm" in report else ""
-        absent = primary["correct_abstention"]
+        absent, field = primary["correct_abstention"], report["endpoint"]
+        label = SCHEMAS[report["schema"]]["label"]
         lines = [
             f"P5 statistics check · score{arm} · {report['run']} · commit {report['commit']}",
             verdict,
+            f"Schema: {report['schema']} · primary endpoint {field}",
             f"Generator: {code(report['generator'])}",
             (
                 f"Questions: {counts['questions']} in {counts['families']} families, {counts['answerable']} "
                 f"answerable, {counts['gaps']} gaps, {counts['expert']} expert, {counts['patient']} patient"
             ),
-            f"Strict success, all questions   {counts['strict']}/{counts['questions']} = "
-            + interval(primary["strict"]),
-            f"Strict success, answerable      {counts['strict_answerable']}/{counts['answerable']} = "
-            + interval(primary["strict_answerable"]),
+            f"{label}, all questions   {counts[field]}/{counts['questions']} = " + interval(primary[field]),
+            f"{label}, answerable      {counts[field + '_answerable']}/{counts['answerable']} = "
+            + interval(primary[field + "_answerable"]),
             f"Correct abstention on gaps      {absent['count']}/{absent['denominator']} = {cell(absent['rate'])}",
-            *(f"Strict success, {a:<16}{interval(primary['strict_' + a])}" for a in AUDIENCES),
+            *(f"{label}, {a:<16}{interval(primary[field + '_' + a])}" for a in AUDIENCES),
             f"Technical failures in the denominator: {json.dumps(counts['technical_failures'])}",
             f"Other failed decisions: {json.dumps(counts['other_failures'])}",
             (
@@ -1447,21 +1646,22 @@ def render(report: dict) -> str:
             f"Checked: {json.dumps(report['checked'])}",
         ]
     elif kind == "compare":
-        counts, primary = report["counts"], report["primary"]
+        counts, primary, field = report["counts"], report["primary"], report["endpoint"]
         name = f" · {report['comparison']}" if "comparison" in report else ""
         lines = [
             f"P5 statistics check · compare{name} · {report['run']} · commit {report['commit']}",
             verdict,
             f"Candidate {report['candidate']} minus baseline {report['baseline']}, skills {report['skills']}",
+            f"Schema: {report['schema']} · primary endpoint {field}",
             (
                 f"Pairs: {counts['pairs']} in {counts['families']} families, {counts['answerable']} answerable, "
                 f"{counts['gaps']} gaps"
             ),
             (
-                f"Strict successes: baseline {counts['baseline_strict']}, candidate {counts['candidate_strict']}, "
-                f"improved {counts['improved']}, worsened {counts['worsened']}"
+                f"Successes ({field}): baseline {counts['baseline_' + field]}, candidate "
+                f"{counts['candidate_' + field]}, improved {counts['improved']}, worsened {counts['worsened']}"
             ),
-            "Paired difference, all         " + interval(primary["strict_delta"], signed=True),
+            "Paired difference, all         " + interval(primary[field + "_delta"], signed=True),
             "Paired difference, answerable  " + interval(primary["answerable"], signed=True),
             "Paired difference, gaps        " + interval(primary["gaps"], signed=True),
             f"Missing latency pairs: {counts['missing_latency_pairs']}",

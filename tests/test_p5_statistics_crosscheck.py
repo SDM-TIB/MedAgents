@@ -5,7 +5,8 @@ The evaluator is imported only for its pure functions and its two file writers, 
 temporary folder of the test. The module is skipped where the evaluator or PyYAML cannot be imported.
 
 Agreement here shows that two separately written readings of P5 give the same numbers on these inputs.
-It does not show that either reading is the right statistic.
+It does not show that either reading is the right statistic. The rows follow P5-v2
+(protocols/P5-v2.md), except for the P3 selection record, which is registered on P5-v1 strict.
 """
 
 import json
@@ -96,16 +97,8 @@ def test_run_summary_matches(seed, questions, families):
     same(reported, recomputed, partial=True, minimum=120)
     assert recomputed.keys() <= reported.keys()
     # The control leaves out only the counts that need the judgments themselves.
-    assert reported.keys() - recomputed.keys() == {
-        "criterion_counts",
-        "atom_counts",
-        "unassessed_atoms",
-        "answers_without_decomposition",
-        "unseen_citations",
-        "unlinked_answer",
-        "changed_decomposition",
-    }
-    assert check.row_findings(fixtures.typed(rows)) == ([], reported["changed_decomposition"])
+    assert reported.keys() - recomputed.keys() == {"criterion_counts"}
+    assert check.row_findings(fixtures.typed(rows)) == ([], 0)
 
 
 @pytest.mark.parametrize(("seed", "questions", "families"), [(1, 72, 24), (2, 15, 4), (3, 300, 60)])
@@ -208,8 +201,8 @@ def test_files_written_by_the_evaluator_are_read_back_in_agreement(tmp_path):
         for mode in (False, True):
             report = check.score_report(check.load_score(folder, tabular_only=mode), expect_questions=120)
             assert report["verdict"] == "agreement", report["deviations"]
-            assert report["counts"]["strict"] == summary["strict_count"]
-            assert report["counts"]["failed_only_by_decomposition"] == summary["changed_decomposition"]
+            assert report["counts"]["correct"] == summary["correct_count"]
+            assert report["counts"]["failed_only_by_decomposition"] == 0
 
     pairs = stats.pair_rows(rows["a"], rows["b"])
     summary = stats.comparison(pairs)
@@ -225,20 +218,20 @@ def test_files_written_by_the_evaluator_are_read_back_in_agreement(tmp_path):
     )
     report = check.check_compare(compared)
     assert report["verdict"] == "agreement", report["deviations"]
-    assert report["counts"]["improved"] == summary["strict_delta"]["improved"]
+    assert report["counts"]["improved"] == summary["correct_delta"]["improved"]
 
     # The same summary one unit off in a count, or beyond the tolerance in a bound, is a deviation.
-    fixtures.edit_json(compared / "summary.json", fixtures.set_path("strict_delta", "worsened", value=0))
+    fixtures.edit_json(compared / "summary.json", fixtures.set_path("correct_delta", "worsened", value=0))
     fixtures.reseal(compared)
     assert [text.split(":")[0] for text in check.check_compare(compared)["deviations"]] == [
-        "summary.json.strict_delta.worsened"
+        "summary.json.correct_delta.worsened"
     ]
 
 
 def test_selection_record_reader_matches_the_yaml_library(tmp_path):
     runs = tmp_path / "runs"
     runs.mkdir()
-    folders, rows = fixtures.screening(runs)
+    folders, rows = fixtures.screening(runs)  # P5-v1 screen scores, as the P3 rule is registered.
     record = fixtures.recorded_selection(folders, rows)
     record.update(
         model_id="fictional-org/Model-2.5-A4B-it",

@@ -1,8 +1,9 @@
-"""Fictional checks of the independent P5 level control.
+"""Fictional checks of the independent P5 v2 level control.
 
 No run, question, reference, response or image is read. The evaluator appears only in this test file,
 where it scores invented answers with a scripted judge double and writes the two reference files.
 Every free text carries the marker ZEBRA so that a report can be searched for leaked prose.
+The expected outcomes in CASES restate protocols/P5-v2.md, not the evaluator.
 """
 
 import copy
@@ -40,7 +41,7 @@ class Pages:
 
 
 class Judge:
-    """Scripted double. A string in the plan is the failure code of that task kind."""
+    """Scripted double for the P5 v2 judge tasks. A string in the plan is the failure code of that kind."""
 
     def __init__(self, plan):
         self.plan, self.calls = plan, []
@@ -54,25 +55,13 @@ class Judge:
             raise JudgeFailure(planned)
         if kind == "abstention":
             return {"genuine": planned.get("genuine", True), "reason": TEXT}
-        if kind == "atomize":
-            groups = {key: {"atoms": [f"{TEXT} {key}"]} for key in data["statements"]}
-            return {"exhaustive": True, "unlinked": planned.get("unlinked", []), "groups": groups}
         if kind == "content":
             verdicts = planned.get("verdicts", ["met"] * len(data["criteria"]))
             return {
                 "criteria": {f"K{n}": {"verdict": v, "reason": TEXT} for n, v in enumerate(verdicts, 1)},
-                "no_factual_error": planned.get("no_factual_error", True),
-                "faithful_atoms": planned.get("faithful_atoms", True),
                 "reason": TEXT,
             }
-        if kind == "evidence":
-            labels = [label for label, _, _ in images][: planned.get("images", len(images))]
-            verdict = planned.get("verdict", "supported")
-            box = {"x0": 100, "y0": 205, "x1": 333, "y1": 407, "detail": TEXT}
-            regions = [{"image": label, **box} for label in labels]
-            located = verdict in ("supported", "contradicted")
-            item = {"verdict": verdict, "regions": regions if located else [], "reason": TEXT}
-            return {"assessments": dict.fromkeys(data["atoms"], item)}
+        assert kind == "audience", kind  # P5 v2 has no atomize or evidence task.
         ratings = {key: planned.get(key, True) for key in ("language", "clarity", "framing")}
         return {**ratings, "reason": TEXT}
 
@@ -87,7 +76,9 @@ def answered(*claims, **extra):
 
 ABSTAIN = {"model": "qwen4", "status": "insufficient", "claims": []}
 EXPLAINED = {**ABSTAIN, "answer": TEXT}
-# name: (answerable, response, judge plan, expected decision_reason, expected strict)
+# name: (answerable, response, judge plan, expected decision_reason, expected correct)
+# The expectations restate protocols/P5-v2.md section 2: content_pass iff every criterion is met,
+# correct = decision on a gap and decision and content_pass on an answerable question.
 CASES = {
     "pass": (True, answered(claim("page-a"), claim("page-a", "page-b")), {}, "correct", True),
     "criterion-missing": (
@@ -97,20 +88,20 @@ CASES = {
         "correct",
         False,
     ),
-    "factual-error": (True, answered(), {"content": {"no_factual_error": False}}, "correct", False),
-    "unfaithful": (True, answered(), {"content": {"faithful_atoms": False}}, "correct", False),
-    "unsupported": (True, answered(), {"evidence": {"verdict": "unsupported"}}, "correct", False),
-    "contradicted": (True, answered(), {"evidence": {"verdict": "contradicted"}}, "correct", False),
-    "unused-citation": (True, answered(claim(*KNOWN)), {"evidence": {"images": 1}}, "correct", False),
-    "unknown-page": (True, answered(claim("page-x")), {}, "correct", False),
-    "half-known": (True, answered(claim("page-a", "page-x")), {}, "correct", False),
-    "uncited": (True, answered(claim()), {}, "correct", False),
-    "unlinked": (True, answered(), {"atomize": {"unlinked": [TEXT]}}, "correct", False),
-    "unseen": (True, answered(pages_unseen=["page-a"]), {}, "correct", False),
+    "criterion-wrong": (True, answered(), {"content": {"verdicts": ["wrong", "met"]}}, "correct", False),
+    "criterion-uncertain": (
+        True,
+        answered(),
+        {"content": {"verdicts": ["met", "uncertain"]}},
+        "correct",
+        False,
+    ),
+    # Citations no longer gate correctness in P5 v2: unknown, uncited or unseen pages leave it to content.
+    "unknown-page": (True, answered(claim("page-x")), {}, "correct", True),
+    "uncited": (True, answered(claim()), {}, "correct", True),
+    "unseen": (True, answered(pages_unseen=["page-a"]), {}, "correct", True),
     "poor-style": (True, answered(), {"audience": {"clarity": False}}, "correct", True),
-    "no-atoms": (True, answered(), {"atomize": "http_500"}, "correct", False),
     "no-content": (True, answered(), {"content": "malformed_json"}, "correct", False),
-    "no-evidence": (True, answered(), {"evidence": "invalid_judgment"}, "correct", False),
     "no-audience": (True, answered(), {"audience": "http_429"}, "correct", True),
     "abstained": (True, ABSTAIN, {}, "unnecessary_abstention", False),
     "hidden-answer": (True, EXPLAINED, {"abstention": {"genuine": False}}, "invalid_abstention", False),
@@ -172,39 +163,35 @@ def edited(rows, name, change):
 
 
 def test_fictional_cases_cover_the_intended_outcomes(reference):
-    outcome = {row["question_id"]: (row["decision_reason"], row["strict"]) for row in reference}
+    outcome = {row["question_id"]: (row["decision_reason"], row["correct"]) for row in reference}
     assert outcome == {name: case[3:] for name, case in CASES.items()}
     assert {layer for row in reference for layer in row["judge_errors"]} == set(check.LAYERS)
+    assert not any(field in row for row in reference for field in check.REMOVED)
 
 
 def test_evaluator_output_agrees_and_counts_follow_from_the_rows(reference, tmp_path, capsys):
     status, report, _ = run(tmp_path, reference, capsys)
     assert status == 0 and report["agreement"] and report["deviations"] == {}
     gaps = [row for row in reference if not row["answerable"]]
-    assert report["questions"] == len(CASES)
-    assert report["strict"] == {
+    assert report["questions"] == len(CASES) and report["protocol"] == "P5-v2"
+    assert report["correct"] == {
         "answerable questions": len(reference) - len(gaps),
-        "answerable strict": sum(row["strict"] for row in reference if row["answerable"]),
+        "answerable correct": sum(case[4] for case in CASES.values() if case[0]),
         "gap questions": len(gaps),
-        "gap strict": sum(row["strict"] for row in gaps),
+        "gap correct": sum(case[4] for case in CASES.values() if not case[0]),
     }
     for column, counts in report["levels"].items():
         assert counts.get("pass", 0) == sum(row[column] is True for row in reference)
         assert counts.get("fail", 0) == sum(row[column] is False for row in reference)
+    # By hand: content, abstention and abstention judge failures (3) decide; the audience one does not.
     assert report["counts"] == {
-        "incomplete_strict_measurement": 5,
-        "judge_error_questions": 6,
-        "linked_not_derivable": 0,
+        "incomplete_correct_measurement": 3,
+        "judge_error_questions": 4,
+        "retired_judge_calls": 0,
         "technical_failures": 5,
-        "unfaithful_decomposition": 1,
-        "unseen_citations": 1,
     }
     assert report["judge_errors"]["abstention/http_500"] == 2 and report["status"]["protocol_breach"] == 1
     assert sorted(path.name for path in (tmp_path / "run").iterdir()) == ["scores.jsonl", "scores.tsv"]
-
-
-def first_region(row):
-    return row["evidence_result"]["atoms"][0]["regions"][0]
 
 
 def drop_call(kind):
@@ -214,19 +201,27 @@ def drop_call(kind):
     return change
 
 
+def add_call(kind, error=None):
+    def change(row):
+        row["judge_assignments"].append({"kind": kind, "provider": "double", "error": error})
+
+    return change
+
+
 # Each change keeps scores.jsonl and scores.tsv in step, so only the recomputation can find it.
 CONSISTENT = {
-    "strict despite unfaithful decomposition": ("unfaithful", {"strict": True}, "strict differs"),
-    "strict despite failed content": ("criterion-missing", {"strict": True}, "strict differs"),
-    "strict despite missing evidence": ("no-evidence", {"strict": True}, "strict differs"),
-    "strict lost on a full success": ("pass", {"strict": False}, "strict differs"),
-    "strict on an answered gap": ("gap-answered", {"strict": True}, "strict differs"),
-    "strict on a missing response": ("missing", {"strict": True}, "strict differs"),
-    "gap success withheld": ("gap", {"strict": False}, "strict differs"),
+    "correct despite failed content": ("criterion-missing", {"correct": True}, "correct differs"),
+    "correct despite missing content": ("no-content", {"correct": True}, "correct differs"),
+    "correct lost on a full success": ("pass", {"correct": False}, "correct differs"),
+    "correct lost through citations": ("unknown-page", {"correct": False}, "correct differs"),
+    "correct lost through style": ("poor-style", {"correct": False}, "correct differs"),
+    "correct on an answered gap": ("gap-answered", {"correct": True}, "correct differs"),
+    "correct on a missing response": ("missing", {"correct": True}, "correct differs"),
+    "gap success withheld": ("gap", {"correct": False}, "correct differs"),
     "decision on a technical failure": ("timeout", {"decision": True}, "decision differs"),
     "unverified gap counted as correct": (
         "gap-unverified",
-        {"decision": True, "decision_reason": "correct", "strict": True},
+        {"decision": True, "decision_reason": "correct", "correct": True},
         "decision_reason differs",
     ),
     "hidden answer relabelled": (
@@ -236,14 +231,22 @@ CONSISTENT = {
     ),
     "abstention kept although not genuine": (
         "gap-hidden-answer",
-        {"status": "insufficient", "decision": True, "decision_reason": "correct", "strict": True},
+        {"status": "insufficient", "decision": True, "decision_reason": "correct", "correct": True},
         "abstention accepted without a genuine verdict",
     ),
     "content column raised": ("criterion-missing", {"content_pass": True}, "content_pass differs"),
     "content verdict raised with its column": (
         "criterion-missing",
         lambda row: (
-            row.update(content_pass=True, strict=True),
+            row.update(content_pass=True, correct=True),
+            row["content_result"].update({"pass": True}),
+        ),
+        "content result differs from its criteria",
+    ),
+    "uncertain criterion passed": (
+        "criterion-uncertain",
+        lambda row: (
+            row.update(content_pass=True, correct=True),
             row["content_result"].update({"pass": True}),
         ),
         "content result differs from its criteria",
@@ -258,75 +261,12 @@ CONSISTENT = {
         lambda row: row["content_result"]["criteria"].pop(0),
         "criterion identifiers are not K1",
     ),
-    "factual error ignored": (
-        "factual-error",
-        lambda row: (
-            row.update(content_pass=True, strict=True),
-            row["content_result"].update({"pass": True}),
-        ),
-        "content result differs from its criteria",
+    "removed v1 flag in the content result": (
+        "pass",
+        lambda row: row["content_result"].update(no_factual_error=False),
+        "content result carries a removed P5 v1 flag",
     ),
     "content on a gap": ("gap-answered", {"content_pass": True}, "content_pass differs"),
-    "evidence column raised": ("unsupported", {"evidence_pass": True}, "evidence_pass differs"),
-    "unseen citation ignored": ("unseen", {"evidence_pass": True, "strict": True}, "evidence_pass differs"),
-    "unlinked claim declared linked": (
-        "unlinked",
-        {"claims_linked": True},
-        "claims recorded as linked despite an unlinked or skipped claim",
-    ),
-    "unsupported atom keeps a region": (
-        "pass",
-        lambda row: row["evidence_result"]["atoms"][0].update(verdict="unsupported"),
-        "verdict and number of regions contradict",
-    ),
-    "supported atom without a region": (
-        "unsupported",
-        lambda row: row["evidence_result"]["atoms"][0].update(verdict="supported"),
-        "verdict and number of regions contradict",
-    ),
-    "contradiction passed": (
-        "contradicted",
-        lambda row: (
-            row.update(evidence_pass=True, strict=True),
-            row["evidence_result"].update({"pass": True}),
-        ),
-        "evidence result differs from its atoms",
-    ),
-    "unused citation hidden": (
-        "unused-citation",
-        lambda row: row["evidence_result"].update(unused_citations={"C1": []}),
-        "unused citations differ from the regions",
-    ),
-    "region moved to an uncited page": (
-        "pass",
-        lambda row: first_region(row).update(page_id="page-b"),
-        "a region outside the pages cited for its claim",
-    ),
-    "pixel box shifted": (
-        "pass",
-        lambda row: first_region(row)["box"].__setitem__(2, first_region(row)["box"][2] - 1),
-        "pixel box is not the registered projection",
-    ),
-    "whole page as region": (
-        "pass",
-        lambda row: first_region(row).update(box_1000=[0, 0, 1000, 1000], box=[0, 0, 1237, 1751]),
-        "out-of-range or whole-page region",
-    ),
-    "unknown page judged as supported": (
-        "unknown-page",
-        lambda row: row["evidence_result"]["atoms"][0].update(verdict="supported"),
-        "a judged atom without a known cited page",
-    ),
-    "atom dropped from the evidence": (
-        "pass",
-        lambda row: row["evidence_result"]["atoms"].pop(),
-        "evidence does not cover exactly the decomposed atoms",
-    ),
-    "atom renumbered": (
-        "pass",
-        lambda row: row["atoms"][1].update(atom_id="C2.2"),
-        "atoms are not numbered per claim",
-    ),
     "audience column raised": ("poor-style", {"audience_pass": True}, "audience_pass differs"),
     "audience rating changed below a kept pass": (
         "pass",
@@ -335,6 +275,11 @@ CONSISTENT = {
     ),
     "judge error deleted": ("no-content", {"judge_errors": {}}, "judge errors do not match"),
     "judge error invented": (
+        "pass",
+        {"judge_errors": {"content": "http_500"}},
+        "judge errors do not match",
+    ),
+    "judge error for a removed level": (
         "pass",
         {"judge_errors": {"evidence": "http_500"}},
         "judge errors do not match",
@@ -345,8 +290,8 @@ CONSISTENT = {
         "judge errors do not match",
     ),
     "judge error code replaced": (
-        "no-atoms",
-        {"judge_errors": {"atomize": "http_429"}},
+        "no-content",
+        {"judge_errors": {"content": "http_429"}},
         "a failed judge call is not that level's error",
     ),
     "failed result filled in": (
@@ -365,13 +310,17 @@ CONSISTENT = {
         "a failed judge call is not that level's error",
     ),
     "judge call removed": ("pass", drop_call("content"), "successful judge calls do not match"),
-    "evidence call removed": ("pass", drop_call("evidence"), "successful judge calls do not match"),
+    "judge call repeated": ("pass", add_call("content"), "successful judge calls do not match"),
+    "failed call repeated": ("no-content", add_call("content", "malformed_json"), "missing, excessive"),
     "judge call without a due level": (
         "gap",
-        lambda row: row["judge_assignments"].append(
-            {"kind": "content", "provider": "double", "error": None}
-        ),
+        add_call("content"),
         "a judge call for a level that was not due",
+    ),
+    "retired call without an answer": (
+        "gap",
+        add_call("evidence"),
+        "a retired P5 v1 judge call without an answer",
     ),
     "route without a call": ("gap", {"judge_group": "double"}, "judge_group names a route"),
     "malformed part": ("pass", {"content_result": {"criteria": 3}}, "criteria has an unexpected type"),
@@ -391,22 +340,25 @@ def test_consistent_but_wrong_values_are_found(name, reference, tmp_path, capsys
     assert "ZEBRA" not in printed
 
 
-def test_unlinked_trailing_claim_is_counted_not_judged(reference, tmp_path, capsys):
-    rows = edited(
-        reference, "pass", lambda row: row.update(claims_linked=False, evidence_pass=False, strict=False)
-    )
-    status, report, _ = run(tmp_path, rows, capsys)
-    assert status == 0 and report["counts"]["linked_not_derivable"] == 1
+def test_retired_calls_of_an_offline_rescore_are_counted_not_judged(reference, tmp_path, capsys):
+    """A P5 v2 rescore keeps the original call list, including failed atomize or evidence calls."""
+
+    def change(row):
+        add_call("atomize", "invalid_judgment")(row)
+        add_call("evidence")(row)
+        add_call("evidence", "interrupted_candidate")(row)
+
+    status, report, _ = run(tmp_path, edited(reference, "pass", change), capsys)
+    assert status == 0 and report["counts"]["retired_judge_calls"] == 3
 
 
 TABLE = {
-    "strict": ("unfaithful", "1"),
+    "correct": ("criterion-missing", "1"),
     "decision": ("gap-answered", "1"),
     "decision_reason": ("gap-unverified", "correct"),
     "content_pass": ("no-content", "0"),
-    "evidence_pass": ("unsupported", "1"),
     "audience_pass": ("poor-style", ""),
-    "judge_errors": ("no-evidence", "{}"),
+    "judge_errors": ("no-content", "{}"),
     "status": ("timeout", "insufficient"),
     "answerable": ("gap", "1"),
     "elapsed_seconds": ("pass", "0.3"),
@@ -443,14 +395,23 @@ def swap_first_rows(text):
     return "\n".join([head, second, first, *rest])
 
 
+def with_v1_field(text):
+    first, *rest = text.split("\n")
+    row = json.loads(first)
+    row.update(strict=row["correct"], evidence_pass=None)
+    return "\n".join([json.dumps(row), *rest])
+
+
 UNUSABLE = {
     "table rows reordered": ("scores.tsv", swap_first_rows),
     "table row removed": ("scores.tsv", lambda text: text.rsplit("\n", 2)[0] + "\n"),
-    "table column renamed": ("scores.tsv", lambda text: text.replace("strict", "success", 1)),
+    "table column renamed": ("scores.tsv", lambda text: text.replace("\tcorrect\t", "\tsuccess\t", 1)),
+    "table with P5 v1 columns": ("scores.tsv", lambda text: text.replace("\tcorrect\t", "\tstrict\t", 1)),
     "table cell removed": ("scores.tsv", lambda text: text.replace("\tdouble\n", "\n", 1)),
     "record repeated": ("scores.jsonl", lambda text: text + text.split("\n")[0] + "\n"),
     "record truncated": ("scores.jsonl", lambda text: text[:-40]),
     "record without parts": ("scores.jsonl", lambda text: '{"question_id":"pass"}\n'),
+    "P5 v1 record": ("scores.jsonl", with_v1_field),
     "no records": ("scores.jsonl", lambda text: ""),
 }
 
@@ -463,6 +424,8 @@ def test_unusable_files_are_rejected(name, reference, tmp_path, capsys):
     rewrite(folder, *UNUSABLE[name])
     status, report, printed = run(tmp_path, None, capsys)
     assert status == 2 and report is None and printed.startswith("REJECTED") and "ZEBRA" not in printed
+    if "v1" in name:
+        assert "P5 v1" in printed
 
 
 def test_manifest_binds_both_files(reference, tmp_path, capsys):
@@ -483,7 +446,7 @@ def test_manifest_binds_both_files(reference, tmp_path, capsys):
 
 
 def test_plain_report_shows_identifiers_and_counts_only(reference, tmp_path, capsys):
-    rows = edited(reference, "pass", lambda row: row.update(question_id=TEXT, strict=False))
+    rows = edited(reference, "pass", lambda row: row.update(question_id=TEXT, correct=False))
     folder = tmp_path / "run"
     folder.mkdir()
     score.save_scores(folder, rows)
@@ -493,43 +456,22 @@ def test_plain_report_shows_identifiers_and_counts_only(reference, tmp_path, cap
     assert "Limit: Judge verdicts are taken as recorded." in printed
 
 
-@pytest.mark.parametrize(
-    "kind,code",
-    [
-        ("atomize", "incomplete_atomization"),
-        ("atomize", "invalid_atoms"),
-        ("evidence", "invalid_judge_box"),
-        ("evidence", "invalid_projected_box"),
-    ],
-)
-def test_valid_transport_can_still_fail_a_semantic_check(reference, kind, code):
-    name = "no-atoms" if kind == "atomize" else "no-evidence"
-    row = copy.deepcopy(next(r for r in reference if r["question_id"] == name))
-    row["judge_errors"][kind] = code
-    call = next(c for c in row["judge_assignments"] if c["kind"] == kind)
+def test_valid_transport_can_still_fail_the_identifier_check(reference):
+    row = copy.deepcopy(next(r for r in reference if r["question_id"] == "no-content"))
+    row["judge_errors"]["content"] = "missing_or_duplicate_item"
+    call = next(c for c in row["judge_assignments"] if c["kind"] == "content")
     call["error"] = None
     assert check.recompute(row)[1] == []
     row["judge_assignments"].remove(call)
-    assert any("missing or excessive" in e for e in check.recompute(row)[1])
+    assert any("missing, excessive" in e for e in check.recompute(row)[1])
 
 
-@pytest.mark.parametrize("code", ["invalid_judge_box", "interrupted_candidate"])
-def test_failed_second_evidence_group_preserves_first_call(reference, code):
-    row = copy.deepcopy(next(r for r in reference if r["question_id"] == "pass"))
-    row.update(evidence_result=None, evidence_pass=None, strict=False, judge_errors={"evidence": code})
-    calls = [c for c in row["judge_assignments"] if c["kind"] == "evidence"]
-    assert len(calls) == 2
-    calls[-1]["error"] = None if code == "invalid_judge_box" else code
-    assert check.recompute(row)[1] == []
-    row["judge_assignments"].append(dict(calls[-1]))
-    assert any("excessive" in e for e in check.recompute(row)[1])
-
-
-def test_failure_cannot_precede_a_later_success_in_the_same_level(reference):
-    row = copy.deepcopy(next(r for r in reference if r["question_id"] == "pass"))
-    row.update(
-        evidence_result=None, evidence_pass=None, strict=False, judge_errors={"evidence": "http_500"}
-    )
-    first = next(c for c in row["judge_assignments"] if c["kind"] == "evidence")
-    first["error"] = "http_500"
-    assert any("terminal call" in e for e in check.recompute(row)[1])
+def test_region_projection_kept_for_the_v1_evidence_chain():
+    """infra/evidence_check.py still audits P5 v1 regions with this rule."""
+    region = {"width_px": 1237, "height_px": 1751, "box_1000": [100, 205, 333, 407]}
+    check.projected({**region, "box": [123, 358, 412, 713]})
+    for box in ([123, 358, 411, 713], [124, 358, 412, 713]):
+        with pytest.raises(check.Contradiction, match="registered projection"):
+            check.projected({**region, "box": box})
+    with pytest.raises(check.Contradiction, match="whole-page"):
+        check.projected({**region, "box_1000": [0, 0, 1000, 1000], "box": [0, 0, 1237, 1751]})

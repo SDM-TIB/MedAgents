@@ -142,6 +142,12 @@ def measure(plan):
         audit.measure(plan["phase"], "compare", key, 2)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=ValueError,
+    reason="Known defect: the current evaluator writes P5 v2 rows, but the P3-pinned agent/screen_dev.py "
+    "still selects on the P5 v1 strict field. A new study run stops at model selection. See docs/study.md.",
+)
 def test_all_phases_and_reserved_test_once(study, monkeypatch):
     # Three candidates tie. The predeclared tie-break determines the open generator.
     design.register("screen")

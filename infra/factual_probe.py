@@ -3,6 +3,9 @@
 Exploratory, specified after inspecting development judgments. No study question,
 generation, selection, evidence judgment or score participates. The audit never
 changes the primary endpoint. The harness keeps the submitted labels private.
+
+Historical P5 v1 tool: it applies only to P5 v1 records, because P5 v2 removed the
+no_factual_error flag (protocols/P5-v2.md); kept unchanged for the archived replay.
 """
 
 from __future__ import annotations

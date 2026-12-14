@@ -282,7 +282,7 @@ def test_native_render_records_bind_to_paired_evaluator(monkeypatch, tmp, fixtur
         paths.append(spec.run_dir / "responses.jsonl")
         if not research:
             row = decision.decision(q, result["records"][0])
-            scores.append(dict(row, strict=False))
+            scores.append(dict(row, correct=False))
 
     evaluate = ab_skills.prepare_preferences(questions, paths[1:], [tuple(scores)], expected_source=paths[0])
     judge = Mock(tasks=0, return_value={"preference": "tie", "reason": "Same"})

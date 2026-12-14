@@ -9,6 +9,8 @@ from eval import content
 from eval.judge import JudgeFailure
 from infra import factual_probe as probe
 
+V1_ONLY = pytest.mark.skip(reason="v1-only pilot; no_factual_error removed in P5 v2 (protocols/P5-v2.md)")
+
 
 def test_balanced_reproducible_controls():
     items = probe.fixtures()
@@ -26,6 +28,7 @@ def test_balanced_reproducible_controls():
         assert " ".join(facts) == " ".join(c["text"] for c in case["response"]["claims"])
 
 
+@V1_ONLY
 def test_locked_content_schema_and_no_answer_key():
     def judge(kind, instruction, data, schema):
         assert kind == "content" and instruction.startswith(content.CONTENT)
@@ -60,6 +63,7 @@ def test_locked_content_schema_and_no_answer_key():
     assert totals["joined_conflict"]["accepted"] == 0
 
 
+@V1_ONLY
 def test_detect_inverted_flag_and_keep_missing_in_total():
     def judge(*args):
         return {

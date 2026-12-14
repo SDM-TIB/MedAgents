@@ -6,6 +6,8 @@ import pytest
 
 from infra import factual_labels as pilot
 
+V1_ONLY = pytest.mark.skip(reason="v1-only pilot; no_factual_error removed in P5 v2 (protocols/P5-v2.md)")
+
 
 def test_disjoint_timetable_entries_are_balanced():
     cases = pilot.exercises()
@@ -17,6 +19,7 @@ def test_disjoint_timetable_entries_are_balanced():
     assert len(by_id) == 32 and all(len(pair) == 2 and pair[0] == pair[1] for pair in by_id.values())
 
 
+@V1_ONLY
 def test_criteria_and_factual_consistency_are_separate():
     def judge(kind, instruction, data, schema):
         assert kind == "content"

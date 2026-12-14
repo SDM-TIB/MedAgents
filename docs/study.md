@@ -71,6 +71,8 @@ python -m infra.concept_search --queries runs/ID-concept-queries-ID
 
 ## 1. Select the open model on development questions
 
+**Known limitation.** The recorded selection ran under P5 v1. Since the P5 v2 rescore the evaluator writes v2 score rows without the `strict` field, while `agent/screen_dev.py`, pinned in `protocols/P3.sha256`, still selects on `strict`. A new study run therefore stops at this step with `Invalid score rows`. Repairing it requires a versioned P3 deviation. The published results are unaffected: the independent checks reproduce all recomputable cells of the paper tables from the recorded runs.
+
 These commands start live work. Use the same checkout through selection. The example runs the three independent generators concurrently. Adjust concurrency for available memory and service throughput, keeping per-question budgets fixed. The GPU controller owns the lifetime of the private search.
 
 ```sh
@@ -209,6 +211,8 @@ python -B -m infra.citation_sources runs/TEST_CITATION_RUN
 
 The citation check accepts `--expect-manifest-sha256` for the independent digest from the reporting specification. It starts with the indicator rows. It cannot infer whether an omitted claim had a citation. The level check starts with the model's verdicts and verifies their combination. Both checks can validate arithmetic despite an unreliable model.
 
+The phase receipts name the original sealed P5 v1 score runs; the statistics check reads them under P5 v1 and the P5 v2 rescores under `protocols/P5-v2.md`, detected from the `scores.tsv` columns. The level check restates P5 v2 only and rejects P5 v1 rows. Take its `SCORE_RUN` from the `panels` of `paper/provenance.json`.
+
 The optional source check above works back from each recorded indicator to the locked references and the saved traces. It recomputes exposure from successful searches and explicit page reads. It compares all seven indicators, including the distinction between page identifiers and duplicate images. The checker shares the P5 status classifier and records a private receipt with counts only. A matching trace shows which page identifiers the harness exposed. It cannot establish that the model inspected a page or interpreted it correctly.
 
 To repeat a private audit in a new run directory, use the following commands. The first requires complete generations and checks native launch settings. The second matches the factual field, criteria and reasons to the raw verdicts. The last requires the original secondary plan and a closed phase. It uses reference material in the evidence table for test and the development file for dev. It never sends that material to a service.
@@ -230,5 +234,7 @@ python -m infra.factual_probe --replay runs/CONTROL
 python -m infra.factual_labels --replay runs/LABELS
 python -m infra.p5_controls check --plan runs/FIXTURE_DESIGN --replay runs/FIXTURE_MEASUREMENT
 ```
+
+The `factual_probe` and `factual_labels` replays apply only to P5 v1 records: they are frozen historical pilots built around the `no_factual_error` flag that P5 v2 removed (`protocols/P5-v2.md`).
 
 The table panel has eight records and eight repeated conditions on two artificial pages. Its local reservation covers the fixture version. A separate clone does not share the marker. Preserve all run directories, including failed attempts. Do not retry an interrupted panel. The call limit includes two extra attempts for recorded rejections. Compare exact criterion and claim labels alongside the binary decision. An uncertain label, missing observation, unreadable image or unassigned claim cannot earn credit for a correct rejection. A center hit can come from an oversized box. Inspect counts for coverage of other rows and columns. These are checks of failure modes, with no inference about the frequency of clinical errors.

@@ -3,6 +3,9 @@
 This future-design pilot has no access to the benchmark or any answer files.
 Both variants see the same inputs. Prompt and schema change together. Class
 mapping is fixed in advance. No label here is used to change a study score.
+
+Historical P5 v1 tool: it applies only to P5 v1 records, because P5 v2 removed the
+no_factual_error flag (protocols/P5-v2.md); kept unchanged for the archived replay.
 """
 
 from __future__ import annotations

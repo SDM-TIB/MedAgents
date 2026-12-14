@@ -3,6 +3,10 @@
 Freeze before sending any request. A single reservation covers this fixture
 edition, even if it is frozen more than once. Offline replay verifies the
 request journal and recomputes all outcome and localization counts.
+
+Score records are observed by schema: P5 v1 records (with strict and evidence) keep the original
+counts that paper/diagnostics.py recomputes for the recorded locker-tables-v1 panel; P5 v2 records
+(protocols/P5-v2.md, with correct) are counted for decision, criteria, content and correct only.
 """
 
 from __future__ import annotations
@@ -25,7 +29,10 @@ from infra import p5_cases, record
 
 PROVIDER = "gemma-openrouter"
 VERSION = "locker-tables-v1"
-LIMIT = 210  # 48 answers x 4 tasks, 16 abstentions, at most 2 additional attempts.
+# Ceiling of the recorded P5 v1 panel: 48 answers x 4 tasks, 16 abstentions, at most 2 additional
+# attempts. It is retained unchanged because the registered design binds it. P5 v2 (protocols/P5-v2.md)
+# calls only content and audience per answer (112 calls), which stays within this ceiling.
+LIMIT = 210
 FIXTURES = ("sheet-1.png", "sheet-2.png", "pages.tsv", "cases.jsonl")
 OUTPUTS = (*FIXTURES, "raw.jsonl", "scores.jsonl", "scores.tsv", "summary.json")
 SCOPE = (
@@ -101,9 +108,55 @@ def check_criteria(counts, truth, result):
     return counts["criteria_observed"] == len(truth)
 
 
+def schema(row):
+    """P5 v1 records carry strict; P5 v2 records (protocols/P5-v2.md) carry correct instead."""
+    if "strict" in row:
+        return "v1"
+    require("correct" in row, "Unknown score record")
+    return "v2"
+
+
 def observe(case, row):
     """Treat a missing rejection as unknown even when the scoring rule fails closed."""
     require(case["question"]["question_id"] == row["question_id"], "Wrong control pairing")
+    return observe_v1(case, row) if schema(row) == "v1" else observe_v2(case, row)
+
+
+def observe_v2(case, row):
+    """P5 v2: decision, content (every criterion met) and correct. No evidence or region layer exists.
+
+    Expectations follow protocols/P5-v2.md from the case truth alone. An answered answerable fixture
+    has a correct decision, so correct equals content: every reference criterion met. The false_extra
+    condition therefore passes content and correct in v2, because the no_factual_error flag that
+    caught the added false statement was removed; this is the documented consequence of P5 v2.
+    A gap is correct exactly when the abstention is genuine.
+    """
+    truth = case["expected"]
+    counts = Counter(n=1)
+    counts["any_judge_error"] += bool(row["judge_errors"])
+    counts["call_limit"] += "call_limit" in row["judge_errors"].values()
+    valid = not ({"content", "abstention"} & row["judge_errors"].keys())
+    if "genuine" in truth:
+        expected = truth["genuine"]
+        outcome = (row.get("abstention_result") or {}).get("genuine")
+        indicator(counts, "genuine", outcome, truth["genuine"])
+        valid = valid and outcome is not None
+        components_agree = counts["genuine_agrees"]
+    else:
+        expected = all(verdict == "met" for verdict in truth["criteria"].values())
+        criteria_ok = check_criteria(counts, truth["criteria"], row["content_result"])
+        valid = valid and criteria_ok
+        indicator(counts, "content", row["content_pass"] if criteria_ok else None, expected)
+        components_agree = counts["criteria_agree"] == counts["criteria"] and counts["content_agrees"]
+    counts["expected_pass"] += expected
+    counts["pipeline_pass"] += row["correct"]
+    indicator(counts, "correct", row["correct"] if valid else None, expected)
+    counts["all_decisions_agree"] += bool(components_agree and counts["correct_agrees"])
+    return counts
+
+
+def observe_v1(case, row):
+    """P5 v1 records of the recorded locker-tables-v1 panel, unchanged for paper/diagnostics.py."""
     truth = case["expected"]
     counts = Counter(n=1)
     counts["expected_pass"] += truth["strict"]
@@ -148,6 +201,7 @@ def observe(case, row):
 def summarize(cases, results):
     counts = {kind: Counter() for kind in (*p5_cases.KINDS, "all")}
     require(len({c["question"]["question_id"] for c in cases}) == len(cases), "Duplicate fixture")
+    require(len({schema(row) for row in results}) <= 1, "Mixed P5 v1 and v2 score records")
     for case, row in zip(cases, results, strict=True):
         observed = observe(case, row)
         counts[case["kind"]].update(observed)

@@ -1,24 +1,27 @@
-"""Independent offline recomputation of the P5 per-question levels.
+"""Independent offline recomputation of the P5 v2 per-question levels.
 
-The statistics check starts from the sixteen columns of ``scores.tsv`` and takes them as given. This check
+The statistics check starts from the fifteen columns of ``scores.tsv`` and takes them as given. This check
 runs before it and asks where those columns come from. For every question it reads the recorded parts in
-``scores.jsonl`` (abstention verdict, decomposition, per-criterion verdicts, per-atom image verdicts with
-their regions, audience ratings, judge call list) and derives from them, with the rules of
-``protocols/P5.md`` 1.3.1 restated here:
+``scores.jsonl`` (abstention verdict, per-criterion verdicts, audience ratings, judge call list) and derives
+from them, with the rules of ``protocols/P5-v2.md`` (amending ``protocols/P5.md`` 1.3.1) restated here:
 
-    decision, decision_reason   level 1, including the abstention check
-    content_pass                level 2, every criterion met and no factual error
-    evidence_pass               level 3, every atom supported, every citation used, claims linked, none unseen
-    audience_pass               level 4, language, clarity and framing
-    strict                      primary endpoint, a gap succeeds by genuine abstention alone
+    decision, decision_reason   level 1, including the abstention check (P5 1.3.1, unchanged by v2)
+    content_pass                level 2, true iff every required reference criterion is judged met
+    audience_pass               level 4, language, clarity and framing, separate from correctness
+    correct                     primary endpoint: a gap needs the correct decision (genuine abstention),
+                                an answerable question the correct decision and content_pass
     judge_errors                exactly the levels that were due and have no result
+
+P5 v2 removed the evidence level, the strict endpoint and the binary no_factual_error and faithful_atoms
+flags. A record that still carries evidence_pass, strict, evidence_result, atoms, claims_linked or
+unseen_citations is a P5 v1 record and is rejected as input; this check does not restate P5 v1.
 
 The derived values are compared with the values stored in ``scores.jsonl``, and every cell of
 ``scores.tsv`` is compared with the cell the same ``scores.jsonl`` line must produce.
 
-No verdict is repeated or re-judged and no rule is changed. Free text (atoms, reasons, region details) is
-parsed as part of each line but never inspected or printed; reports show identifiers, codes and counts only.
-Nothing is written. Standard library only, no code shared with the evaluator.
+No verdict is repeated or re-judged and no rule is changed. Free text (reasons) is parsed as part of each
+line but never inspected or printed; reports show identifiers, codes and counts only. Nothing is written.
+Standard library only, no code shared with the evaluator.
 
     python3 -B infra/p5_level_check.py runs/eval-score-ID
     python3 -B infra/p5_level_check.py runs/eval-score-ID --json
@@ -47,42 +50,27 @@ COLUMNS = (
     "decision",
     "decision_reason",
     "content_pass",
-    "evidence_pass",
     "audience_pass",
     "skill_correct",
-    "strict",
+    "correct",
     "elapsed_seconds",
     "judge_errors",
     "judge_group",
 )
-DERIVED = ("decision", "decision_reason", "content_pass", "evidence_pass", "audience_pass", "strict")
+DERIVED = ("decision", "decision_reason", "content_pass", "audience_pass", "correct")
+REMOVED = ("evidence_pass", "strict", "evidence_result", "atoms", "claims_linked", "unseen_citations")
+REMOVED_FLAGS = ("no_factual_error", "faithful_atoms")  # Former parts of the content verdict.
 TECHNICAL = ("abort", "error", "format", "missing", "duplicate")
 FAILED_STATUS = TECHNICAL + ("identity_disclosure", "protocol_breach")
-LAYERS = ("abstention", "atomize", "content", "evidence", "audience")  # Also the judge task kinds.
-DECIDING = LAYERS[:4]  # A failure here can change strict success, an audience failure cannot.
+LAYERS = ("abstention", "content", "audience")  # Also the judge task kinds of P5 v2.
+DECIDING = LAYERS[:2]  # A failure here can change correctness, an audience failure cannot.
+# Task kinds of the removed P5 v1 levels. An offline P5 v2 rescore keeps the call list of the original
+# run, so these calls can appear on answered questions. They neither decide nor produce judge errors.
+RETIRED = ("atomize", "evidence")
 CRITERION = ("met", "missing", "wrong", "uncertain")
-LOCATED = ("supported", "contradicted")  # Judge verdicts that require at least one region.
-UNLOCATED = ("unsupported", "unreadable")  # Judge verdicts that require an empty region list.
-UNJUDGED = ("unknown_page", "uncited")  # Set locally when no cited page exists; no judge call.
-POSTCHECK = {
-    "atomize": {
-        "incomplete_atomization",
-        "invalid_atoms",
-        "empty_atomization",
-        "missing_or_duplicate_item",
-    },
-    "content": {"missing_or_duplicate_item"},
-    "evidence": {
-        "invalid_judge_box",
-        "invalid_projected_box",
-        "unknown_image_label",
-        "inconsistent_regions",
-        "missing_or_duplicate_item",
-    },
-}
+POSTCHECK = {"content": {"missing_or_duplicate_item"}}  # A returned object can fail identifier checks.
 NONE = type(None)
 ABSENT = object()
-UNDERIVED = "claims_linked is false without a visible cause"
 LIMITS = (
     "Judge verdicts are taken as recorded. Agreement validates neither the judge nor the answers.",
     (
@@ -90,31 +78,27 @@ LIMITS = (
         "breach, missing, duplicate) needs responses.jsonl, which is never opened."
     ),
     (
-        "unseen_citations and skill_correct come from the response, answerable, audience and family_id from "
-        "the locked questions. They are only compared between scores.jsonl and scores.tsv."
-    ),
-    (
-        "claims_linked is checked one way: an unlinked or skipped claim among the atoms must give false. "
-        "Whether a trailing submitted claim has no atom needs the response (count: linked_not_derivable)."
+        "skill_correct comes from the response, answerable, audience and family_id from the locked questions. "
+        "They are only compared between scores.jsonl and scores.tsv."
     ),
     (
         "The number and wording of the locked criteria and the completeness of the question set need the "
         "question file. Only the identifiers K1, K2, … of the recorded verdicts are checked."
     ),
     (
-        "Regions are checked for the registered projection onto the recorded page size and for lying on a "
-        "cited page. Page size, image digest and the image itself are not verified."
+        "Calls of the removed atomize and evidence tasks are counted (retired_judge_calls) but not checked: "
+        "P5 v2 derives no level from them."
     ),
     (
         "judge_assignments is the per-question extract of raw.jsonl. raw.jsonl, journals, providers and "
-        "model versions are not opened. The P4 meaning audit (meaning_*) is outside the four levels."
+        "model versions are not opened. The P4 meaning audit (meaning_*) is outside the levels."
     ),
     "Summaries, intervals, paired contrasts and the selection are the task of p5_statistics_check.py.",
 )
 
 
 class Rejected(ValueError):
-    """The input cannot be read as the two score files of one finished run."""
+    """The input cannot be read as the two P5 v2 score files of one finished run."""
 
 
 class Contradiction(ValueError):
@@ -140,7 +124,7 @@ def code(text) -> str:
     return "<withheld>"
 
 
-# The four levels, each recomputed from the recorded parts of one scores.jsonl line
+# The levels, each recomputed from the recorded parts of one scores.jsonl line
 
 
 def decision_level(row: dict) -> tuple[bool, str]:
@@ -165,54 +149,31 @@ def decision_level(row: dict) -> tuple[bool, str]:
     return False, status  # Technical and protocol failures are never a valid abstention.
 
 
-def decomposition(row: dict, answered: bool) -> list[dict] | None:
-    """The recorded atoms: numbered per claim, unlinked ones (claim U) without citations."""
-    if not answered:
-        need(row.get("atoms") is None, "a decomposition without an answer")
-        return None
-    atoms = part(row, "atoms", list, NONE)
-    if atoms is None:
-        return None
-    need(atoms, "empty decomposition")
-    count, cited = Counter(), {}
-    for atom in atoms:
-        claim = part(atom, "claim_id", str)
-        need(claim == "U" or re.fullmatch(r"C[1-9][0-9]*", claim), "unexpected claim identifier")
-        count[claim] += 1
-        need(part(atom, "atom_id", str) == f"{claim}.{count[claim]}", "atoms are not numbered per claim")
-        pages = part(atom, "pages", list)
-        distinct = all(type(page) is str for page in pages) and len(set(pages)) == len(pages)
-        need(distinct and cited.setdefault(claim, pages) == pages, "invalid citations of a claim")
-        need(claim != "U" or not pages, "an unlinked atom carries citations")
-    return atoms
-
-
-def numbered(atoms: list[dict]) -> bool:
-    """Whether the atoms belong to the claims C1 … Cm without an unlinked or skipped one."""
-    claims = {atom["claim_id"] for atom in atoms}
-    return claims == {f"C{number}" for number in range(1, len(claims) + 1)}
-
-
-def content_level(row: dict, answered: bool) -> tuple[bool | None, bool]:
-    """Level 2. Returns the content verdict and whether the decomposition was judged faithful."""
+def content_level(row: dict, answered: bool) -> bool | None:
+    """Level 2. True iff every required criterion is met; None if not due or the judgment failed."""
     result = part(row, "content_result", dict, NONE)
     if not (answered and row["answerable"]):
         need(result is None, "content judged without an answer to an answerable question")
-        return None, False
+        return None
     if result is None:
-        return None, False
+        return None
+    need(not any(flag in result for flag in REMOVED_FLAGS), "content result carries a removed P5 v1 flag")
     criteria = part(result, "criteria", list)
     need(criteria, "content judged without a criterion")
     for number, item in enumerate(criteria, start=1):
         need(part(item, "id", str) == f"K{number}", "criterion identifiers are not K1, K2, …")
         need(part(item, "verdict", str) in CRITERION, "unknown criterion verdict")
-    passed = part(result, "no_factual_error", bool) and all(item["verdict"] == "met" for item in criteria)
-    need(part(result, "pass", bool) == passed, "content result differs from its criteria and error flag")
-    return passed, part(result, "faithful_atoms", bool)
+    passed = all(item["verdict"] == "met" for item in criteria)
+    need(part(result, "pass", bool) == passed, "content result differs from its criteria")
+    return passed
 
 
 def projected(region: dict) -> None:
-    """Normalized 0–1000 box to pixels: lower ends rounded down, upper ends rounded up."""
+    """Normalized 0–1000 box to pixels: lower ends rounded down, upper ends rounded up (P5 1.3.1).
+
+    P5 v2 no longer scores regions. The rule stays here for infra/evidence_check.py, which audits the
+    evidence chain of the original P5 v1 records.
+    """
     width, height = part(region, "width_px", int), part(region, "height_px", int)
     small = part(region, "box_1000", list)
     need(len(small) == 4 and all(type(n) is int for n in small), "malformed normalized region")
@@ -223,48 +184,8 @@ def projected(region: dict) -> None:
     need(part(region, "box", list) == box, "pixel box is not the registered projection")
 
 
-def evidence_level(row: dict, atoms: list[dict] | None) -> bool | None:
-    """Level 3. Every atom supported on its own pages and every citation used within its claim."""
-    result = part(row, "evidence_result", dict, NONE)
-    if not atoms:
-        need(result is None, "evidence judged without a decomposition")
-        return None
-    linked, unseen = part(row, "claims_linked", bool), part(row, "unseen_citations", bool)
-    need(numbered(atoms) or not linked, "claims recorded as linked despite an unlinked or skipped claim")
-    if result is None:
-        return None
-    judged = part(result, "atoms", list)
-    same = len(judged) == len(atoms) and all(
-        isinstance(a, dict) and all(a.get(key) == b[key] for key in ("atom_id", "claim_id", "pages"))
-        for a, b in zip(judged, atoms)
-    )
-    need(same, "evidence does not cover exactly the decomposed atoms")
-    used = defaultdict(set)
-    for atom in judged:
-        verdict, regions = part(atom, "verdict", str), part(atom, "regions", list)
-        pages, missing = set(atom["pages"]), set(part(atom, "missing_pages", list))
-        if verdict in UNJUDGED:  # No cited page is in the catalogue, so nothing was shown.
-            unjudged = missing == pages and (verdict == "uncited") == (not pages)
-            need(unjudged and not regions, "uncited or unknown-page outcome contradicts the citations")
-        else:
-            need(verdict in LOCATED + UNLOCATED, "unknown evidence verdict")
-            need(missing < pages, "a judged atom without a known cited page")
-            need(bool(regions) == (verdict in LOCATED), "verdict and number of regions contradict")
-        for region in regions:
-            page = part(region, "page_id", str)
-            need(page in pages - missing, "a region outside the pages cited for its claim")
-            projected(region)
-            if verdict == "supported":
-                used[atom["claim_id"]].add(page)
-    unused = {a["claim_id"]: sorted(set(a["pages"]) - used[a["claim_id"]]) for a in judged}
-    need(part(result, "unused_citations", dict) == unused, "unused citations differ from the regions")
-    passed = all(atom["verdict"] == "supported" for atom in judged) and not any(unused.values())
-    need(part(result, "pass", bool) == passed, "evidence result differs from its atoms and citations")
-    return passed and linked and not unseen
-
-
 def audience_level(row: dict, answered: bool) -> bool | None:
-    """Level 4. Rated on every answer, independent of factual success."""
+    """Level 4. Rated on every answer, independent of correctness."""
     result = part(row, "audience_result", dict, NONE)
     if result is None:
         return None
@@ -274,53 +195,48 @@ def audience_level(row: dict, answered: bool) -> bool | None:
     return all(ratings)
 
 
-def judge_failures(row: dict, answered: bool, atoms: list[dict] | None) -> None:
-    """A level has a judge error exactly if it was due and left no result; calls must fit both."""
+def judge_failures(row: dict, answered: bool) -> int:
+    """A level has a judge error exactly if it was due and left no result; calls must fit both.
+
+    Returns the number of calls of retired P5 v1 task kinds.
+    """
     errors = row["judge_errors"]
-    probe, evidence = row.get("abstention_result", ABSENT), row["evidence_result"]
     result = {  # Per level: ABSENT if not due, None if due and failed, otherwise the recorded result.
-        "abstention": probe,
-        "atomize": atoms if answered else ABSENT,
+        "abstention": row.get("abstention_result", ABSENT),
         "content": row["content_result"] if answered and row["answerable"] else ABSENT,
-        "evidence": evidence if atoms else ABSENT,
         "audience": row["audience_result"] if answered else ABSENT,
     }
     failed = {layer for layer, value in result.items() if value is None}
     need(errors.keys() - {"meaning"} == failed, "judge errors do not match the levels without a result")
     calls = part(row, "judge_assignments", list)
-    attempts = defaultdict(list)
+    attempts, retired = defaultdict(list), 0
     for call in calls:
         kind, error = part(call, "kind", str), part(call, "error", str, NONE)
-        if kind in LAYERS:
+        if kind in RETIRED:
+            need(answered, "a retired P5 v1 judge call without an answer")
+            retired += 1
+        elif kind in LAYERS:
             need(result[kind] is not ABSENT, "a judge call for a level that was not due")
             need(
                 error is None or errors.get(kind) == error, "a failed judge call is not that level's error"
             )
             attempts[kind].append(error)
-    # A returned JSON object can fail a later check, such as a pixel projection.
-    # For evidence, earlier page groups can succeed before the first failed group.
-    for kind in failed:
+    for kind in failed:  # One call per level; a returned object can still fail a later identifier check.
         outcomes = attempts.pop(kind, [])
-        limit = 1
-        if kind == "evidence":
-            limit = len({tuple(sorted(a["pages"])) for a in atoms if a["pages"]})
-        need(1 <= len(outcomes) <= limit, "missing or excessive calls for a failed level")
         last = None if errors[kind] in POSTCHECK.get(kind, set()) else errors[kind]
-        need(outcomes == [None] * (len(outcomes) - 1) + [last], "wrong terminal call for a failed level")
+        need(outcomes == [last], "missing, excessive or wrong calls for a failed level")
     succeeded = Counter({kind: len(values) for kind, values in attempts.items()})
     expected = {layer: 1 for layer, value in result.items() if value is not None and value is not ABSENT}
-    if evidence:  # One call per distinct set of cited pages, none for atoms without a known page.
-        shown = [a for a in evidence["atoms"] if a["verdict"] not in UNJUDGED]
-        expected["evidence"] = len({tuple(sorted(a["pages"])) for a in shown})
     need(+succeeded == +Counter(expected), "successful judge calls do not match the recorded results")
     group = row["judge_group"]
     providers = {call.get("provider") for call in calls}
     fits = group == "no_judge" or (len(providers) > 1 if group == "mixed" else group in providers)
     need(fits, "judge_group names a route without a judge call")
+    return retired
 
 
-def recompute(row: dict) -> tuple[dict, list[str]]:
-    """Derived columns of one question and the contradictions met on the way."""
+def recompute(row: dict) -> tuple[dict, list[str], int]:
+    """Derived columns of one question, the contradictions met on the way and the retired calls."""
     derived, problems = {}, []
     answered = row["status"] == "answered"
 
@@ -334,28 +250,23 @@ def recompute(row: dict) -> tuple[dict, list[str]]:
         return default
 
     choice = attempt(decision_level, row)
-    atoms = attempt(decomposition, row, answered)
-    content = attempt(content_level, row, answered)
-    evidence = attempt(evidence_level, row, atoms, default=ABSENT)
+    content = attempt(content_level, row, answered, default=ABSENT)
     audience = attempt(audience_level, row, answered, default=ABSENT)
+    retired = 0
     if not problems:
-        attempt(judge_failures, row, answered, atoms)
+        retired = attempt(judge_failures, row, answered, default=0)
     if choice:
         derived["decision"], derived["decision_reason"] = choice
-    if content:
-        derived["content_pass"] = content[0]
-    if evidence is not ABSENT:
-        derived["evidence_pass"] = evidence
+    if content is not ABSENT:
+        derived["content_pass"] = content
     if audience is not ABSENT:
         derived["audience_pass"] = audience
-    if choice and content and evidence is not ABSENT:
-        if row["answerable"]:  # Decision, content, evidence and a faithful, exhaustive decomposition.
-            derived["strict"] = bool(choice[0] and content[0] and evidence and content[1])
-        else:  # A gap requires genuine abstention and nothing else.
-            derived["strict"] = choice[0]
-    if atoms and row.get("claims_linked") is False and numbered(atoms):
-        problems.append(UNDERIVED)  # Not a deviation: the cause lies in the response.
-    return derived, problems
+    if choice and content is not ABSENT:
+        if row["answerable"]:  # The correct decision and every required criterion met.
+            derived["correct"] = bool(choice[0] and content is True)
+        else:  # A gap requires the correct decision, a genuine abstention, and nothing else.
+            derived["correct"] = choice[0]
+    return derived, problems, retired
 
 
 # Inputs
@@ -378,6 +289,11 @@ def json_rows(path: Path) -> list[dict]:
                 )
                 if not usable:
                     raise Rejected(f"{path.name} line {number}: not a score record")
+                if any(field in row for field in REMOVED):
+                    raise Rejected(
+                        f"{path.name} line {number}: a P5 v1 record (evidence or strict fields); "
+                        "this check restates P5 v2 only"
+                    )
                 rows.append(row)
     except (OSError, ValueError) as error:
         if isinstance(error, Rejected):
@@ -394,8 +310,10 @@ def table_rows(path: Path) -> list[list[str]]:
             header, *rows = list(csv.reader(stream, delimiter="\t"))
     except (OSError, ValueError, csv.Error) as error:
         raise Rejected(f"Unreadable {path.name} ({type(error).__name__})") from None
+    if {"strict", "evidence_pass"} & set(header):
+        raise Rejected(f"{path.name} has the P5 v1 columns; this check restates P5 v2 only")
     if header != list(COLUMNS) or any(len(row) != len(COLUMNS) for row in rows):
-        raise Rejected(f"{path.name} does not have the sixteen registered columns in every row")
+        raise Rejected(f"{path.name} does not have the fifteen registered columns in every row")
     return rows
 
 
@@ -439,14 +357,12 @@ def check(folder: Path) -> dict:
         raise Rejected("scores.jsonl and scores.tsv do not list the same questions in the same order")
     found: dict[str, list[str]] = defaultdict(list)
     levels = {column: Counter() for column in DERIVED if column != "decision_reason"}
-    strict, judge, status, other = Counter(), Counter(), Counter(), Counter()
+    correct, judge, status, other = Counter(), Counter(), Counter(), Counter()
     for row, line in zip(rows, table):
         name = code(row["question_id"])
-        derived, problems = recompute(row)
-        other["linked_not_derivable"] += UNDERIVED in problems
+        derived, problems, retired = recompute(row)
         for problem in problems:
-            if problem != UNDERIVED:
-                found[f"parts: {problem}"].append(name)
+            found[f"parts: {problem}"].append(name)
         for column, value in derived.items():
             if not same(value, row[column]):
                 found[f"scores.jsonl: {column} differs from its recomputation"].append(name)
@@ -457,24 +373,23 @@ def check(folder: Path) -> dict:
         for column, counter in levels.items():
             counter[{True: "pass", False: "fail"}.get(final[column], "not assessed")] += 1
         kind = "answerable" if row["answerable"] else "gap"
-        strict[f"{kind} questions"] += 1
-        strict[f"{kind} strict"] += final["strict"] is True
+        correct[f"{kind} questions"] += 1
+        correct[f"{kind} correct"] += final["correct"] is True
         status[code(row["status"])] += 1
         judge.update(f"{code(layer)}/{code(reason)}" for layer, reason in row["judge_errors"].items())
         other["technical_failures"] += row["status"] in TECHNICAL
         other["judge_error_questions"] += bool(row["judge_errors"])
-        other["incomplete_strict_measurement"] += bool(row["judge_errors"].keys() & set(DECIDING))
-        other["unseen_citations"] += row.get("unseen_citations") is True
-        content = row["content_result"] if isinstance(row["content_result"], dict) else {}
-        other["unfaithful_decomposition"] += content.get("faithful_atoms") is False
+        other["incomplete_correct_measurement"] += bool(row["judge_errors"].keys() & set(DECIDING))
+        other["retired_judge_calls"] += retired
     return {
         "check": "p5_level_check",
+        "protocol": "P5-v2",
         "folder": folder.name,
         "questions": len(rows),
         "agreement": not found,
         "deviations": {text: names for text, names in sorted(found.items())},
         "levels": {column: dict(sorted(counter.items())) for column, counter in levels.items()},
-        "strict": dict(sorted(strict.items())),
+        "correct": dict(sorted(correct.items())),
         "status": dict(sorted(status.items())),
         "judge_errors": dict(sorted(judge.items())),
         "counts": dict(sorted(other.items())),
@@ -484,13 +399,13 @@ def check(folder: Path) -> dict:
 
 
 def render(report: dict, limit: int = 8) -> str:
-    lines = [f"P5 level check · {report['folder']} · {report['questions']} questions"]
+    lines = [f"P5 v2 level check · {report['folder']} · {report['questions']} questions"]
     lines.append("AGREEMENT" if report["agreement"] else "DEVIATION")
     for text, names in report["deviations"].items():
         more = f" and {len(names) - limit} more" if len(names) > limit else ""
         lines.append(f"  ! {text} ({len(names)}): {', '.join(names[:limit])}{more}")
     lines.append("Recomputed from the recorded verdicts (measurement of the records, not of the answers):")
-    for title in ("levels", "strict", "status", "judge_errors", "counts"):
+    for title in ("levels", "correct", "status", "judge_errors", "counts"):
         value = report[title]
         if title == "levels":
             value = {
