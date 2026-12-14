@@ -1,0 +1,7 @@
+# Linux x86_64. This build includes the multimodal Qwen4 implementation and tool parser.
+vllm @ https://wheels.vllm.ai/562f87f1a516b52c5fbf74b93012a32f9170897c/vllm-0.35.0rc1.dev936%2Bg562f87f1a-cp311-abi3-manylinux_2_28_x86_64.whl
+torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.14.0%2Bcu132-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=0b059371a41b7c868589b00ff60a9f72118bc9b3c0bf12e820c06eb2a3aab55b
+cuda-toolkit[cccl,nvcc]==13.2.1
+transformers==5.27.1
+nvidia-nvjitlink==13.2.78
+cuda-bindings==13.2.0

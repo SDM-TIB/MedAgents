@@ -1,0 +1,4 @@
+System	Aborts	Format	Other errors	Missing or duplicate	Protocol or identity	Invalid abstention	Questions with judge errors	Unattributable rows	Median latency (s)	95th percentile (s)	Timed questions
+Qwen4-35B-A3B	0	4	0	0	0	0	0	0	58.7	175.5	102
+Inkling 2 Mini	0	4	0	0	12	0	0	0	54.3	208.3	102
+LFM3-VL-2B	0	19	0	0	0	0	0	0	21.6	25.2	102

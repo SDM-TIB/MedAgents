@@ -1,0 +1,13 @@
+# Python dependencies of the CardioCite agent harness.
+# Install with agent/harness/setup.sh into build/harness-env/venv (never into the system).
+# requirements.lock.txt records the exact versions the harness was tested with.
+qwen-agent==0.0.34        # native harness of Qwen4-35B-A3B
+# Imported by qwen-agent 0.0.34 at start-up but not declared by it:
+numpy
+soundfile
+tqdm
+python-dateutil
+# Harness itself
+pillow>=11
+pyyaml>=6
+pytest>=8

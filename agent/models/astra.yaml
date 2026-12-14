@@ -1,0 +1,21 @@
+# GPT-6.3 Astra: fixed frontier reference (not part of the open-weights selection).
+name: astra
+display_name: GPT-6.3 Astra
+role: frontier_reference
+# Evaluation uses this to require an image judge from a different model family.
+model_family: openai-gpt
+license: proprietary
+
+# Native harness: Codex, through the locally installed CLI and its existing login.
+harness: codex_cli
+codex_binary: /usr/bin/codex
+model_id: gpt-6.3-astra
+auth:
+  kind: codex_login          # ChatGPT login in $CODEX_HOME; no API key is used anywhere
+vision: true
+reasoning_effort: high
+
+revision:
+  # A hosted model has no weight hash. Each run records the CLI version and the date instead.
+  kind: hosted
+  verified: "2026-12-13: listed in the Codex model catalogue of codex-cli 0.177.3"

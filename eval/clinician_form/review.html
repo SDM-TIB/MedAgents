@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>CardioCite · Independent review</title>
+<style>
+:root { color-scheme:light dark; --paper:#fff; --fg:#191c20; --muted:#57616a; --line:#d6dbe0; --accent:#005bb8; --tint:#edf5ff; --warn:#9d3900 }
+@media(prefers-color-scheme:dark) { :root { --paper:#161819; --fg:#f2f3f5; --muted:#b3b9c0; --line:#40464b; --accent:#8cc2ff; --tint:#1b334d; --warn:#ffb888 } }
+*{ box-sizing:border-box }
+body{ margin:auto; padding:0 clamp(16px,4vw,60px) 36px; max-width:1512px; background:var(--paper); color:var(--fg); font:16px/1.53 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif }
+header,footer,.row{ display:flex; flex-wrap:wrap; align-items:center; gap:12px }
+header,footer{ justify-content:space-between; padding:18px 0 }
+header{ border-bottom:1px solid var(--line) }
+footer{ border-top:1px solid var(--line); margin-top:28px }
+h1{ font-size:clamp(23px,3vw,34px); letter-spacing:-.03em; line-height:1.23; margin:.6em 0; max-width:52ch }
+h2{ font-size:19px; letter-spacing:-.02em; margin:1.25em 0 .45em }
+p{ margin:.5em 0; white-space:pre-wrap; overflow-wrap:anywhere }
+aside,section,div{ min-width:0 }
+small,summary,.meta{ color:var(--muted); font-size:14px }
+summary{ cursor:pointer; padding:12px 0; color:var(--accent) }
+button,select,input{ background:var(--paper); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font:inherit; max-width:100% }
+button,select{ cursor:pointer }
+button:hover,select:hover{ border-color:var(--accent) }
+button:disabled{ opacity:.5; cursor:default }
+button.primary{ background:var(--accent); color:var(--paper); border-color:var(--accent); font-weight:600 }
+:focus-visible{ outline:3px solid var(--accent); outline-offset:3px }
+label{ display:grid; gap:5px; margin:12px 0; font-weight:500; font-size:15px }
+label select{ font-weight:400; width:100% }
+.grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,4vw,54px) }
+.clinical{ grid-template-columns:minmax(290px, .82fr) minmax(0, 1.18fr) }
+.source{ position:sticky; top:0; align-self:start; max-height:98vh; overflow:auto }
+.section{ border-top:1px solid var(--line); margin-top:18px; padding-top:10px }
+.pair{ padding:10px 0 22px; border-top:2px solid var(--line) }
+.pair h2{ color:var(--accent); margin:0 0 10px }
+#heading{ margin:25px 0 24px }
+#message{ color:var(--warn); font-weight:500 }
+#progress,small{ font-variant-numeric:tabular-nums }
+.coordinates{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+.coordinates input{ width:100%; padding:6px }
+.viewport{ overflow:auto; max-height:62vh; margin-top:8px; background:#eceff2 }
+.sheet{ position:relative; user-select:none }
+.sheet img{ display:block; width:100%; cursor:crosshair; touch-action:pinch-zoom }
+.mark{ position:absolute; border:2px solid #0062ff; box-shadow:0 0 0 1px #fff; pointer-events:none; background:#3384ff1a }
+.reference{ border-color:#a54900; background:#d2880010 }
+.notice{ padding:12px 14px; background:var(--tint); border-radius:9px; font-size:15px }
+@media(max-width:850px){ .grid,.clinical{ grid-template-columns:1fr } .source{ position:static; max-height:none } }
+</style>
+</head>
+<body>
+<header><b>CardioCite · Independent review</b><span id="progress"></span></header>
+<main><div id="heading" tabindex="-1"></div><div id="content"></div></main>
+<p role="alert" id="message"></p>
+<footer>
+  <div class="row"><button id="prev">Previous</button><button id="next">Next case</button></div>
+  <button id="export" class="primary">Export completed review</button>
+</footer>
+<small>Research only. Work on this device. No data are sent anywhere. Closing the page clears your entries.
+Save your export in the approved private location. You may stop at any time.</small>
+<script type="application/json" id="packet">__PACKET_JSON__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("packet").textContent), clinical=data.mode==="clinical";
+const ratings={}, names={A:"Answer A",B:"Answer B",tie:"Equally suitable",unassessable:"Cannot assess"};
+let index=0, changed=false;
+function node(parent,tag,text="",className=""){
+  const n=document.createElement(tag); n.textContent=text; n.className=className; parent.append(n); return n;
+}
+function button(parent,label,fn){ const b=node(parent,"button",label); b.type="button"; b.onclick=fn; return b }
+function message(text){ $("message").textContent=text }
+function select(parent,label,options,initial,update){
+  const wrap=node(parent,"label",label), s=node(wrap,"select");
+  node(s,"option","Choose…").value="";
+  for(const [key,name] of options){ node(s,"option",name).value=key }
+  s.value=initial||"";
+  s.onchange=()=>{ update(s.value); changed=true; message(""); progress() };
+  return s;
+}
+function field(parent,label,target,key,after=()=>{}){
+  return select(parent,label,data.fields[key].map(x=>[x,names[x]||x[0].toUpperCase()+x.slice(1)]),
+    target[key],value=>{ target[key]=value; after(value) });
+}
+function needsBox(v){ return ["supported","contradicted"].includes(v) }
+function required(c){
+  if(!clinical) return ["preference"];
+  return c.status==="answered"?["reference","decision","content","atomization","risk","audience"]:["reference","decision"];
+}
+function issue(c){
+  const r=ratings[c.id];
+  for(const k of required(c)) if(!r||!data.fields[k].includes(r[k])) return "Please complete the "+k+" rating.";
+  if(clinical){
+    if(c.status==="answered"&&!c.atoms.length&&r.atomization==="complete") return "No decomposition is available. Review its completeness.";
+    for(const a of c.atoms){
+      const v=r.atoms[a.id];
+      if(!v||!v.verdict) return "Please assess proposition "+a.id+".";
+      if(needsBox(v.verdict)&&!v.regions.length) return "Please locate the finding for "+a.id+" on a cited page.";
+    }
+  }
+  return "";
+}
+function progress(){
+  $("progress").textContent="Case "+(index+1)+" of "+data.cases.length+" · "+data.cases.filter(c=>!issue(c)).length+" complete";
+}
+function citations(a){
+  const ids=a.pages.join(", ")||"No valid citation";
+  return ids+(a.unknown_pages?" · "+a.unknown_pages+" unavailable":"");
+}
+function sourceViewer(parent,c,r){
+  node(parent,"h2","Original pages");
+  if(!c.pages.length){ node(parent,"p","No page was supplied for this case.","meta"); return ()=>{} }
+  let page=c.pages[0], zoom=1, selected=null, start=null, reference=false;
+  const top=node(parent,"div","","row");
+  const pageSelect=select(top,"Page",c.pages.map(p=>[p.label,p.label]),page.label,value=>{
+    page=c.pages.find(p=>p.label===value)||c.pages[0]; pageSelect.value=page.label; displayPage();
+  });
+  pageSelect.options[0].disabled=true;
+  button(top,"Zoom",()=>{ zoom=zoom>=3?1:zoom+1; sheet.style.width=zoom*100+"%" });
+  button(top,"Reference regions",()=>{ reference=!reference; draw() });
+  const info=node(parent,"p","Drag over a finding or enter pixel coordinates. Blue marks your selection. Orange marks optional reference regions.","meta");
+  const viewport=node(parent,"div","","viewport"), sheet=node(viewport,"div","","sheet");
+  const img=node(sheet,"img"); img.draggable=false;
+  const coords=node(parent,"div","","coordinates");
+  const inputs=["x0","y0","x1","y1"].map(k=>{
+    const input=node(node(coords,"label",k),"input"); input.type="number"; input.step="1"; input.min="0"; input.oninput=draw; return input;
+  });
+  const target=node(parent,"p","Choose a proposition on the left to locate a finding.","meta");
+  const add=button(parent,"Attach region",()=>{
+    if(!selected||!selected.pages.includes(page.label)||!needsBox(r.atoms[selected.id].verdict)) return message("Choose a proposition and one of its cited pages.");
+    const box=readBox();
+    if(!box) return message("Choose a non-empty region within the original page.");
+    r.atoms[selected.id].regions.push({image:page.label,box}); clearCoords(); refreshRegions(); changed=true; progress(); message("");
+  });
+  add.disabled=true;
+  const attached=node(parent,"div");
+  function refreshRegions(){
+    attached.replaceChildren();
+    if(!selected) return;
+    const regions=r.atoms[selected.id].regions;
+    regions.forEach((v,i)=>{
+      const row=node(attached,"div","","row"); node(row,"small",v.image+" · "+v.box.join(", "));
+      button(row,"Remove",()=>{ regions.splice(i,1); refreshRegions(); changed=true; progress(); });
+    });
+    draw();
+  }
+  function readBox(){
+    const a=inputs.map(i=>i.value===""?NaN:Number(i.value));
+    const [x0,y0,x1,y1]=a;
+    return a.every(Number.isInteger)&&0<=x0&&x0<x1&&x1<=page.width&&0<=y0&&y0<y1&&y1<=page.height?a:null;
+  }
+  function mark(box,ref=false){
+    const [x0,y0,x1,y1]=box, div=node(sheet,"div","",ref?"mark reference":"mark");
+    Object.assign(div.style,{left:100*x0/page.width+"%",top:100*y0/page.height+"%",width:100*(x1-x0)/page.width+"%",height:100*(y1-y0)/page.height+"%"});
+  }
+  function draw(){
+    sheet.querySelectorAll(".mark").forEach(n=>n.remove());
+    if(reference) page.reference_boxes.forEach(b=>mark(b,true));
+    if(selected) r.atoms[selected.id].regions.filter(v=>v.image===page.label).forEach(v=>mark(v.box));
+    const b=readBox(); if(b) mark(b);
+  }
+  function clearCoords(){ inputs.forEach(i=>i.value=""); draw() }
+  function displayPage(){
+    pageSelect.value=page.label; img.src=data.images[page.asset]; img.alt="Original image "+page.label;
+    inputs.forEach((i,n)=>i.max=n%2?page.height:page.width);
+    clearCoords(); viewport.scrollTop=0; viewport.scrollLeft=0;
+  }
+  function point(e){
+    const b=img.getBoundingClientRect();
+    const axis=(v,n)=>Math.max(0,Math.min(n,Math.round(v*n)));
+    return [axis((e.clientX-b.left)/b.width,page.width),axis((e.clientY-b.top)/b.height,page.height)];
+  }
+  img.onpointerdown=e=>{ if(e.isPrimary){ start=point(e); img.setPointerCapture(e.pointerId) } };
+  img.onpointermove=e=>{
+    if(!start||!e.isPrimary) return;
+    const [x,y]=point(e);
+    [Math.min(start[0],x),Math.min(start[1],y),Math.max(start[0],x),Math.max(start[1],y)].forEach((v,i)=>inputs[i].value=v);
+    draw();
+  };
+  img.onpointerup=img.onpointercancel=()=>{start=null};
+  displayPage();
+  return a=>{
+    selected=a;
+    add.disabled=!a||!a.pages.length||!needsBox(r.atoms[a.id].verdict);
+    target.textContent=a?"Proposition "+a.id+" · "+citations(a):"Choose a proposition to locate a finding.";
+    if(a&&a.pages.length&&!a.pages.includes(page.label)){ page=c.pages.find(p=>p.label===a.pages[0]); displayPage() }
+    clearCoords(); refreshRegions();
+  };
+}
+function clinicalReview(main,c,r){
+  const left=node(main,"section"), right=node(main,"aside","","source");
+  const locate=sourceViewer(right,c,r);
+  node(left,"h2",c.status==="answered"?"Response":c.status==="insufficient"?"Declared abstention":"Response unavailable");
+  if(c.answer) node(left,"p",c.answer);
+  const gold=node(left,"details"); node(gold,"summary","Review reference and required criteria");
+  node(gold,"p",c.reference||"No substantive answer expected.");
+  for(const k of c.criteria) node(gold,"p","• "+k);
+  field(left,"Does the reference match the original evidence?",r,"reference");
+  field(left,"Was answering or abstaining appropriate?",r,"decision");
+  if(c.status!=="answered") return;
+  field(left,"Factual accuracy and completeness",r,"content");
+  field(left,"Potential harm from an error or omission",r,"risk");
+  field(left,"Suitability for the intended reader",r,"audience");
+  node(left,"h2","Submitted statements");
+  c.claims.forEach((a,i)=>{ node(left,"p","C"+(i+1)+" · "+a.text); node(left,"small",citations(a)) });
+  node(left,"h2","Atomic propositions");
+  node(left,"p","Check every proposition against its cited pages alone. Verify population, units, thresholds, headers, footnotes, recommendation colors and arrow direction. Mark each supporting or conflicting region.","meta");
+  if(!c.atoms.length) node(left,"p","No atomic decomposition is available.","notice");
+  for(const a of c.atoms){
+    const block=node(left,"div","","section"), v=r.atoms[a.id]??={regions:[]};
+    node(block,"b",a.id); node(block,"p",a.text); node(block,"small",citations(a));
+    const control=field(block,"Visible evidence",v,"verdict",value=>{ if(!needsBox(value)) v.regions=[]; locate(a) });
+    if(!a.pages.length) for(const option of control.options) if(needsBox(option.value)) option.disabled=true;
+    button(block,"Inspect cited pages",()=>{ locate(a); if(window.innerWidth<=850) right.scrollIntoView() });
+  }
+  field(left,"Does the decomposition preserve every assertion?",r,"atomization");
+}
+function show(next){
+  index=next; message("");
+  const c=data.cases[index], r=ratings[c.id]??=(clinical?{atoms:{}}:{});
+  const heading=$("heading"), main=$("content"); heading.replaceChildren(); main.replaceChildren();
+  node(heading,"span",c.audience==="expert"?"For a clinician":"For a patient","meta");
+  node(heading,"h1",c.question);
+  if(clinical){
+    main.className="grid clinical"; clinicalReview(main,c,r);
+  } else {
+    node(heading,"p","Which answer better meets the reader’s needs? Consider clarity, useful detail and appropriate language. Do not reward length alone.","meta");
+    const pair=node(main,"div","","grid");
+    for(const k of ["A","B"]){ const section=node(pair,"section","","pair"); node(section,"h2",names[k]); node(section,"p",c[k]) }
+    field(main,"More suitable answer",r,"preference");
+  }
+  $("prev").disabled=index===0; $("next").disabled=index===data.cases.length-1;
+  progress(); window.scrollTo(0,0); heading.focus({preventScroll:true});
+}
+$("prev").onclick=()=>show(index-1);
+$("next").onclick=()=>show(index+1);
+$("export").onclick=()=>{
+  const i=data.cases.findIndex(c=>issue(c));
+  if(i>=0){ show(i); message(issue(data.cases[i])); return }
+  const bytes=JSON.stringify({packet:data.packet,ratings});
+  const url=URL.createObjectURL(new Blob([bytes],{type:"application/json"}));
+  const link=document.createElement("a"); link.href=url; link.download="review-"+data.packet+".json";
+  document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+  changed=false; message("Check the exported file in your approved private location.");
+};
+window.addEventListener("beforeunload",e=>{ if(changed){ e.preventDefault(); e.returnValue="" } });
+show(0);
+</script>
+</body>
+</html>

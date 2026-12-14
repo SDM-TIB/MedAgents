@@ -1,0 +1,20 @@
+{
+  "provider": "google",
+  "family": "gemini",
+  "openrouter_model": "google/gemini-3.6-flash",
+  "requested_model": "gemini-3.6-flash",
+  "expected_model_version": "gemini-3.6-flash",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "timeout_seconds": 180,
+  "max_request_bytes": 19000000,
+  "attempts": 2,
+  "retry_delay_seconds": 2,
+  "seed": 20261213,
+  "bootstrap_replicates": 10000,
+  "noninferiority_margin": 0.05,
+  "minimum_families": 20,
+  "gemma_endpoint": "coreweave/bf16",
+  "gemma_upstream": "CoreWeave",
+  "max_workers": 32
+}

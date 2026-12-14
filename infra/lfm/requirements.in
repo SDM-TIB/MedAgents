@@ -1,0 +1,5 @@
+# Linux x86_64, CPython 3.12. Match the compiler and CUDA runtime used by the PyTorch wheel.
+vllm==0.34.0
+transformers==5.22.0
+cuda-toolkit[cccl,nvcc]==13.0.3
+nvidia-nvjitlink==13.0.88

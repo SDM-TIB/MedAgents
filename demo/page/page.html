@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="${policy}">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Search two passages of a published abstract and see the matching words in a crop of the publisher’s PDF. Local word matching, no model.">
+<title>CardioCite · Open example</title>
+<style>
+${style}</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <strong class="brand">CardioCite</strong>
+    <span class="bar-note">Open example<span class="wide-only"> · separate from the research benchmark</span></span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <p class="eyebrow">Open example</p>
+  <h1>Search the words. See them in print.</h1>
+  <p class="lead">CardioCite pairs English questions about cardiology documents with evidence on the original pages. This small example lets you search two adjacent passages of a published abstract and inspect the matching words in a crop of the publisher’s PDF.</p>
+  <p class="limits">Local word matching only. No model, no generated answer, no clinical guidance.</p>
+</section>
+
+<section class="finder">
+  <label class="field-label" for="query">Search the excerpt</label>
+  <input id="query" class="field" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word from the excerpt">
+  <div class="chips">
+    <span class="chips-label">Try</span>
+    <span id="examples" class="chips-list"></span>
+  </div>
+  <noscript><p class="notice">The search needs JavaScript. The excerpt, its preparation and the credit remain readable below.</p></noscript>
+
+  <div class="heading-line">
+    <h2>Matches</h2>
+    <p id="status" class="aside" role="status"></p>
+  </div>
+  <div id="hits" class="hits"></div>
+</section>
+
+<section class="evidence" aria-labelledby="evidence-title">
+  <div class="heading-line">
+    <h2 id="evidence-title">Printed source</h2>
+    <p id="selection" class="aside"></p>
+  </div>
+  <figure class="paper">
+    <div id="scroller" class="scroller" tabindex="0" role="group" aria-label="Crop of the publisher’s PDF. Scrolls sideways on a narrow screen.">
+      <div id="sheet" class="sheet">
+        <img src="${image_uri}" width="${width}" height="${height}" alt="${transcript}">
+        <div id="boxes" class="boxes" aria-hidden="true"></div>
+      </div>
+    </div>
+    <figcaption>${section}. Text crop from the publisher’s PDF. The highlight is added by this page.<span class="narrow-only"> Scroll sideways to read the whole line.</span></figcaption>
+  </figure>
+</section>
+
+<section class="trace" aria-labelledby="trace-title">
+  <h2 id="trace-title">From the PDF to the highlight</h2>
+  <p class="section-lead">The values below come from the example’s record. Steps 1 to 4 were prepared once and are fixed. Steps 5 and 6 run in this page and follow your search.</p>
+  <ol class="steps">
+    <li class="step">
+      <h3>Source</h3>
+      <p>The publisher’s PDF of the article, identified by its digest.</p>
+      <dl>
+        <dt>PDF SHA-256</dt>
+        <dd class="code">${pdf_sha256}</dd>
+        <dt>File</dt>
+        <dd><a href="${pdf_url}" rel="noreferrer">Open the publisher’s PDF</a></dd>
+      </dl>
+    </li>
+    <li class="step">
+      <h3>Location</h3>
+      <p>A rectangle on one PDF page, in PDF points from the top left.</p>
+      <dl>
+        <dt>PDF page index, zero-based</dt>
+        <dd>${pdf_index}</dd>
+        <dt>Printed page label</dt>
+        <dd>${printed_page}</dd>
+        <dt>Section</dt>
+        <dd>${section}</dd>
+        <dt>Clip in PDF points</dt>
+        <dd class="code">${clip}</dd>
+      </dl>
+    </li>
+    <li class="step">
+      <h3>Rendering</h3>
+      <p>The text-only rectangle, rendered as an RGB image without annotations.</p>
+      <dl>
+        <dt>Pixels per point</dt>
+        <dd>${scale}</dd>
+        <dt>Image size</dt>
+        <dd>${size}</dd>
+        <dt>Image SHA-256</dt>
+        <dd class="code">${image_sha256}</dd>
+      </dl>
+    </li>
+    <li class="step">
+      <h3>Passages</h3>
+      <p>The ${word_count} words keep their printed wording and order. The line break is joined for search. Each passage has one box per printed line, in crop pixels.</p>
+      <dl>
+${passages}
+      </dl>
+    </li>
+    <li class="step live">
+      <h3>Search</h3>
+      <p>Counts the distinct words a query shares with each passage, compared as lowercase ASCII letters and digits. Ties keep the printed order. A match establishes only that the words appear in the excerpt.</p>
+      <dl>
+        <dt>Query terms</dt>
+        <dd id="trace-terms">Needs JavaScript</dd>
+        <dt>Shared terms per passage</dt>
+        <dd id="trace-shared">Needs JavaScript</dd>
+      </dl>
+    </li>
+    <li class="step live">
+      <h3>Highlight</h3>
+      <p>The boxes of the selected passage are drawn over the crop.</p>
+      <dl>
+        <dt>Selected passage</dt>
+        <dd id="trace-selected">Needs JavaScript</dd>
+        <dt>Boxes in crop pixels</dt>
+        <dd id="trace-boxes" class="code">Needs JavaScript</dd>
+      </dl>
+    </li>
+  </ol>
+  <p class="section-note">The example works independently of the research corpus. It does not enter the benchmark, model selection, retrieval index or reported scores, and it performs no inference.</p>
+</section>
+
+</main>
+
+<footer class="credit" aria-labelledby="credit-title">
+  <h2 id="credit-title">Source and credit</h2>
+  <p class="credit-work"><a href="${source}" rel="noreferrer">${title}</a></p>
+  <p>${authors}</p>
+  <p>${journal} ${volume}, article ${article_number} (${year}) · <a href="${doi_url}" rel="noreferrer">DOI ${doi}</a></p>
+  <p>${copyright} · <a href="${license_url}" rel="noreferrer license">Creative Commons Attribution 4.0 International</a></p>
+  <p>${changes}</p>
+  <p>No endorsement is implied. Keep the credit, source, copyright and license links with redistributions and identify further changes.</p>
+  <p>Files next to this page: <a href="${image_path}">crop</a> · <a href="${record_path}">record</a> · <a href="${rights_path}">rights register</a> · <a href="${checksums_path}">checksums</a></p>
+  <p>Research example without clinical guidance. This page works offline and makes no service calls. Only the links to the article, its PDF and its license lead elsewhere.</p>
+</footer>
+
+<script type="application/json" id="payload">${payload}</script>
+<script>
+${script}</script>
+</body>
+</html>

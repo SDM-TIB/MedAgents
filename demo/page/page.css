@@ -1,0 +1,499 @@
+/*
+ * CardioCite open example.
+ * One column, system type, no decoration. Phone first, wider screens add columns.
+ * No address appears in this file, so the page can never load a font or an image.
+ */
+
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --panel: #f5f5f7;
+  --ink: #1d1d1f;
+  --soft: #6e6e73;
+  --rule: #d2d2d7;
+  --accent: #0066cc;
+  --accent-wash: rgba(0, 102, 204, 0.1);
+  --word-mark: rgba(255, 214, 10, 0.55);
+  --bar: rgba(255, 255, 255, 0.8);
+  --gutter: clamp(20px, 5vw, 40px);
+  --radius: 18px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #000000;
+    --panel: #1c1c1e;
+    --ink: #f5f5f7;
+    --soft: #a1a1a6;
+    --rule: #38383a;
+    --accent: #2997ff;
+    --accent-wash: rgba(41, 151, 255, 0.16);
+    --word-mark: rgba(255, 214, 10, 0.32);
+    --bar: rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* Base */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.47 var(--sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+.bar-inner,
+.credit {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+section {
+  margin-top: clamp(48px, 8vw, 88px);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h2,
+.field-label {
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Top bar */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bar-note {
+  color: var(--soft);
+  font-size: 12px;
+  text-align: right;
+}
+
+.wide-only {
+  display: none;
+}
+
+/* Introduction */
+
+.hero {
+  margin-top: clamp(44px, 9vw, 96px);
+}
+
+.eyebrow {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+h1 {
+  max-width: 14em;
+  margin: 8px 0 20px;
+  font-size: clamp(34px, 8.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 38em;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+.limits {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* Search field and suggestions */
+
+.field-label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field::placeholder {
+  color: var(--soft);
+}
+
+.field:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-wash);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chips-label {
+  margin-right: 4px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.chips-list {
+  display: contents;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.notice {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 15px;
+}
+
+/* Matches */
+
+.heading-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+}
+
+.finder .heading-line {
+  margin-top: 40px;
+}
+
+.aside,
+.section-lead,
+.section-note,
+figcaption {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.hits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+
+.hit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hit[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.hit-meta {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.hit-text {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.hit-action {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.hit[aria-pressed="true"] .hit-action {
+  color: var(--soft);
+}
+
+mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: var(--word-mark);
+  color: inherit;
+}
+
+/* Printed source. The paper stays white in dark mode because it shows the print as published. */
+
+.scroller {
+  overflow-x: auto;
+  padding: 22px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: #ffffff;
+  overscroll-behavior-x: contain;
+}
+
+.sheet {
+  position: relative;
+  min-width: 820px;
+}
+
+.sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.boxes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.box {
+  position: absolute;
+  border-radius: 3px;
+  background: rgba(255, 214, 10, 0.45);
+  box-shadow: 0 0 0 1px rgba(196, 140, 0, 0.9);
+  mix-blend-mode: multiply;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* Steps */
+
+.section-lead {
+  max-width: 44em;
+  margin-top: 10px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  counter-increment: step;
+}
+
+.step::before {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--soft);
+  content: counter(step, decimal-leading-zero);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.step.live::before {
+  color: var(--accent);
+  content: counter(step, decimal-leading-zero) " · follows your search";
+}
+
+.step h3 {
+  margin-bottom: 6px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.step p {
+  font-size: 15px;
+}
+
+.step dt {
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.step dd {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.step dd.code {
+  font-size: 12.5px;
+}
+
+.section-note {
+  max-width: 44em;
+  margin-top: 20px;
+}
+
+/* Credit */
+
+.credit {
+  margin-top: clamp(56px, 9vw, 96px);
+  padding-top: 28px;
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.credit h2 {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+}
+
+.credit p {
+  margin-top: 6px;
+}
+
+.credit-work {
+  font-size: 15px;
+}
+
+/* Wider screens */
+
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--accent-wash);
+  }
+
+  .hit:hover {
+    background: var(--accent-wash);
+  }
+}
+
+@media (pointer: fine) {
+  .chip {
+    min-height: 36px;
+  }
+}
+
+@media (min-width: 600px) {
+  .wide-only {
+    display: inline;
+  }
+}
+
+/* From here the crop fits without scrolling, so the hint goes away. */
+@media (min-width: 960px) {
+  .narrow-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroller {
+    scroll-behavior: smooth;
+  }
+}

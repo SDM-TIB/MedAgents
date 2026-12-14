@@ -1,0 +1,15 @@
+System	Aborts	Format	Other errors	Missing or duplicate	Protocol or identity	Invalid abstention	Questions with judge errors	Unattributable rows	Median latency (s)	95th percentile (s)	Timed questions
+Qwen4-35B-A3B / S0 closed book	0	0	0	0	0	0	0	0	21.2	59.6	114
+Qwen4-35B-A3B / S1 text	0	2	0	0	0	0	0	0	10.2	21.6	114
+Qwen4-35B-A3B / S2 text and image	0	0	0	0	0	0	0	0	10.3	20.0	114
+Qwen4-35B-A3B / S3 agent	0	6	0	0	0	0	0	0	58.2	214.6	114
+Qwen4-35B-A3B / S3 agent without images	0	3	0	0	0	0	0	0	58.8	200.1	114
+Qwen4-35B-A3B / Rewrite without skill	0	1	9	0	0	0	0	0	7.0	13.4	114
+Qwen4-35B-A3B / Rewrite with skill	0	1	9	0	0	0	0	0	6.8	17.0	114
+Astra High / S0 closed book	0	0	0	0	0	0	0	0	14.9	38.3	114
+Astra High / S1 text	0	0	0	0	0	0	0	0	10.3	32.4	114
+Astra High / S2 text and image	0	0	0	0	0	0	0	0	11.9	32.9	114
+Astra High / S3 agent	0	0	0	0	0	0	0	0	44.8	110.3	114
+Astra High / S3 agent without images	0	0	0	0	0	0	0	0	41.9	107.2	114
+Astra High / Rewrite without skill	0	0	0	0	0	0	0	0	7.6	36.9	114
+Astra High / Rewrite with skill	0	0	0	0	0	0	0	0	16.1	43.3	114

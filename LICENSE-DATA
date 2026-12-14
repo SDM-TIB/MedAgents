@@ -1,0 +1,22 @@
+CardioCite data and third-party material
+
+This file grants no general license to the study data. The Apache License,
+Version 2.0 in LICENSE covers the project software. It does not grant rights
+in third-party publications, images, transcriptions, datasets or model weights.
+
+The open example is a specific exception. Only the files and versions listed
+in docs/OA-rights.tsv carry the licenses recorded there. For the CC BY 4.0
+items, retain the attribution, source, copyright and license notices, identify
+changes, and consult https://creativecommons.org/licenses/by/4.0/legalcode.en
+for the governing terms. The detailed credit and editing notes accompany the
+example in docs/OA-demo.md. The exception does not cover the full source PDF.
+
+All entries in docs/sources.tsv are excluded from project redistribution.
+A checksum identifies bytes and does not authorize access or reuse. No
+general CC BY grant has been made for the benchmark, annotations, transcripts,
+catalog, traces or derived artifacts. Future grants must identify each cleared
+item and version explicitly. See docs/RIGHTS.md for the decision procedure.
+
+Nothing here restricts rights already available from the original licensors,
+applicable exceptions and limitations, or uses for which permission is not
+required.

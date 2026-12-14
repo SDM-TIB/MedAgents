@@ -4,3 +4,21 @@
 
 # Local Git history backups.
 /.local-backups/
+
+# Private research inputs and run artifacts
+/data/
+/build/
+/runs/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+*.webp
+*.pdf
+!corpus/sample_oa/*.pdf
+!corpus/sample_oa/*.webp
+
+/data

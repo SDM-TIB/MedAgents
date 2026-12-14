@@ -1,0 +1,168 @@
+selected: qwen4
+model_id: qwen/qwen4-35b-a3b
+harness: qwen_agent
+model_file_sha256: 0dc0f9d8cfc25cb0376f92c15c60485be2a2177cf32f030699d3e9c92dbacb48
+split: dev
+stage: s3
+rule: 'highest pooled strict success on the development split (summary.strict.estimate
+  of the P5 evaluator); ties: fewer technical failures (abort, error, format, missing,
+  duplicate), then the fixed order qwen4, inkling2, lfm3'
+screen: build/study/d23f8e348150d904e178f2b040780df7ab7da757f88e82e59d8adba87ccc7a6e/screen/screen.json
+screen_sha256: 861101186132ea695c2825861b65ed0284358d6c184af84295bce52001a38476
+decided_by_tie_break: false
+ranking:
+- qwen4
+- inkling2
+- lfm3
+ranking_invariant: false
+candidates:
+  qwen4:
+    score_run: runs/eval-score-20261214T034254Z-2a2db1da49
+    summary_sha256: 0ee2028526a81aa7a3dbebb72348a40244725401105aa40b8b07d2b93d5d7e3e
+    n: 102
+    strict: 0.20588235294117646
+    strict_ci95:
+    - 0.06247859589041098
+    - 0.4694177671068423
+    strict_count: 21
+    upper_bound: 0.24509803921568626
+    judge_error_questions: 4
+    judge_errors:
+      atomize/incomplete_atomization: 2
+      atomize/invalid_judgment: 1
+      evidence/invalid_judge_box: 1
+    errors: 4
+    audience:
+      expert:
+        n: 51
+        strict: 11
+        judge_error_questions: 1
+      patient:
+        n: 51
+        strict: 10
+        judge_error_questions: 3
+    config:
+      questions: benchmark/dev.jsonl
+      pages: corpus/pages.tsv
+      judge:
+        attempts: 2
+        bootstrap_replicates: 10000
+        expected_model_version: gemini-3.6-flash
+        family: gemini
+        gemma_endpoint: coreweave/bf16
+        gemma_upstream: CoreWeave
+        max_output_tokens: 8192
+        max_request_bytes: 19000000
+        max_workers: 32
+        minimum_families: 20
+        noninferiority_margin: 0.05
+        openrouter_model: google/gemini-3.6-flash
+        provider: google
+        requested_model: gemini-3.6-flash
+        retry_delay_seconds: 2
+        seed: 20261213
+        temperature: 0
+        timeout_seconds: 180
+      judge_provider: gemma-openrouter
+      judge_fallback: gemma-vllm
+      max_calls: 3000
+  inkling2:
+    score_run: runs/eval-score-20261214T034254Z-f36e6c9037
+    summary_sha256: 894d768e8b6e824c365c068f5a516cba557eecdcded08f01c141f7c34a2c6872
+    n: 102
+    strict: 0.08823529411764706
+    strict_ci95:
+    - 0.011904761904761904
+    - 0.23809523809523808
+    strict_count: 9
+    upper_bound: 0.10784313725490197
+    judge_error_questions: 2
+    judge_errors:
+      atomize/incomplete_atomization: 2
+    errors: 4
+    audience:
+      expert:
+        n: 51
+        strict: 5
+        judge_error_questions: 1
+      patient:
+        n: 51
+        strict: 4
+        judge_error_questions: 1
+    config:
+      questions: benchmark/dev.jsonl
+      pages: corpus/pages.tsv
+      judge:
+        attempts: 2
+        bootstrap_replicates: 10000
+        expected_model_version: gemini-3.6-flash
+        family: gemini
+        gemma_endpoint: coreweave/bf16
+        gemma_upstream: CoreWeave
+        max_output_tokens: 8192
+        max_request_bytes: 19000000
+        max_workers: 32
+        minimum_families: 20
+        noninferiority_margin: 0.05
+        openrouter_model: google/gemini-3.6-flash
+        provider: google
+        requested_model: gemini-3.6-flash
+        retry_delay_seconds: 2
+        seed: 20261213
+        temperature: 0
+        timeout_seconds: 180
+      judge_provider: gemma-openrouter
+      judge_fallback: gemma-vllm
+      max_calls: 3000
+  lfm3:
+    score_run: runs/eval-score-20261214T034254Z-64c1abf201
+    summary_sha256: 9a38798d3d80535abb5ec020dfa90e2ed0b19db0855d57cf9df84938dd64b9be
+    n: 102
+    strict: 0.08823529411764706
+    strict_ci95:
+    - 0.018518518518518517
+    - 0.21666666666666667
+    strict_count: 9
+    upper_bound: 0.23529411764705882
+    judge_error_questions: 15
+    judge_errors:
+      atomize/incomplete_atomization: 15
+    errors: 19
+    audience:
+      expert:
+        n: 51
+        strict: 5
+        judge_error_questions: 11
+      patient:
+        n: 51
+        strict: 4
+        judge_error_questions: 4
+    config:
+      questions: benchmark/dev.jsonl
+      pages: corpus/pages.tsv
+      judge:
+        attempts: 2
+        bootstrap_replicates: 10000
+        expected_model_version: gemini-3.6-flash
+        family: gemini
+        gemma_endpoint: coreweave/bf16
+        gemma_upstream: CoreWeave
+        max_output_tokens: 8192
+        max_request_bytes: 19000000
+        max_workers: 32
+        minimum_families: 20
+        noninferiority_margin: 0.05
+        openrouter_model: google/gemini-3.6-flash
+        provider: google
+        requested_model: gemini-3.6-flash
+        retry_delay_seconds: 2
+        seed: 20261213
+        temperature: 0
+        timeout_seconds: 180
+      judge_provider: gemma-openrouter
+      judge_fallback: gemma-vllm
+      max_calls: 3000
+selected_utc: '2026-12-14T03:48:39+00:00'
+git: e011a1eaf62907781bf83736452f345ad8c73194
+note: Development measurement; judge-error upper bounds are sensitivity bounds, not
+  confidence intervals.

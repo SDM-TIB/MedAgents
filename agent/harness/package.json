@@ -1,0 +1,10 @@
+{
+  "name": "cardiocite-agent-harness",
+  "private": true,
+  "type": "module",
+  "description": "Node-side native harness runners (Codex SDK, Pi) for the CardioCite agent pipeline.",
+  "dependencies": {
+    "@openai/codex-sdk": "0.177.4",
+    "@earendil-works/pi-coding-agent": "1.10.0"
+  }
+}

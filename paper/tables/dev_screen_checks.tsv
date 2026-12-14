@@ -1,0 +1,4 @@
+System	Correct decision	Gap answers	Unnecessary abstentions	Content	Audience (expert)	Audience (patient)
+Qwen4-35B-A3B	98/102 (96.1%)	0/20 (0.0%)	0/82 (0.0%)	75/82 (91.5%)	39/41 (95.1%)	37/41 (90.2%)
+Inkling 2 Mini	86/102 (84.3%)	0/20 (0.0%)	0/82 (0.0%)	75/82 (91.5%)	38/41 (92.7%)	29/41 (70.7%)
+LFM3-VL-2B	66/102 (64.7%)	8/20 (40.0%)	9/82 (11.0%)	24/82 (29.3%)	23/41 (56.1%)	18/41 (43.9%)
