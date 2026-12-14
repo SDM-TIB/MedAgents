@@ -27,7 +27,8 @@ MANIFEST = "manifest.sha256"
 LOCK = "benchmark/LOCK.sha256"
 FROZEN = "retrieval/FROZEN.yaml"
 SELECTED = "agent/models/SELECTED.yaml"
-WITHHELD = {"benchmark/" + p for p in ("dev.jsonl", "test.jsonl", "evidence.tsv", "verification.tsv")}
+BENCHMARK = {"benchmark/" + p for p in ("dev.jsonl", "test.jsonl", "evidence.tsv", "verification.tsv")}
+BENCHMARK_JSONL = {"benchmark/dev.jsonl", "benchmark/test.jsonl"}
 CATALOG = {"corpus/" + p + ".tsv" for p in ("documents", "families", "pages")}
 MODELS = {"qwen4", "inkling2", "lfm3", "astra"}
 MODEL_FILES = {f"agent/models/{name}.yaml" for name in MODELS}
@@ -59,6 +60,7 @@ TEXT_TYPES = {
     ".md",
     ".txt",
     ".json",
+    ".jsonl",
     ".tsv",
     ".csv",
     ".yaml",
@@ -75,6 +77,7 @@ TEXT_TYPES = {
     ".lock",
     ".sha256",
     ".cff",
+    ".tex",
 }
 ROOT_FILES = {"license", "license-data", "makefile", ".gitignore"}
 CORPUS_PATH = re.compile(
@@ -156,8 +159,6 @@ def path_issue(name, scope):
     if not valid_path(name):
         return "unsafe-path"
     path = PurePosixPath(name.lower())
-    if name.lower() in WITHHELD:
-        return "benchmark-clearance-pending"
     if (
         PRIVATE_PARTS.intersection(path.parts)
         or any(PRIVATE_NAME.fullmatch(part) for part in path.parts)
@@ -227,7 +228,7 @@ def regular_file(root, name):
         os.close(fd)
 
 
-def contained_values(text):
+def contained_values(text, *, allow_benchmark=False):
     """Inspect strings and trace fields even when a JSON object has been renamed."""
     decoder = json.JSONDecoder()
     offset = 0
@@ -246,7 +247,7 @@ def contained_values(text):
                 if (
                     {"run_id", "question_id", "type", "seq"} <= value.keys()
                     or {"role", "content"} <= value.keys()
-                    or {"question", "criteria", "answerable", "evidence"} <= value.keys()
+                    or (not allow_benchmark and {"question", "criteria", "answerable", "evidence"} <= value.keys())
                     or {"raw_output", "tool_result", "page_ocr", "ocr_text", "transcript"} & value.keys()
                 ):
                     yield None
@@ -275,7 +276,7 @@ def content_issue(raw, protected, *, name=None):
         (b"PK\x03\x04", b"\x7fELF", b"GIF87a", b"GIF89a", b"RIFF")
     ):
         return "unexpected-binary"
-    for part in chain((text,), contained_values(text)):
+    for part in chain((text,), contained_values(text, allow_benchmark=name in BENCHMARK_JSONL)):
         if part is None:
             return "private-trace"
         if PRIVATE_PATH.search(part):
@@ -335,7 +336,7 @@ def unique_object(pairs):
     return obj
 
 
-def check_lock(name, files, digests, required, report, withheld=False, exact=False):
+def check_lock(name, files, digests, required, report, distinct_splits=False, exact=False):
     if name not in files:
         report.pending.add(name)
         return {}
@@ -344,11 +345,10 @@ def check_lock(name, files, digests, required, report, withheld=False, exact=Fal
         require(required <= entries.keys())
         if exact:
             require(required == entries.keys())
-        if withheld:
+        if distinct_splits:
             require(entries["benchmark/dev.jsonl"] != entries["benchmark/test.jsonl"])
         for path, digest in entries.items():
-            if not (withheld and path in WITHHELD):
-                require(digests.get(path) == digest)
+            require(digests.get(path) == digest)
         return entries
     except ValueError:
         report.reject("invalid-lock " + name)
@@ -445,12 +445,8 @@ def check_full(files, digests, report):
         report.reject("unverified-inventory")
     p1 = {p for p in files if re.fullmatch(r"protocols/P1[\w.-]*\.md", p)} | {"protocols/P1.md"}
     benchmark = check_lock(
-        LOCK, files, digests, WITHHELD | CATALOG | p1 | {"protocols/P1.sha256"}, report, withheld=True
+        LOCK, files, digests, BENCHMARK | CATALOG | p1 | {"protocols/P1.sha256"}, report, distinct_splits=True
     )
-    withheld = {benchmark[p] for p in WITHHELD if p in benchmark}
-    for path, digest in digests.items():
-        if digest in withheld:
-            report.reject("benchmark-clearance-pending", path)
     model_files = MODEL_FILES | {
         p for p in files if re.fullmatch(r"agent/models/[^/]+\.yaml", p) and p != SELECTED
     }

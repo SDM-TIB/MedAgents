@@ -51,7 +51,7 @@ Unknown keys are rejected, so a misspelled key cannot drop a table.
 
 The study edition also contains `diagnostics.json`. Its manifest pins, synthetic controls, delivery checks and page overlap counts accompany the aggregate tables. The content judge failed basic controls. Strict and content scores describe the automated pipeline only. Do not rank factual quality from them. The check rejects a missing diagnostic file when one is registered.
 
-For the [software export](../docs/study-release.md) copy `provenance.json`, `diagnostics.json` and the `.tsv` and `.md` tables to `paper/`. Keep the `.tex` tables with the manuscript and the question-level evidence chain private.
+For the [software export](../docs/study-release.md) copy `provenance.json`, `diagnostics.json`, `evidence_chain.tsv` and the `.tsv`, `.md` and `.tex` tables to `paper/`. In the P5 v2 edition `evidence_chain.tsv` holds only its header, because the rescore removed the atom-level evidence verdicts.
 
 Tables per panel: `<panel>_systems`, `<panel>_primary`, `<panel>_checks`, `<panel>_failures`, and with comparisons `<panel>_paired` and `<panel>_skills`. Retrieval tables: `p2_dev_retrieval` and `p2_dev_figure_text`.
 

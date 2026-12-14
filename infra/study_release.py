@@ -37,7 +37,7 @@ SHIPPED_BY_LOCATION = re.compile(
     rf"{PACKAGES}/(?:{PART}/)*(?:{PART}\.py|README\.md)"
     rf"|(?:docs|protocols)/{PART}\.md"
     rf"|protocols/{PART}\.sha256"
-    rf"|paper/tables/{PART}\.(?:tsv|md)"
+    rf"|paper/tables/{PART}\.(?:tsv|md|tex)"
     rf"|agent/\.agents/skills/(?:{PART}\.py|writing-for-(?:experts|patients)/SKILL\.md)"
 )
 SHIPPED_BY_NAME = frozenset(
@@ -66,6 +66,11 @@ SHIPPED_BY_NAME = frozenset(
         "agent/models/lfm3.yaml",
         "agent/models/qwen4.yaml",
         "benchmark/LOCK.sha256",
+        "benchmark/brink_medical_review_map.tsv",
+        "benchmark/dev.jsonl",
+        "benchmark/evidence.tsv",
+        "benchmark/test.jsonl",
+        "benchmark/verification.tsv",
         "corpus/compare/directive.txt",
         "corpus/documents.tsv",
         "corpus/families.tsv",
@@ -110,6 +115,7 @@ SHIPPED_BY_NAME = frozenset(
         "infra/umls/requirements.txt",
         "infra/umls/schema.sql",
         "infra/umls/setup.sh",
+        "paper/evidence_chain.tsv",
         "paper/provenance.json",
         "paper/deck.css",
         "paper/edition.json",
@@ -126,11 +132,8 @@ SHIPPED_BY_NAME = frozenset(
 
 # Committed paths that stay private, each with its reason. A withheld path wins over the positive list.
 WITHHELD = {
-    "benchmark payload, clearance pending": re.compile("|".join(map(re.escape, sorted(guard.WITHHELD)))),
     "upstream BRINK material, outside the study software": re.compile(r"evaluation/.+"),
-    "working log, individual review pending": re.compile(r"Experiment-Log\.md"),
-    "evidence chain, separate rights decision": re.compile(r"paper/evidence_chain\.tsv"),
-    "LaTeX table, belongs to the manuscript": re.compile(rf"paper/tables/{PART}\.tex"),
+    "working log, not part of the release": re.compile(r"Experiment-Log\.md"),
 }
 
 # The complete study cannot be exported without these files.
@@ -154,6 +157,7 @@ DECISIONS = frozenset({guard.FROZEN, "retrieval/dev_results.tsv", guard.SELECTED
 REQUIRED = (
     LOCKS
     | DECISIONS
+    | guard.BENCHMARK
     | {
         "README.md",
         "LICENSE",
@@ -161,6 +165,7 @@ REQUIRED = (
         "Makefile",
         "pyproject.toml",
         "uv.lock",
+        "benchmark/brink_medical_review_map.tsv",
         "docs/RIGHTS.md",
         "docs/release-check.md",
         "docs/reproduction.md",
@@ -222,13 +227,11 @@ def select(entries):
             withheld[verdict] += 1
     stop_if(undecided, "No release decision for")
     stop_if(REQUIRED - shipped.keys(), "The complete study requires")
-    # A renamed copy shares the object ID of its original. Refuse it before reading anything.
-    sealed = {oid for path, (_, oid) in entries.items() if path in guard.WITHHELD}
     stop_if(
         (
             path
-            for path, (mode, oid) in shipped.items()
-            if mode not in FILE_MODES or oid in sealed or guard.path_issue(path, "full")
+            for path, (mode, _) in shipped.items()
+            if mode not in FILE_MODES or guard.path_issue(path, "full")
         ),
         "Listed for release but not publishable",
     )
@@ -253,10 +256,7 @@ def contents(shipped):
 
 
 def check_lists(files):
-    """Every shipped checksum list must hold inside the export.
-
-    Lines for the withheld benchmark payloads stay in place and cannot be verified here.
-    """
+    """Every shipped checksum list must hold inside the export."""
     for name in sorted(files):
         if not name.endswith(".sha256"):
             continue
@@ -268,7 +268,7 @@ def check_lists(files):
             (
                 path
                 for path, digest in entries.items()
-                if path not in guard.WITHHELD and (path not in files or guard.sha(files[path]) != digest)
+                if path not in files or guard.sha(files[path]) != digest
             ),
             f"{name} does not match the snapshot for",
         )

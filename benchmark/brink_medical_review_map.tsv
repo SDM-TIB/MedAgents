@@ -1,0 +1,58 @@
+review_question_no	split	split_review_no	seed_id	brink_id	brink_val_cleaned_line	brink_val_line	jsonl_file	expert_jsonl_line	patient_jsonl_line	expert_question_id	patient_question_id	family_id	task_type	derived	brink_rule_index	brink_hops	brink_complexity
+01	dev	01	BRINK-1903	1903	164	89	benchmark/dev.jsonl	32	2	40773eace898bfb65d75	0724f47c00c09d2ad70d	singleton-768e18f1eeab	loe		Rule_48	2	complex
+02	dev	02	BRINK-0512	512	37	197	benchmark/dev.jsonl	55	4	855ea2ec8bd48d8f2008	0b45bf5a5b43ec6af366	hfsa-2010-jcf	entity_target	retasked_from_direction	Rule_116	2	complex
+03	dev	03	BRINK-0335	335	25	150	benchmark/dev.jsonl	98	5	ee58204e5eb027a626da	0bdc89c7e44d1f5de3c2	singleton-768e18f1eeab	entity_target	retasked_from_direction	Rule_110	2	complex
+04	dev	04	BRINK-2975	2975	264	294	benchmark/dev.jsonl	28	9	3b6bf2898478c464a265	152c47b2d0e58f795ce2	singleton-768e18f1eeab	loe		Rule_85	2	complex
+05	dev	05	BRINK-1504	1504	128	320	benchmark/dev.jsonl	12	15	1dde6976b6f836824e7b	25647b66dea0661ad26e	singleton-768e18f1eeab	cor		Rule_35	2	complex
+06	dev	06	BRINK-0504	504	35	5	benchmark/dev.jsonl	44	13	620cfedd72dc537360e4	1df43040580ee35f7d4a	hfsa-2010-jcf	entity_condition		Rule_115	2	complex
+07	dev	07	BRINK-0953	953	77	54	benchmark/dev.jsonl	14	79	251dbb6640cf194cd6ec	d0114d0c36ea7e6c2dbf	esc-hf	entity_target	retasked_from_direction	Rule_15	1	easy
+08	dev	08	BRINK-3080	3080	272	319	benchmark/dev.jsonl	16	35	26319fe067cc2e847ee4	44617863619370e10109	cied-monitoring	loe		Rule_89	2	complex
+09	dev	09	BRINK-0016	16	4	314	benchmark/dev.jsonl	19	47	2a866535a9fd8f66b535	689ca44bd894fe816695	esc-hf	cor		Rule_0	1	easy
+10	dev	10	BRINK-0652	652	50	20	benchmark/dev.jsonl	20	31	2c9134f386a20fef9f7a	4055a7fdd070a233e889	hfsa-2010-jcf	entity_target		Rule_122	2	complex
+11	dev	11	BRINK-3311	3311	292	74	benchmark/dev.jsonl	40	24	5a8c4fa7710bf24a63a5	36a0fd7ed56931595de3	hfsa-2010-jcf	entity_target	retasked_from_direction	Rule_98	2	complex
+12	dev	12	BRINK-0469	469	32	335	benchmark/dev.jsonl	51	29	73beef2d5330ac3ddd7e	3d485bcfddd7de2dee9b	singleton-768e18f1eeab	entity_condition		Rule_114	2	complex
+13	dev	13	BRINK-1683	1683	146	16	benchmark/dev.jsonl	85	30	d710c3c177d61df778c3	3d9fbeb18b80f07decf4	singleton-768e18f1eeab	cor		Rule_41	2	complex
+14	dev	14	BRINK-2909	2909	260	29	benchmark/dev.jsonl	33	69	40f809fc27a6d679ec39	af30adb3b7806bdb9bab	hfsa-2010-jcf	loe		Rule_83	2	complex
+15	dev	15	BRINK-1680	1680	145	35	benchmark/dev.jsonl	34	38	42e26da6fd7ef3d23d71	56176cc8dc7598272e80	esc-hf	cor		Rule_41	2	complex
+16	dev	16	BRINK-0035	35	5	262	benchmark/dev.jsonl	42	36	5fe0639bf50b4f1b9748	4ac32192f1c748a334a6	singleton-768e18f1eeab	entity_target	retasked_from_direction	Rule_100	2	complex
+17	dev	17	BRINK-1119	1119	99	195	benchmark/dev.jsonl	37	84	52c31fa01d5b1ef7d04c	d66c9ac8aa1d0d08144e	esc-hf	cor		Rule_23	2	complex
+18	dev	18	BRINK-2908	2908	259	199	benchmark/dev.jsonl	71	41	b00f6160b5087e4e563e	5fde42c8748b4fffabf0	esc-hf	loe		Rule_83	2	complex
+19	dev	19	BRINK-0717	717	57	76	benchmark/dev.jsonl	45	78	62917ea4fb61bd63974e	cfdaec753bafedf30499	singleton-768e18f1eeab	entity_target		Rule_124	2	complex
+20	dev	20	BRINK-1571	1571	136	104	benchmark/dev.jsonl	46	86	66ba52712d018f7d62f9	d838ac0cf2846a226e1c	esc-hf	cor		Rule_38	2	complex
+21	dev	21	BRINK-3333	3333	294	329	benchmark/dev.jsonl	52	75	75efbf1d0a594d673984	cb9fc333fa2f588ea945	hfsa-2010-jcf	entity_target	retasked_from_direction	Rule_99	2	complex
+22	dev	22	BRINK-1148	1148	103	243	benchmark/dev.jsonl	73	57	c4e705d8e818656d3ae3	8e8a1dfaad47e2108852	singleton-768e18f1eeab	cor		Rule_24	2	complex
+23	dev	23	BRINK-1296	1296	117	92	benchmark/dev.jsonl	60	90	9439a04eba1c02fa40eb	dde152649187d0ee6fb7	hfsa-2010-jcf	loe		Rule_29	2	complex
+24	dev	24	BRINK-0977	977	82	103	benchmark/dev.jsonl	101	68	f4066dbb3f8e04425f54	aed2d002d9c16687f542	hfsa-2010-jcf	entity_target	retasked_from_direction	Rule_16	1	easy
+25	dev	25	BRINK-0850	850	68	75	benchmark/dev.jsonl	82	87	d1d6a67377cc2d46e387	da0748432680bfd3cef0	singleton-768e18f1eeab	entity_target	retasked_from_direction	Rule_12	1	easy
+26	dev	26	BRINK-0399	399	29	257	benchmark/dev.jsonl	83	89	d5c9bb9ab5b7038bc85b	ddbadbd73767421c085d	hfsa-2010-jcf	entity_target	retasked_from_direction	Rule_112	2	complex
+27	test	01	BRINK-1155	1155	105	31	benchmark/test.jsonl	89	1	c043e6711a0efba83d0c	01d91444f731db894602	singleton-1d4ae21bdadb	cor		Rule_24	2	complex
+28	test	02	BRINK-3200	3200	281	135	benchmark/test.jsonl	46	2	6583ed62c9c5fe45e9ce	02197803d7931990b65c	va-scd-guidelines	entity_target	retasked_from_direction	Rule_95	2	complex
+29	test	03	BRINK-1122	1122	100	105	benchmark/test.jsonl	3	14	02d085e1a0763775ccc0	18ac0975379b295c95a1	va-scd-guidelines	cor		Rule_23	2	complex
+30	test	04	BRINK-2894	2894	254	159	benchmark/test.jsonl	33	4	4d02d0345b1d674d8ca6	02f6e34d7703e3c27cfc	va-scd-guidelines	loe		Rule_83	2	complex
+31	test	05	BRINK-0499	499	34	36	benchmark/test.jsonl	5	44	05667e015180cef5dbeb	5fd49219f12ddc72e473	va-scd-guidelines	entity_condition		Rule_115	2	complex
+32	test	06	BRINK-0684	684	53	261	benchmark/test.jsonl	87	6	bffe61918718b527c54a	069b4a62dc898e5ffa8b	va-scd-guidelines	entity_target		Rule_123	2	complex
+33	test	07	BRINK-1092	1092	97	179	benchmark/test.jsonl	45	7	618230cedac77aac388d	0814ab41b0da81408b7a	va-scd-guidelines	cor		Rule_22	2	complex
+34	test	08	BRINK-0369	369	27	219	benchmark/test.jsonl	8	80	0a4e4a9a6e0a12bf4f94	aed6277f2824686a38b9	singleton-99e9127436e5	entity_target	retasked_from_direction	Rule_111	2	complex
+35	test	09	BRINK-0633	633	49	198	benchmark/test.jsonl	60	9	7b659d2f0906ebca6e4b	0c96ab117018129f0c64	va-scd-guidelines	entity_target		Rule_122	2	complex
+36	test	10	BRINK-1166	1166	107	252	benchmark/test.jsonl	13	65	16bbc1028383b3d0d68c	816c67de24c1847cfff0	va-scd-guidelines	loe		Rule_25	2	complex
+37	test	11	BRINK-0971	971	81	255	benchmark/test.jsonl	61	18	7b858a87e1e8916ba958	264e25624d1ff1890673	singleton-43204eb00511	entity_target	retasked_from_direction	Rule_16	1	easy
+38	test	12	BRINK-3164	3164	278	156	benchmark/test.jsonl	112	19	f8b8ac69e432d0102670	2881180120b13d324239	va-scd-guidelines	entity_target	retasked_from_direction	Rule_93	2	complex
+39	test	13	BRINK-2875	2875	251	265	benchmark/test.jsonl	76	22	a07915e8c8c85531adb8	2d84ac7c9318ad3ab831	singleton-1d4ae21bdadb	cor		Rule_82	2	complex
+40	test	14	BRINK-1077	1077	95	235	benchmark/test.jsonl	25	92	32bf1ecd11dc42fb596c	d11f4285cd3a9f6827d5	va-scd-guidelines	cor		Rule_22	2	complex
+41	test	15	BRINK-0011	11	3	129	benchmark/test.jsonl	27	53	393022060ccbe7b8bc71	7332e68f1b04fb5dd982	sports-altitude-exercise	cor		Rule_0	1	easy
+42	test	16	BRINK-0143	143	14	73	benchmark/test.jsonl	29	57	3eb358c82d1dbe43e9b0	7939d5863996fd0cf2fc	sports-altitude-exercise	entity_target	retasked_from_direction	Rule_103	2	complex
+43	test	17	BRINK-0119	119	12	213	benchmark/test.jsonl	79	30	ab350493e06c86a91c7b	4353dd15e9483f5f565b	sports-altitude-exercise	entity_target	retasked_from_direction	Rule_103	2	complex
+44	test	18	BRINK-0356	356	26	164	benchmark/test.jsonl	35	90	50144455b6ffeee208fd	c3fb9273a815c11cf6cf	singleton-43204eb00511	entity_target	retasked_from_direction	Rule_111	2	complex
+45	test	19	BRINK-0853	853	70	246	benchmark/test.jsonl	38	64	591f19c5b03c0887f07b	81208f0ee1e29ab3b995	singleton-1d4ae21bdadb	entity_target	retasked_from_direction	Rule_12	1	easy
+46	test	20	BRINK-3017	3017	266	174	benchmark/test.jsonl	54	41	751dae1be629121dfb1c	5c1e8be8eedfa44cdb90	singleton-1d4ae21bdadb	entity_target	retasked_from_direction	Rule_87	2	complex
+47	test	21	BRINK-0046	46	6	224	benchmark/test.jsonl	63	42	807648c15c77c9ecd21e	5d2da8e20429e3dbebbc	va-scd-guidelines	entity_target	retasked_from_direction	Rule_100	2	complex
+48	test	22	BRINK-2838	2838	245	204	benchmark/test.jsonl	49	43	6861d7fa0c1ba21406e0	5f130ba80a85070dccb7	va-scd-guidelines	cor		Rule_81	2	complex
+49	test	23	BRINK-0658	658	51	317	benchmark/test.jsonl	50	109	696e3b837e6d2d405ef6	f6beb793a9223979dcb6	va-scd-guidelines	entity_target		Rule_122	2	complex
+50	test	24	BRINK-2809	2809	240	158	benchmark/test.jsonl	96	52	d5edace408fc719ad441	715e938702ccdb50a15c	va-scd-guidelines	loe		Rule_80	2	complex
+51	test	25	BRINK-1069	1069	94	310	benchmark/test.jsonl	58	88	79881f6e146ab20cc1a0	c0282d73483bd0bc91fb	va-scd-guidelines	cor		Rule_22	2	complex
+52	test	26	BRINK-2810	2810	241	88	benchmark/test.jsonl	59	67	7acc999c7cfea747fe94	8ca25f16bae894eaaf59	va-scd-guidelines	loe		Rule_80	2	complex
+53	test	27	BRINK-1081	1081	96	210	benchmark/test.jsonl	100	66	de4de79231a30e00ff01	8b63e90007cce2ff1755	va-scd-guidelines	cor		Rule_22	2	complex
+54	test	28	BRINK-2808	2808	239	111	benchmark/test.jsonl	71	84	979b0e2135b84e8550e3	ba7358f63da0912e6cc7	va-scd-guidelines	loe		Rule_80	2	complex
+55	test	29	BRINK-1540	1540	132	44	benchmark/test.jsonl	75	74	9fa0b88dacbb5fe8897b	9d471e2b575b10d40bfc	va-scd-guidelines	cor		Rule_37	2	complex
+56	test	30	BRINK-0675	675	52	110	benchmark/test.jsonl	106	91	f25eb010e7d4a58ca5d3	c99c72ebb80e6d07bc6f	sports-altitude-exercise	entity_target		Rule_123	2	complex
+57	test	31	BRINK-2839	2839	246	151	benchmark/test.jsonl	93	107	d42f8999825454cc8207	f288773be2691c54bbd8	singleton-43204eb00511	cor		Rule_81	2	complex

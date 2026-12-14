@@ -213,11 +213,19 @@ def full(tmp_path, monkeypatch):
             if not (root / path).exists():
                 put(root, path, path.encode())
         seal(root, f"protocols/P{n}.sha256", required)
-    withheld = {p: guard.sha(p.encode()) for p in guard.WITHHELD}
-    seal(root, guard.LOCK, guard.CATALOG | {"protocols/P1.md", "protocols/P1.sha256"}, withheld)
+    for path in guard.BENCHMARK:
+        if path.endswith(".jsonl"):
+            put(
+                root,
+                path,
+                {"question": path, "criteria": ["ok"], "answerable": True, "evidence": []},
+            )
+        else:
+            put(root, path, path.encode() + b"\n")
+    seal(root, guard.LOCK, guard.BENCHMARK | guard.CATALOG | {"protocols/P1.md", "protocols/P1.sha256"})
     public = guard.CATALOG | {guard.LOCK, "protocols/P2.md", "protocols/P2.sha256"}
     pin = {p: guard.sha((root / p).read_bytes()) for p in public}
-    pin["benchmark/dev.jsonl"] = withheld["benchmark/dev.jsonl"]
+    pin["benchmark/dev.jsonl"] = guard.sha((root / "benchmark/dev.jsonl").read_bytes())
     pin["build/corpus/corpus.sqlite"] = "1" * 64
     decision = {
         "schema": "cardiocite-p2-freeze-v1",
@@ -250,25 +258,22 @@ def full(tmp_path, monkeypatch):
     return root
 
 
-def test_renamed_benchmark_bytes_are_blocked(full):
-    put(full, "renamed.md", b"benchmark/evidence.tsv")
-    assert "benchmark-clearance-pending" in check(full, "full")["blocked"]
+def test_stray_benchmark_records_outside_locked_splits_are_blocked(full):
+    put(
+        full,
+        "renamed.md",
+        {"question": "x", "criteria": [], "answerable": False, "evidence": []},
+    )
+    assert "private-trace" in check(full, "full")["blocked"]
 
 
-def test_public_locks_are_sufficient_without_benchmark_access(full, monkeypatch, capsys):
+def test_public_locks_verify_benchmark_files_and_detect_drift(full, capsys):
     args = ["--candidate", str(full)]
     assert guard.main(args) == 0
     assert json.loads(capsys.readouterr().out)["passed"]
-    put(full, "benchmark/test.jsonl", b"never read")
-    original = guard.regular_file
-
-    def restricted(root, name):
-        assert name not in guard.WITHHELD
-        return original(root, name)
-
-    monkeypatch.setattr(guard, "regular_file", restricted)
+    put(full, "benchmark/test.jsonl", b'{"question":"tampered","criteria":[],"answerable":false,"evidence":[]}\n')
     assert guard.main(args) == 1
-    assert "benchmark-clearance-pending" in capsys.readouterr().out
+    assert "invalid-lock benchmark/LOCK.sha256" in capsys.readouterr().out
 
 
 def test_inspection_is_explicit_and_never_approves(full, capsys):

@@ -49,12 +49,11 @@ make check-study
 make check-paper
 .venv/bin/python -m paper check --out paper
 make check-offline
-# Authorized benchmark custodians only
 make check-step1
 make step1-code
 ```
 
-The first four commands verify software locks, exercise fictional study and reporting examples, check the aggregate files and run the offline suite. The [GPU worker tests](retrieval/gpu/README.md#offline-tests) use synthetic images by default. Only the private step 1 check verifies the withheld files and inspects the actual questions to check pairing and split integrity. The final command writes a reading copy with inline English comments and the exact fixed prompts under `build/step1/annotated/`. It checks that comments preserve the original Python program.
+The first four commands verify software locks, exercise fictional study and reporting examples, check the aggregate files and run the offline suite. The [GPU worker tests](retrieval/gpu/README.md#offline-tests) use synthetic images by default. The step 1 check verifies the benchmark files and inspects the actual questions to check pairing and split integrity. The final command writes a reading copy with inline English comments and the exact fixed prompts under `build/step1/annotated/`. It checks that comments preserve the original Python program.
 
 Authorized custodians can also [verify the private evidence chain](docs/reproduction.md#verify-the-private-evidence-chain) from each aggregate table to its recorded runs, answer claims, page images and original PDF positions.
 

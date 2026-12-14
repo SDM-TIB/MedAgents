@@ -60,13 +60,12 @@ A new data or configuration file therefore needs a visible, reviewed line before
 
 | Withheld | Reason |
 | --- | --- |
-| `benchmark/dev.jsonl`, `test.jsonl`, `evidence.tsv`, `verification.tsv` | Clearance pending. The data notice withholds them. |
 | `evaluation/` | Upstream BRINK material outside the study software |
-| `Experiment-Log.md` | Working log. Release needs an individual review. |
-| `paper/evidence_chain.tsv` | Holds benchmark identifiers. Separate rights decision. |
-| `paper/tables/*.tex` | Belongs to the manuscript. The release check accepts no `.tex` file. |
+| `Experiment-Log.md` | Working log, not part of the release |
 
-A withheld path wins over the positive list. Its blob is never read. A positive-list file that shares the Git object of a benchmark payload is refused before any file is opened.
+A withheld path wins over the positive list. Its blob is never read.
+
+The benchmark files (`benchmark/dev.jsonl`, `test.jsonl`, `evidence.tsv`, `verification.tsv`, `brink_medical_review_map.tsv`), `paper/evidence_chain.tsv` and the `.tex` tables ship since the publication approval recorded in [RIGHTS.md](RIGHTS.md). The release check verifies all four locked benchmark files against `benchmark/LOCK.sha256`.
 
 ## What the export checks
 
@@ -75,7 +74,7 @@ The steps run in this order. The first failure stops the export.
 1. Every committed path has a decision, and all required files are present.
 2. Each selected entry is a regular file with a publishable path. Links and submodules are refused.
 3. The working copy holds the same bytes as the commit for every selected file.
-4. Every exported checksum list holds inside the export. Only the four lines for the withheld benchmark payloads stay unverified.
+4. Every exported checksum list holds inside the export, including the lines for the benchmark files.
 5. The files are staged with a `manifest.sha256` that lists each of them.
 6. The unchanged release check passes on the staged directory in full scope, with no pending lock and no finding.
 7. The published tables match `paper/provenance.json`, and their status is `verified`. Draft tables do not ship.
@@ -98,7 +97,7 @@ The same commit always yields the same bytes. The executable bit of a script is 
 sha256sum --check archive.sha256
 cd CardioCite-Study
 sha256sum --quiet --check manifest.sha256
-sha256sum --quiet --check --ignore-missing benchmark/LOCK.sha256
+sha256sum --quiet --check benchmark/LOCK.sha256
 ```
 
 Run the release check from a trusted checkout. Obtain the manifest digest through a separate trusted channel before relying on the origin of an export.
@@ -114,7 +113,7 @@ sha256sum --quiet --check manifest.sha256
 
 The sandbox environment and test outputs are local additions. Keep the original ZIP intact for distribution review.
 
-The benchmark lock names the four withheld files. A plain `sha256sum --check` reports them as missing, and so does `make check-step1`. Verifying those bytes belongs to the authorized private procedure.
+The benchmark lock names the four benchmark files, which the export contains. `sha256sum --check benchmark/LOCK.sha256` verifies them.
 
 ## Limits
 

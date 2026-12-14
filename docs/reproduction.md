@@ -23,7 +23,7 @@ make check-study
 .venv/bin/python -m paper check --out paper
 ```
 
-The first command verifies the P2 to P5 software locks and runs a fictional study. A public checkout intentionally omits the four private benchmark payloads. Reserve the full step 1 lock verification for the private custodian. The test suites use synthetic data only. The last command compares the published tables under `paper/tables/` with the digests in `paper/provenance.json`. It lists files that the build wrote but the public copy omits, such as the LaTeX tables or `evidence_chain.tsv`.
+The first command verifies the P2 to P5 software locks and runs a fictional study. A public checkout contains the four benchmark files listed in `benchmark/LOCK.sha256`. The test suites use synthetic data only. The last command compares the published tables under `paper/tables/` and `evidence_chain.tsv` with the digests in `paper/provenance.json`.
 
 This level shows that the published files are intact and that the software behaves as specified. It does not recompute a result.
 
@@ -113,10 +113,12 @@ Paper cell → `run_id` → `question_id` → `claim_id` → `page_id` and pixel
 | --- | --- |
 | Cell to run, file and exact value | `provenance.json`, `tables.<id>.cells[]` |
 | Cell to its questions | `cells[].questions` selects rows of the run's `scores.jsonl`, `deltas.jsonl` or `preferences.jsonl` |
-| Question to claim, atom and verdict | `evidence_chain.tsv` |
-| Atom to page, box, image and document | `evidence_chain.tsv`, checked against `corpus/pages.tsv` at scoring time |
+| Question to claim, atom and verdict | `evidence_chain.tsv`. Empty in the P5 v2 edition, see below. |
+| Atom to page, box, image and document | `evidence_chain.tsv`, checked against `corpus/pages.tsv` at scoring time. Empty in the P5 v2 edition. |
 | Work position to original PDF position | Join `page_id` to `corpus/pages.tsv` for `source_sha256` and `source_page_num`. Keep `page_num` within the work and `printed_page` as a separate label. |
 | Run to commit, seed, protocol and inputs | `provenance.json`, `runs.<run_id>`, and the run's own `manifest.json` |
+
+The P5 v2 rescore ([protocols/P5-v2.md](../protocols/P5-v2.md)) removed the atom-level evidence verdicts from the scored runs. The published `evidence_chain.tsv` of this edition therefore holds only its header. Table cells trace to their questions through `provenance.json`. The claim, atom and page links exist only in the superseded P5 v1 runs.
 
 Pixel boxes are zero-based and half-open, `[x0,y0,x1,y1]` from the top left of the original page image.
 

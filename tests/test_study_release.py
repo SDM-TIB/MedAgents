@@ -14,7 +14,7 @@ from infra import release_guard as guard
 from infra import study_release as sr
 
 MARKER = b"withheld synthetic bytes"
-BENCHMARK = "benchmark payload, clearance pending"
+UPSTREAM = "upstream BRINK material, outside the study software"
 IDENTITY = {
     f"GIT_{role}_{key}": value
     for role in ("AUTHOR", "COMMITTER")
@@ -71,8 +71,9 @@ def study(full, monkeypatch):  # noqa: F811
             "tables": {"dev_primary": {"files": {k: f"tables/dev_primary.{k}" for k in ("tsv", "md")}}},
         },
     )
-    for path in (*guard.WITHHELD, "evaluation/brink/tool.jar", "Experiment-Log.md"):
+    for path in ("evaluation/brink/tool.jar",):
         put(root, path, MARKER + path.encode())
+    put(root, "Experiment-Log.md", b"# Synthetic experiment log\n")
     git(root, "init", "-q")
     commit(root)
     return root
@@ -87,13 +88,16 @@ def study(full, monkeypatch):  # noqa: F811
         ("eval/clinician_form/README.md", sr.SHIP),
         ("protocols/P1-native.sha256", sr.SHIP),
         ("paper/tables/test_primary.tsv", sr.SHIP),
+        ("paper/tables/test_primary.tex", sr.SHIP),
         ("corpus/sample_oa/abstract.png", sr.SHIP),
-        ("benchmark/test.jsonl", BENCHMARK),
-        ("benchmark/evidence.tsv", BENCHMARK),
-        ("paper/tables/test_primary.tex", "LaTeX table, belongs to the manuscript"),
-        ("paper/evidence_chain.tsv", "evidence chain, separate rights decision"),
-        ("evaluation/brink/data/AgentKG/facts.tsv", "upstream BRINK material, outside the study software"),
-        ("Experiment-Log.md", "working log, individual review pending"),
+        ("benchmark/dev.jsonl", sr.SHIP),
+        ("benchmark/test.jsonl", sr.SHIP),
+        ("benchmark/evidence.tsv", sr.SHIP),
+        ("benchmark/verification.tsv", sr.SHIP),
+        ("benchmark/brink_medical_review_map.tsv", sr.SHIP),
+        ("Experiment-Log.md", "working log, not part of the release"),
+        ("paper/evidence_chain.tsv", sr.SHIP),
+        ("evaluation/brink/data/AgentKG/facts.tsv", UPSTREAM),
         ("benchmark/Test.jsonl", None),
         ("benchmark/copy/test.jsonl", None),
         ("retrieval/results.tsv", None),
@@ -126,10 +130,10 @@ def test_export_is_sealed_reproducible_and_passes_the_guard(study, capsys):
     assert record == repeat and record["commit"] == git(study, "rev-parse", "HEAD")
     assert (first / "CardioCite-Study.zip").read_bytes() == (second / "CardioCite-Study.zip").read_bytes()
     assert not record["checks"]["blocked"] and not record["checks"]["pending"]
-    assert record["withheld"][BENCHMARK] == 4 and sum(record["withheld"].values()) == 8
+    assert record["withheld"][UPSTREAM] == 1 and sum(record["withheld"].values()) == 2
     assert record["tables"] == {
-        "verified": ["tables/dev_primary.md", "tables/dev_primary.tsv"],
-        "absent": ["evidence_chain.tsv", "tables/dev_primary.tex"],
+        "verified": ["evidence_chain.tsv", "tables/dev_primary.md", "tables/dev_primary.tex", "tables/dev_primary.tsv"],
+        "absent": [],
     }
 
     root = first / sr.NAME
@@ -160,7 +164,7 @@ def test_export_is_sealed_reproducible_and_passes_the_guard(study, capsys):
 def test_withheld_files_are_never_opened(study, monkeypatch):
     _, entries = sr.snapshot()
     private = {oid for path, (_, oid) in entries.items() if sr.decision(path) != sr.SHIP}
-    assert len(private) == 8
+    assert len(private) == 2
     read_blob, read_file = guard.git, guard.regular_file
 
     def watched_git(*args):
@@ -174,14 +178,7 @@ def test_withheld_files_are_never_opened(study, monkeypatch):
     monkeypatch.setattr(guard, "git", watched_git)
     monkeypatch.setattr(guard, "regular_file", watched_file)
     sr.build()
-    assert [v for v, _ in sr.review()].count(BENCHMARK) == 4
-
-    # A renamed copy of a payload is refused by its object ID, still without reading it.
-    put(study, "docs/notes.md", MARKER + b"benchmark/test.jsonl")
-    commit(study)
-    with stopped("not publishable: docs/notes.md"):
-        sr.build(study / "build/renamed")
-    assert not (study / "build/renamed").exists()
+    assert [v for v, _ in sr.review()].count(UPSTREAM) == 1
 
 
 @pytest.mark.parametrize(
