@@ -1,0 +1,24 @@
+# CardioCite Desktop
+
+Use Docker Desktop with Linux containers and Python 3.10 or later. For local inference, install [Ollama](https://ollama.com/download) on the host. Run from the repository root.
+
+| Platform | Choose on launch | Download and run locally | OpenRouter |
+|---|---|---|---|
+| Windows PowerShell | `py docker/start.py` | `py docker/start.py local` | `py docker/start.py api` |
+| macOS Terminal | `python3 docker/start.py` | `python3 docker/start.py local` | `python3 docker/start.py api` |
+
+The launcher opens the browser at http://127.0.0.1:3842 and signs in with a random local access code. If your browser stays closed, open that address and copy the code from `docker/.local/access`. Use `py docker/start.py stop` or `python3 docker/start.py stop` to remove the container and credentials. Ollama retains its model cache.
+
+## Local model selection
+
+The launcher uses total RAM as a heuristic. Concurrent apps, available GPU memory and context length affect fit. At 48 GiB or more, Apple Silicon defaults to the MLX build `qwen4:35b-a3b-dflash2-nvfp4`. Windows and other machines default to `qwen4:35b-a3b-q4_K_M`. Allow at least 40 GB of free disk for these [Qwen4 builds](https://ollama.com/library/qwen4/tags). At lower capacities the launcher suggests [Qwen3.5](https://ollama.com/library/qwen3.5/tags), 9B from 16 GiB or 4B below that. Override with `--model qwen3.5:4b`. Smaller models have no study scores here.
+
+Ollama must be reachable from Docker Desktop at `host.docker.internal:11434`. Use current Ollama with vision and tool calling. Inference runs on the host. The app builds its own temporary SQLite FTS5 index and uses the Qwen-Agent tool loop and two writing skills. This desktop search differs from the measured GPU image search.
+
+## Corpus and privacy
+
+A fresh checkout searches only two lines from [Kramer et al. (2020)](https://doi.org/10.1186/s12968-020-00607-1), reproduced as an excerpt under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and changes](../docs/OA-rights.tsv). The demo supplies this excerpt for every query to exercise citation handling. Try asking whether congenital heart disease protocols are covered in the same document.
+
+To use your authorized Step 1 corpus, provide `build/corpus/corpus.sqlite` and matching `data/images/` before starting. Both are mounted read-only. The model download does not supply clinical documents. This software has no clinical validation.
+
+API mode asks for an OpenRouter key or reads `OPENROUTER_API_KEY`. It sends the question, selected page text and images to the provider and can incur charges. Use only material authorized for that provider. Never submit patient data. Credentials stay in the ignored local directory until stop. Keep the port local.

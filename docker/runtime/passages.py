@@ -1,0 +1,82 @@
+"""Optional per-claim passages for the team UI. Never infer a span from similarity."""
+
+import json
+import re
+
+from agent.harness import prompts
+
+GUIDE = """
+- Write one self-contained sentence per claim. For each cited page add an entry in
+  evidence with its exact page_id, quote and why. Copy one short, distinctive,
+  continuous passage verbatim from that page's supplied text, in its original
+  language, including qualifiers. No ellipses, translation or paraphrase in quote.
+  For a purely visual finding use an empty quote. In why, describe in one short
+  sentence in the user's language what this passage contributes to this claim.
+  Do not add any new facts, recommendations or private reasoning.
+"""
+
+
+def with_passages(prompt):
+    # Only update the final schema, never an example embedded in a guideline.
+    before, marker, contract = prompt.rpartition("# Output format")
+    if not marker or '"pages": ["page_id"]' not in contract:
+        raise ValueError("Missing answer contract")
+    schema = contract.replace(
+        '"pages": ["page_id"]',
+        '"pages": ["page_id"], "evidence": [{"page_id": "page_id", "quote": "...", "why": "..."}]',
+        1,
+    )
+    return before + marker + schema + GUIDE
+
+
+def without_passages(raw):
+    """Project optional annotations away before the unchanged strict S3 parser."""
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate key")
+        return obj
+
+    try:
+        obj = json.loads(prompts.strip_fence(raw)[0], object_pairs_hook=unique)
+    except (ValueError, RecursionError):
+        return raw, []
+    if not isinstance(obj, dict) or not isinstance(obj.get("claims"), list):
+        return raw, []
+    notes = []
+    for c in obj["claims"]:
+        if not isinstance(c, dict):
+            return raw, []
+        notes.append(c.pop("evidence", None))
+    return json.dumps(obj, ensure_ascii=False), notes
+
+
+def match_passage(text, pid, notes):
+    """Return original OCR bytes as text. Only whitespace may vary in a quote."""
+    if not isinstance(notes, list):
+        return None
+    matches = [n for n in notes if isinstance(n, dict) and n.get("page_id") == pid]
+    if len(matches) != 1:
+        return None
+    quote = matches[0].get("quote")
+    if not isinstance(quote, str) or not 16 <= len(quote.strip()) <= 600:
+        return None
+    needle = " ".join(quote.split())
+    if len(needle) < 16:
+        return None
+    # Match case, punctuation, signs and digits exactly. Repeated passages are
+    # ambiguous. Use the original offsets even across OCR line breaks.
+    normalized = " ".join(text.split())
+    start = normalized.find(needle)
+    if start < 0 or normalized.find(needle, start + 1) >= 0:
+        return None
+    end = start + len(needle)
+    if (start and normalized[start-1].isalnum()) or (end < len(normalized) and normalized[end].isalnum()):
+        return None
+    first = normalized.count(" ", 0, start)
+    last = first + needle.count(" ")
+    spans = list(re.finditer(r"\S+", text))
+    a = spans[first].start() + start - (normalized.rfind(" ", 0, start) + 1)
+    b = spans[last].start() + end - (normalized.rfind(" ", 0, end) + 1)
+    why = matches[0].get("why")
+    return {"quote": text[a:b], "why": why.strip() if isinstance(why, str) and len(why) <= 360 else ""}

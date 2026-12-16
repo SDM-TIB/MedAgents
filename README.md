@@ -2,6 +2,18 @@
 
 Evidence-grounded question answering over cardiology guidelines. The repository is ordered by study step; each step folder follows the order of the project slides.
 
+## Start the desktop app
+
+Install Docker Desktop and Python. For local inference install Ollama as well. Run one command from this directory and choose local download or OpenRouter.
+
+**Windows PowerShell**  `py docker/start.py`
+
+**macOS Terminal**  `python3 docker/start.py`
+
+[Desktop setup](docker/README.md) explains automatic model selection, credentials and how to mount the study corpus. A clean checkout opens a two-line demonstration with local text search. [Public inputs and outputs](RECORDS.md) are organized by study step.
+
+## Study layout
+
 | Folder | Content |
 |---|---|
 | `step1/` | Corpus and question set: splitting, families, three OCR readers, VLM merge, corpus database, questions, and central `models.json` |

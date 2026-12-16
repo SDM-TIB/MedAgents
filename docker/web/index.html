@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e2effd"><meta name="robots" content="noindex,nofollow">
+<title>TB Agent · CardioCite</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head><body>
+<div class="sky" aria-hidden="true"></div>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6M12 7v5l3 2"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 18 18 5M6 5h12v12"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+</svg>
+<header><a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">CardioCite</a>
+<nav hidden><button id="recent"><svg><use href="#clock"/></svg>Verlauf</button>
+<button id="new"><svg><use href="#plus"/></svg>Neue Frage</button></nav></header>
+<main>
+<section id="gate" hidden>
+<div class="eyebrow"><svg><use href="#book"/></svg>TB Agent · Kardiologie</div>
+<h1>Leitlinien verstehen.<br><em>Quellen prüfen.</em></h1>
+<p>Der TB Agent recherchiert in kardiologischen Leitlinien und zeigt Ihnen die Originalseiten zu jeder Antwort.</p>
+<form id="signin"><label for="pass">Zugangscode</label>
+<input id="pass" autocomplete="current-password" placeholder="Zugangscode eingeben" type="password" maxlength="160" required>
+<button class="primary">Recherche öffnen <svg><use href="#arrow"/></svg></button><small id="issue" role="alert"></small></form>
+<small class="privacy">Bitte keine Patientendaten eingeben.</small>
+</section>
+<section id="home" hidden>
+<div class="eyebrow"><svg><use href="#book"/></svg>TB Agent · Kardiologie</div>
+<h1>Was möchten Sie <em>nachlesen?</em></h1>
+<p>Jede Antwort führt Sie direkt zur passenden Leitlinienseite.</p>
+<form id="composer"><textarea required id="question" aria-label="Frage zu den Leitlinien" rows="2" maxlength="3000" placeholder="Fragen Sie den TB Agent …"></textarea>
+<div class="actions"><span id="model"><i></i><span id="phase">Nur Leitlinien</span><button type="button" class="end" hidden>Stoppen</button></span>
+<button id="activate" type="button" class="primary" disabled>Agent starten</button><button hidden aria-label="Frage senden" id="submit" disabled><svg><use href="#send"/></svg></button></div></form>
+<div id="startup" hidden></div><small id="notice" role="status">Bitte keine personenbezogenen Daten eingeben.</small>
+<div id="starters"><h2>Beispielfragen</h2>
+<button>Was bedeutet die Empfehlungsklasse I?<svg><use href="#arrow"/></svg></button>
+<button>Wie wird eine HFpEF diagnostiziert?<svg><use href="#arrow"/></svg></button>
+<button>Welche Rolle spielt Bewegung nach einem Herzinfarkt?<svg><use href="#arrow"/></svg></button>
+</div></section>
+<section id="detail" hidden><div class="eyebrow">Ihre Frage</div><h1 id="asked"></h1>
+<div id="session" hidden><span></span><button class="end" hidden>Stoppen</button></div>
+<div id="answer" aria-live="polite"></div></section>
+</main>
+<footer>Forschungsversion <span>·</span> Keine medizinische Beratung</footer>
+<dialog id="history"><div class="bar"><h2>Verlauf in diesem Tab</h2><button class="x" aria-label="Schließen"><svg><use href="#close"/></svg></button></div>
+<div id="items"></div><small>Dieser Verlauf endet beim Neuladen. Ergebnisse bleiben bis zu einer Stunde auf dem Server abrufbar.</small></dialog>
+<dialog id="viewer" aria-labelledby="pageTitle">
+<div class="bar"><div id="tabs" role="group" aria-label="Quellen der Aussage"></div>
+<button class="x" aria-label="Zurück zur Antwort"><svg><use href="#close"/></svg></button></div>
+<div id="evidence">
+<aside id="reading">
+<div id="claimPanel"><h3>Aussage des TB Agent</h3><blockquote id="claimText"></blockquote></div>
+<div id="context" hidden><h3>Einordnung des TB Agent</h3><p id="why"></p></div>
+<div id="origin"><h3>Leitlinie</h3><h2 id="pageTitle"></h2><p id="pageMeta"></p><p id="section"></p><p id="found" hidden></p></div>
+</aside>
+<div id="document">
+<div class="viewerTools"><button id="ocr" aria-pressed="false">Seitentext</button><button id="scan" aria-pressed="true">Original</button><button id="jump" hidden>Zur Stelle ↓</button><button id="zoom">Vergrößern</button></div>
+<div id="paper" tabindex="0" aria-label="Leitlinienseite"><img id="image" alt="Originalseite der Leitlinie"><pre id="transcript" hidden></pre></div>
+<small id="sourceHint" role="status"></small>
+</div></div></dialog>
+<noscript>Für die Recherche muss JavaScript aktiviert sein.</noscript>
+</body></html>

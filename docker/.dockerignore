@@ -1,0 +1,9 @@
+*
+!requirements.lock.txt
+!Dockerfile
+!runtime/
+!runtime/**
+!web/
+!web/**
+**/__pycache__
+**/*.pyc
