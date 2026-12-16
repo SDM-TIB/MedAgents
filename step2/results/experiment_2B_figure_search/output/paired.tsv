@@ -1,7 +1,0 @@
-method	reference	n	families	delta_recall_10	ci_low	ci_high
-bm25_en_caption	bm25_caption	16	5	-0.0625	-0.25	0
-dense_crop	dense_image	16	5	0.1875	0	0.291666666667
-dense_crop	dense_caption	16	5	0.3125	0.0714285714286	0.6
-late_crop	late_image	16	5	0.0625	0	0.136363636364
-late_crop	late_caption	16	5	0.1875	0	0.5
-lettering	editor	16	5	0.625	0.3	0.833333333333
