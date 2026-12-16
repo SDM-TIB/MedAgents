@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e2effd"><meta name="robots" content="noindex,nofollow">
 <title>CardioCite</title>
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
 </head><body>
 <div class="sky" aria-hidden="true"></div>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -16,9 +16,9 @@
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
 </svg>
 <header><a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">CardioCite</a>
-<nav hidden><button id="recent"><svg><use href="#clock"/></svg>History</button>
-<button id="new"><svg><use href="#plus"/></svg>New question</button></nav></header>
+</header>
 <main>
+
 <section id="gate" hidden>
 <div class="eyebrow"><svg><use href="#book"/></svg>Cardiology</div>
 <h1>Explore guidelines.<br><em>Check the evidence.</em></h1>
@@ -28,26 +28,8 @@
 <button class="primary">Open CardioCite <svg><use href="#arrow"/></svg></button><small id="issue" role="alert"></small></form>
 <small class="privacy">Do not enter patient data.</small>
 </section>
-<section id="home" hidden>
-<div class="eyebrow"><svg><use href="#book"/></svg>Cardiology</div>
-<h1>What would you like to <em>look up?</em></h1>
-<p>Select a statement to see its source in the original guideline.</p>
-<form id="composer"><textarea required id="question" aria-label="Guideline question" rows="2" maxlength="3000" placeholder="Ask a question…"></textarea>
-<div class="actions"><span id="model"><i></i><span id="phase">Guidelines only</span><button type="button" class="end" hidden>Stop</button></span>
-<button id="activate" type="button" class="primary" disabled>Start agent</button><button hidden aria-label="Send question" id="submit" disabled><svg><use href="#send"/></svg></button></div></form>
-<div id="startup" hidden></div><small id="notice" role="status">Do not enter personal data.</small>
-<div id="starters"><h2>Example questions</h2>
-<button>What does a Class I recommendation mean?<svg><use href="#arrow"/></svg></button>
-<button>How is HFpEF diagnosed?<svg><use href="#arrow"/></svg></button>
-<button>What role does exercise play after a heart attack?<svg><use href="#arrow"/></svg></button>
-</div></section>
-<section id="detail" hidden><div class="eyebrow">Your question</div><h1 id="asked"></h1>
-<div id="session" hidden><span></span><button class="end" hidden>Stop</button></div>
-<div id="answer" aria-live="polite"></div></section>
 </main>
-<footer>Research use only <span>·</span> Not medical advice</footer>
-<dialog id="history"><div class="bar"><h2>History in this tab</h2><button class="x" aria-label="Close"><svg><use href="#close"/></svg></button></div>
-<div id="items"></div><small>Reloading clears this history. Results remain available on the server for up to an hour.</small></dialog>
+<div id="workspace" hidden></div>
 <dialog id="viewer" aria-labelledby="pageTitle">
 <div class="bar"><div id="tabs" role="group" aria-label="Sources for this statement"></div>
 <button class="x" aria-label="Back to answer"><svg><use href="#close"/></svg></button></div>

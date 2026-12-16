@@ -22,3 +22,18 @@ A fresh checkout searches only two lines from [Kramer et al. (2020)](https://doi
 To use your authorized Step 1 corpus, provide `build/corpus/corpus.sqlite` and matching `data/images/` before starting. Both are mounted read-only. The model download does not supply clinical documents. This software has no clinical validation.
 
 API mode asks for an OpenRouter key or reads `OPENROUTER_API_KEY`. It sends the question, selected page text and images to the provider and can incur charges. Use only material authorized for that provider. Never submit patient data. Credentials stay in the ignored local directory until stop. Keep the port local.
+
+## Chat interface
+
+The sidebar lists conversations in the current browser tab. Closing the tab clears its session storage. The server keeps results and source links in memory for up to one hour after each answer. A follow-up can use the last three exchanges from the same session, limited to 650 characters per question and 900 per answer. The agent retrieves evidence again for each turn. In API mode this context also goes to the model provider. Do not enter patient data.
+
+The React interface uses adapted [Vercel AI Elements](https://github.com/vercel/ai-elements/tree/6a8870c5b99e77bcf812ffe0bba6c3fba8fbdb12/packages/elements/src) for conversations, messages and tool calls. The Docker image serves the included bundle. To rebuild and test it with Node.js 22, run these commands from this directory.
+
+```sh
+cd chat
+npm ci
+npm run build
+npm test
+```
+
+The interface test simulates agent responses and requires no API key or GPU.

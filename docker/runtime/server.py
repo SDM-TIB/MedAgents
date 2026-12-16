@@ -128,7 +128,7 @@ async def work(job, question):
 
     try:
         result = await asyncio.to_thread(
-            answer, question, lambda phase: event_loop.call_soon_threadsafe(notify,phase)
+            answer, question, lambda phase: event_loop.call_soon_threadsafe(notify,phase), job["history"]
         )
         result["server_ms"] = round((time.monotonic() - job["submitted"]) * 1000)
         job.update(result=result)
@@ -173,8 +173,18 @@ async def ask(req):
         return Response(status_code=429)
     if not agent.begin(sid):
         return Response(status_code=409)
+    # Resolve references only inside a chain owned by this browser session.
+    parent = data.get("parent")
+    previous = jobs.get(parent) if isinstance(parent, str) else None
+    history = []
+    if previous and previous["owner"] == sid and "result" in previous:
+        history = previous["history"][-2:] + [{
+            "question": previous["question"][:650],
+            "answer": " ".join(c["text"] for c in previous["result"].get("claims", []))[:900],
+        }]
     key = secrets.token_hex(16)
     job = jobs[key] = {"owner": sid, "phase": "starting", "activity": [], "submitted": time.monotonic(), "changed": asyncio.Event()}
+    job.update(history=history, question=q.strip())
     job["task"] = asyncio.create_task(work(job, q.strip()))
     return JSONResponse({"id": key}, status_code=202)
 
