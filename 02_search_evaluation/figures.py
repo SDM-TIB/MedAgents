@@ -62,8 +62,8 @@ b{display:inline-block;width:90px;height:9px;border-radius:4px;background:linear
     + build(OUT, "direct_only")
     + "</div></div>"
     + """</section>
-<p>Hover over a row or tap it to see the scores.</p>
-<details><summary>How to read the results</summary><p>MRR measures how early the first relevant page appears. Recall@10 measures the fraction of relevant pages in the first ten. Both average over questions. Darker cells indicate higher values. The dot identifies the higher score within a pair. It does not indicate statistical significance. The 20 evidence gaps have no relevant page and are excluded.</p>
+<p></p>
+<details><summary>How to read the results</summary><p>MRR measures how early the first relevant page appears. Recall@10 measures the fraction of relevant pages in the first ten. Both average over questions. Darker cells indicate higher values. The 20 evidence gaps have no relevant page and are excluded.</p>
 <p>Difficulty approximates review selection. The primary view copies 31 BRINK expert labels to their paired patient wordings. The remaining answerable questions use three-judge majority votes. The two groups differ in topic and question type. Comparisons are descriptive.</p>
 <p>Late uses a vector per token or image patch. Dense uses one vector per unit. Combined methods use reciprocal rank fusion with k = 60. Crop means figure crop. Editor text and lettering are separate BM25 channels.</p></details></html>"""
 )

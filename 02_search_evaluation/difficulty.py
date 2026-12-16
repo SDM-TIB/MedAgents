@@ -137,10 +137,6 @@ class Canvas:
             + f",rounded corners={r / 2}pt] ({x},{y}) rectangle ({x + w},{y + h});"
         )
 
-    def dot(self, x, y, r, c):
-        self.svg.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>')
-        self.tex.append(r"\fill[" + self.col(c) + f"] ({x},{y}) circle ({r / 2}pt);")
-
     def text(self, x, y, s, size=20, c=NAVY, bold=False, align="middle"):
         self.svg.append(
             f'<text x="{x}" y="{y + size * 0.34}" fill="{c}" text-anchor="{align}" font-size="{size}" font-weight="{700 if bold else 400}" font-family="Liberation Sans, Arial, sans-serif">{escape(s)}</text>'
@@ -186,7 +182,7 @@ class Canvas:
 
 
 def draw(scores, full=False):
-    """Keep the live figure quiet. Display one method's four scores on demand."""
+    """Display all four scores for each method in the slide and both exports."""
     a = Canvas(742 if full else 594)
     y = 87 if full else 0
     if full:
@@ -202,13 +198,6 @@ def draw(scores, full=False):
             False,
             "start",
         )
-    else:
-        a.svg.append("""<style>
-        .cc2crow .cc2cvalue,.cc2crow .cc2cbg{opacity:0}
-        .cc2crow{cursor:pointer;outline:none}
-        .cc2crow:is(:hover,:focus) .cc2cvalue,.cc2crow:is(:hover,:focus) .cc2cbg{opacity:1}
-        .cc2crow:is(:hover,:focus) .cc2cmark{opacity:0}
-        </style>""")
     a.text(18, y + 61, "Search method", 23, MUTED, True, "start")
     panels = [(503, "Recall@10", "#154EAA"), (996, "MRR", "#006760")]
     for j, (x, title, accent) in enumerate(panels):
@@ -221,10 +210,6 @@ def draw(scores, full=False):
         a.text(x + 422, y + 567, "1", 18, MUTED, False, "end")
     for i, (m, name) in enumerate(zip(METHODS, NAMES, strict=True)):
         cy = y + 102 + 38 * i
-        if not full:
-            a.svg.append(
-                f'<g class="cc2crow" tabindex="0" role="group" aria-label="{escape(name)}" onclick="this.focus()"><rect class="cc2cbg" x="6" y="{cy - 18}" width="478" height="36" rx="5" fill="#EFF4FA"/><rect x="0" y="{cy - 19}" width="1430" height="38" fill="transparent"/>'
-            )
         a.text(18, cy, name, 23, NAVY, False, "start")
         if i < 11:
             a.rect(18, cy + 18.5, 454, 1, "#E6EBF0")
@@ -234,20 +219,10 @@ def draw(scores, full=False):
                 cx = x + 105 + k * 213
                 a.rect(cx - 104.5, cy - 17.5, 209, 35, palette(v, j), 3)
                 ink = WHITE if v >= 0.65 else NAVY
-                if v > values[1 - k]:
-                    a.svg.append('<g class="cc2cmark">')
-                    a.dot(cx, cy, 5.4, ink)
-                    a.svg.append("</g>")
-                if not full:
-                    a.svg.append('<g class="cc2cvalue">')
-                    a.text(cx, cy, f"{v:.3f}", 22, ink, True)
-                    a.svg.append("</g>")
-                else:
-                    a.tex.append(f"% {name} | {panels[j][1]} | {LABELS[k]} = {v:.6f}")
-        if not full:
-            a.svg.append("</g>")
-    a.dot(25, y + 567, 5.4, NAVY)
-    a.text(44, y + 567, "Higher score in each pair", 21, MUTED, False, "start")
+                a.text(cx, cy, f"{v:.3f}", 22, ink, True)
+    a.text(
+        18, y + 567, "Darker cells indicate higher scores", 19, MUTED, False, "start"
+    )
     if full:
         a.text(
             18,

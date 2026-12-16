@@ -8,7 +8,7 @@ The same twelve rows as the development comparison are evaluated on the [112-que
 
 ![Search scores by difficulty](outputs/difficulty.png)
 
-Blue encodes Recall@10 and teal encodes MRR. Each dot marks the higher score within one row and metric. Hover over a row or tap it to see the four scores. The PNG and LaTeX exports preserve the uncluttered view. The LaTeX source includes scores in comments.
+Blue encodes Recall@10 and teal encodes MRR. Both heatmaps display scores to three decimal places directly in each cell. The PNG and LaTeX exports use the same layout.
 
 The supplementary difficulty.csv reports Not hard minus Hard from unrounded scores. Its exploratory 95% percentile intervals use 10,000 whole-family bootstrap draws with seed 20261213. The same draws apply to every method and both metrics. Three draws lacked one group, leaving 9,997 usable draws. There is no adjustment for multiple comparisons.
 
