@@ -1,0 +1,157 @@
+[
+  {
+    "seed": "BRINK-2894",
+    "question": "In patients with refractory heart failure symptoms, refractory sustained ventricular arrhythmias, or nearing the end of life from another illness, which level of evidence supports the recommendation to discuss ICD shock deactivation and consider the patient's goals and preferences?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-3200",
+    "question": "In first-degree relatives of patients with a causative mutation for long QT syndrome, catecholaminergic polymorphic ventricular tachycardia, short QT syndrome, or Brugada syndrome, which non-laboratory intervention has a Class I recommendation?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1540",
+    "question": "In all survivors of sudden cardiac arrest without a clear underlying cause, which class of recommendation applies to the use of coronary imaging and cardiac magnetic resonance imaging with late gadolinium enhancement for evaluation of cardiac structure and function?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-3164",
+    "question": "When an implantable cardioverter defibrillator (ICD) is indicated, which device has a Class I recommendation to be evaluated for potential benefit?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1155",
+    "question": "In apparently healthy people at high or very high cardiovascular disease risk, which class of recommendation applies to the use of a stepwise treatment-intensification approach?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1166",
+    "question": "In patients with haemodynamically tolerated sustained monomorphic ventricular tachycardia in the chronic phase of myocarditis, what level of evidence supports the recommendation that ICD implantation should be considered?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-2838",
+    "question": "Which class of recommendation applies to the use of electrophysiologic evaluation, including programmed electrical stimulation, in patients after repair of tetralogy of Fallot who have no arrhythmia symptoms but a combination of other risk factors?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1092",
+    "question": "In patients with suspected catecholaminergic polymorphic ventricular tachycardia (CPVT) in whom an exercise test is not possible, what is the class of recommendation for the use of epinephrine or isoproterenol challenge for diagnosis?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1122",
+    "question": "In women with highly symptomatic recurrent sustained monomorphic ventricular tachycardia that is refractory to or intolerant of antiarrhythmic drugs, what class of recommendation applies to the use of catheter ablation with non-fluoroscopic mapping systems, preferably after the first trimester?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-2809",
+    "question": "In asymptomatic patients with only an inducible type 1 Brugada electrocardiographic pattern, observation without therapy is recommended. What is the level of evidence supporting this recommendation?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-1081",
+    "question": "Which class of recommendation applies to clinical testing (history, ECG including high precordial leads, exercise test and echocardiogram) in first-degree family members of patients with idiopathic ventricular fibrillation?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0853",
+    "question": "In men with erectile dysfunction, which assessment has a Class IIa recommendation?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1077",
+    "question": "In patients with hemodynamically stable ventricular tachycardia, which class of recommendation applies to the use of intravenous amiodarone or sotalol to attempt termination of the arrhythmia?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-0658",
+    "question": "In patients with coronary artery disease and recurrent, symptomatic sustained monomorphic ventricular tachycardia or ICD shocks for SMVT while on beta-blocker treatment, which oral antiarrhythmic agent added to beta-blocker therapy has a Class IIa recommendation?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0971",
+    "question": "In pregnancy, when clinical safety data for a drug are absent, which website has a Class I recommendation to be checked for pre-clinical safety data?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-0675",
+    "question": "In patients whose disease-related recommendations mandate sports restrictions, which intervention has a Class III recommendation as a substitute for those recommendations?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-2839",
+    "question": "In patients with severe heart failure, which class of recommendation applies to the prevention of lactation given the metabolic demands of lactation and breastfeeding?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0499",
+    "question": "In patients with recurrent PVT/VF not responding to beta-blockers or amiodarone, intravenous lidocaine has a Class IIb recommendation. During the acute phase of which condition is its use also permitted when amiodarone is contraindicated?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-0356",
+    "question": "In Eisenmenger patients, which treatments should only be prescribed by experienced pregnancy heart teams including a pulmonary hypertension expert?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-0046",
+    "question": "In patients with coronary artery disease who are eligible for ICD implantation, which intervention has a Class IIb recommendation to decrease subsequent ventricular tachycardia burden and ICD shocks?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0011",
+    "question": "In individuals with obesity, what class of recommendation applies to the use of resistance training at least three times per week in addition to moderate or vigorous aerobic exercise for at least 30 minutes on 5 to 7 days per week to reduce cardiovascular risk?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-2875",
+    "question": "In older persons receiving primary prevention, which class of recommendation applies to the use of lipid-lowering drugs?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-1069",
+    "question": "In patients with repaired tetralogy of Fallot undergoing surgical or transcutaneous pulmonary valve replacement, which class of recommendation applies to pre-operative catheter mapping and transection of ventricular tachycardia-related anatomical isthmuses before or during the intervention?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0119",
+    "question": "In individuals with established long-standing chronic coronary syndrome, which measure has a Class I recommendation prior to engaging in exercise?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-2808",
+    "question": "In patients with short QT syndrome and arrhythmic syncope, what level of evidence supports the recommendation that ICD implantation should be considered?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-2810",
+    "question": "In patients with short QT syndrome and ventricular tachycardia/ventricular fibrillation storm, what is the level of evidence supporting the recommendation that isoproterenol infusion can be effective?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-0633",
+    "question": "In patients with sudden cardiac death whose cause is known or suspected to be heritable, which intervention has a Class I recommendation?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-0684",
+    "question": "Which intervention has a Class IIb recommendation for the treatment of recurrent polymorphic ventricular tachycardia or ventricular fibrillation not responding to beta-blockers or amiodarone, or when amiodarone is contraindicated during the acute phase of acute coronary syndrome?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0143",
+    "question": "In all individuals with coronary artery disease, which intervention has a Class I recommendation to reduce cardiac mortality and rehospitalization?",
+    "label": "simple"
+  },
+  {
+    "seed": "BRINK-3017",
+    "question": "In patients with hypertension who are being assessed for hypertension-mediated organ damage (HMOD), which laboratory measurement has a Class I recommendation?",
+    "label": "complex"
+  },
+  {
+    "seed": "BRINK-0369",
+    "question": "In patients with heart failure, which diagnostic parameter is advised for identifying sleep-disordered breathing?",
+    "label": "simple"
+  }
+]

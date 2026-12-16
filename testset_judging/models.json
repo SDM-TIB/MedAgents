@@ -1,0 +1,18 @@
+{
+  "models": [
+    "openai/gpt-4.1-mini",
+    "google/gemini-2.5-flash-lite",
+    "anthropic/claude-haiku-5.5"
+  ],
+  "temperature": 0,
+  "max_tokens": 350,
+  "seed_order": 20261216,
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "protocol": "selection-fewshot-v1",
+  "aggregation": "at least 2 of 3 valid votes, no imputation",
+  "attempts": 3,
+  "temperature_unsupported": [
+    "anthropic/claude-haiku-5.5"
+  ],
+  "haiku_tokens": 2048
+}
