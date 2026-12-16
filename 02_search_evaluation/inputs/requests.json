@@ -1,0 +1,450 @@
+[
+  {
+    "id": "1",
+    "text": "For people who are apparently healthy but at high or very high risk of heart and blood vessel disease, how strongly is a step-by-step approach of increasing treatment advised?"
+  },
+  {
+    "id": "2",
+    "text": "If a first-degree relative (parent, sibling, or child) has a gene change that causes one of these heart rhythm conditions—long QT syndrome, catecholaminergic polymorphic ventricular tachycardia (CPVT), short QT syndrome, or Brugada syndrome—which service that is not a lab test is strongly recommended for their close relatives?"
+  },
+  {
+    "id": "3",
+    "text": "In women with highly symptomatic recurrent sustained monomorphic ventricular tachycardia that is refractory to or intolerant of antiarrhythmic drugs, what class of recommendation applies to the use of catheter ablation with non-fluoroscopic mapping systems, preferably after the first trimester?"
+  },
+  {
+    "id": "4",
+    "text": "For patients whose severe heart failure symptoms are hard to control, who keep having dangerous heart rhythm problems, or who are near the end of life from another illness, how solid is the scientific evidence behind the advice to talk about turning off the shock function of an implanted defibrillator (ICD) and to consider what matters most to the patient?"
+  },
+  {
+    "id": "5",
+    "text": "In patients with recurrent PVT/VF not responding to beta-blockers or amiodarone, intravenous lidocaine has a Class IIb recommendation. During the acute phase of which condition is its use also permitted when amiodarone is contraindicated?"
+  },
+  {
+    "id": "6",
+    "text": "During the acute phase of a heart attack (acute coronary syndrome), a patient has recurrent dangerous heart rhythms called polymorphic ventricular tachycardia or ventricular fibrillation. These do not respond to beta-blockers or amiodarone, or amiodarone cannot be used. Which medicine may be considered?"
+  },
+  {
+    "id": "7",
+    "text": "In people who may have a heart rhythm condition called CPVT and cannot do an exercise test, how strongly is a drug challenge with epinephrine or isoproterenol advised to help make the diagnosis?"
+  },
+  {
+    "id": "8",
+    "text": "In patients with heart failure, which diagnostic parameter is advised for identifying sleep-disordered breathing?"
+  },
+  {
+    "id": "9",
+    "text": "If a person has died suddenly and the cause is known or suspected to run in families, which test is strongly recommended?"
+  },
+  {
+    "id": "10",
+    "text": "Which monitoring intervention has a Class IIa recommendation in patients with early repolarization pattern/syndrome and arrhythmic syncope who have no risk factors?"
+  },
+  {
+    "id": "11",
+    "text": "A person with long QT syndrome or CPVT is advised to keep taking a medicine through pregnancy and after birth. If someone with long QT syndrome still has symptoms while taking that medicine and other targeted treatments, what is advised for them?"
+  },
+  {
+    "id": "12",
+    "text": "For close family members (first-degree relatives), which check is recommended?"
+  },
+  {
+    "id": "13",
+    "text": "In patients with haemodynamically tolerated sustained monomorphic ventricular tachycardia in the chronic phase of myocarditis, what level of evidence supports the recommendation that ICD implantation should be considered?"
+  },
+  {
+    "id": "14",
+    "text": "For women with a highly symptomatic recurrent fast heart rhythm from the lower chambers (sustained monomorphic ventricular tachycardia) that has not responded to or cannot be treated with antiarrhythmic drugs, how strongly is catheter ablation using mapping systems that do not use X-ray advised, preferably after the first trimester?"
+  },
+  {
+    "id": "15",
+    "text": "In patients with long QT syndrome or catecholaminergic polymorphic ventricular tachycardia, continuation of a Class I recommended medication during pregnancy and post-partum is advised. What is recommended for patients with long QT syndrome who remain symptomatic while receiving that medication together with genotype-specific therapies?"
+  },
+  {
+    "id": "16",
+    "text": "For people whose blood pressure stays high despite taking several medicines, how strongly is the drug baxdrostat recommended?"
+  },
+  {
+    "id": "17",
+    "text": "In patients with paroxysmal supraventricular tachycardia, which class of recommendation applies to the self-administered use of etripamil for termination of the arrhythmia?"
+  },
+  {
+    "id": "18",
+    "text": "When there is no clinical safety information about a medicine in pregnancy, which website is recommended to be checked for early safety information?"
+  },
+  {
+    "id": "19",
+    "text": "If a person is going to have an implantable cardioverter defibrillator (ICD) put in, which additional device is recommended to be checked to see whether it could help them?"
+  },
+  {
+    "id": "20",
+    "text": "For people with low or moderate cardiovascular risk, a treatment is not advised because it raises the risk of major bleeding. What medicine is recommended for people who receive this treatment and are at high risk of bleeding in the stomach or intestines?"
+  },
+  {
+    "id": "21",
+    "text": "In patients with short QT syndrome and electrical storm, which class of recommendation applies to the use of isoproterenol, and which class applies in patients with Brugada syndrome and electrical storm?"
+  },
+  {
+    "id": "22",
+    "text": "For older people receiving preventive treatment, how strongly are cholesterol-lowering medicines advised?"
+  },
+  {
+    "id": "23",
+    "text": "In patients with atrial fibrillation, which class of recommendation applies to the use of milvexian for stroke prevention?"
+  },
+  {
+    "id": "24",
+    "text": "In patients with hemodynamically stable ventricular tachycardia, which class of recommendation applies to the use of intravenous amiodarone or sotalol to attempt termination of the arrhythmia?"
+  },
+  {
+    "id": "25",
+    "text": "Which class of recommendation applies to the use of aprocitentan in patients with resistant hypertension?"
+  },
+  {
+    "id": "26",
+    "text": "In individuals with obesity, what class of recommendation applies to the use of resistance training at least three times per week in addition to moderate or vigorous aerobic exercise for at least 30 minutes on 5 to 7 days per week to reduce cardiovascular risk?"
+  },
+  {
+    "id": "27",
+    "text": "For people whose blood pressure stays too high even though they take several blood pressure medicines (resistant hypertension), how strongly is the medicine aprocitentan advised?"
+  },
+  {
+    "id": "28",
+    "text": "In all individuals with coronary artery disease, which intervention has a Class I recommendation to reduce cardiac mortality and rehospitalization?"
+  },
+  {
+    "id": "29",
+    "text": "For people with long-standing chronic coronary syndrome, which check is recommended before they start exercising?"
+  },
+  {
+    "id": "30",
+    "text": "For a person with cardiac sarcoidosis and a left ventricular ejection fraction above 35%, how strongly is an electrophysiological study (a heart rhythm test) plus an ICD (implantable defibrillator) advised if a dangerous heart rhythm can be triggered? For a person who already meets criteria for an ICD, how strongly is an electrophysiological study done only to trigger a dangerous heart rhythm for risk assessment advised?"
+  },
+  {
+    "id": "31",
+    "text": "Which class of recommendation applies to the use of olpasiran in patients with elevated lipoprotein(a) and established atherosclerotic cardiovascular disease?"
+  },
+  {
+    "id": "32",
+    "text": "In patients with refractory heart failure symptoms, refractory sustained ventricular arrhythmias, or nearing the end of life from another illness, which level of evidence supports the recommendation to discuss ICD shock deactivation and consider the patient's goals and preferences?"
+  },
+  {
+    "id": "33",
+    "text": "In people with a type 1 Brugada pattern and fainting caused by an abnormal heart rhythm, a device-based treatment should be considered. For people with coronary artery disease who are eligible for that same device treatment, which procedure may be considered just before or right after the device is implanted to reduce later fast abnormal heart rhythms and shocks?"
+  },
+  {
+    "id": "34",
+    "text": "In Eisenmenger patients, which treatments should only be prescribed by experienced pregnancy heart teams including a pulmonary hypertension expert?"
+  },
+  {
+    "id": "35",
+    "text": "For people with atrial fibrillation, how strongly is the medicine milvexian advised to help prevent a stroke?"
+  },
+  {
+    "id": "36",
+    "text": "In patients with acute heart failure who are receiving diuretic therapy, under which circumstance should other causes of breathlessness be considered?"
+  },
+  {
+    "id": "37",
+    "text": "In men with erectile dysfunction, which assessment has a Class IIa recommendation?"
+  },
+  {
+    "id": "38",
+    "text": "In patients with resistant hypertension, which class of recommendation applies to the use of lorundrostat?"
+  },
+  {
+    "id": "39",
+    "text": "In patients with arrhythmogenic right ventricular cardiomyopathy and ventricular arrhythmias, and in adults with repaired severe complexity adult congenital heart disease and frequent or complex ventricular arrhythmias, which class of recommendation applies to the use of a beta blocker in each setting?"
+  },
+  {
+    "id": "40",
+    "text": "For people with high blood pressure who are being checked for organ damage, which blood and urine test is recommended?"
+  },
+  {
+    "id": "41",
+    "text": "For people with coronary artery disease who are eligible for an implantable cardioverter-defibrillator (ICD), which procedure may be considered just before or right after the ICD is placed to reduce later fast heart rhythms (ventricular tachycardia) and ICD shocks?"
+  },
+  {
+    "id": "42",
+    "text": "For a person who had surgery to repair a congenital heart defect called tetralogy of Fallot and has no symptoms of an abnormal heart rhythm but has several other risk factors, how strongly is a heart rhythm test using electrical stimulation advised?"
+  },
+  {
+    "id": "43",
+    "text": "A person has repeated dangerous heart rhythms that do not respond to beta-blockers or amiodarone. During the acute phase of which sudden heart condition may intravenous lidocaine also be considered if amiodarone cannot be used?"
+  },
+  {
+    "id": "44",
+    "text": "In patients with suspected catecholaminergic polymorphic ventricular tachycardia (CPVT) in whom an exercise test is not possible, what is the class of recommendation for the use of epinephrine or isoproterenol challenge for diagnosis?"
+  },
+  {
+    "id": "45",
+    "text": "In first-degree relatives of patients with a causative mutation for long QT syndrome, catecholaminergic polymorphic ventricular tachycardia, short QT syndrome, or Brugada syndrome, which non-laboratory intervention has a Class I recommendation?"
+  },
+  {
+    "id": "46",
+    "text": "For people whose LDL (bad) cholesterol is still too high even though they take the strongest statin they can tolerate, how strongly is the drug obicetrapib advised?"
+  },
+  {
+    "id": "47",
+    "text": "For people with high lipoprotein(a) who already have narrowed or blocked arteries from atherosclerosis, how strongly is the medicine olpasiran advised?"
+  },
+  {
+    "id": "48",
+    "text": "Which class of recommendation applies to the use of electrophysiologic evaluation, including programmed electrical stimulation, in patients after repair of tetralogy of Fallot who have no arrhythmia symptoms but a combination of other risk factors?"
+  },
+  {
+    "id": "49",
+    "text": "In patients with coronary artery disease and recurrent, symptomatic sustained monomorphic ventricular tachycardia or ICD shocks for SMVT while on beta-blocker treatment, which oral antiarrhythmic agent added to beta-blocker therapy has a Class IIa recommendation?"
+  },
+  {
+    "id": "50",
+    "text": "For people whose blood pressure stays too high even though they take several blood pressure medicines, how strongly is the drug lorundrostat advised?"
+  },
+  {
+    "id": "51",
+    "text": "For people with no symptoms who only show a type 1 Brugada pattern on an ECG after a provocation test, observation without treatment is recommended. How solid is the scientific evidence behind this recommendation?"
+  },
+  {
+    "id": "52",
+    "text": "For people with obesity, how strongly is it advised to add strength training at least three times a week to moderate or vigorous aerobic exercise (at least 30 minutes, 5 to 7 days a week) to lower the risk of heart and blood vessel disease?"
+  },
+  {
+    "id": "53",
+    "text": "In patients with hypertension who are being assessed for hypertension-mediated organ damage (HMOD), which laboratory measurement has a Class I recommendation?"
+  },
+  {
+    "id": "54",
+    "text": "For a person with an early repolarization pattern or syndrome and fainting caused by an arrhythmia who has no risk factors, which device is advised to be considered for monitoring the heart rhythm over time?"
+  },
+  {
+    "id": "55",
+    "text": "In patients with type 1 Brugada pattern and arrhythmic syncope, a device-based intervention has a Class IIa recommendation. In patients with coronary artery disease who are eligible for that intervention, which procedure may be considered just before or immediately after implantation to decrease subsequent ventricular tachycardia burden and shocks?"
+  },
+  {
+    "id": "56",
+    "text": "For people with coronary artery disease, which program is recommended to lower the chance of dying from heart disease and needing to be hospitalized again?"
+  },
+  {
+    "id": "57",
+    "text": "In patients with repaired tetralogy of Fallot undergoing surgical or transcutaneous pulmonary valve replacement, which class of recommendation applies to pre-operative catheter mapping and transection of ventricular tachycardia-related anatomical isthmuses before or during the intervention?"
+  },
+  {
+    "id": "58",
+    "text": "In patients with short QT syndrome and ventricular tachycardia/ventricular fibrillation storm, what is the level of evidence supporting the recommendation that isoproterenol infusion can be effective?"
+  },
+  {
+    "id": "59",
+    "text": "In patients with sudden cardiac death whose cause is known or suspected to be heritable, which intervention has a Class I recommendation?"
+  },
+  {
+    "id": "60",
+    "text": "In pregnancy, when clinical safety data for a drug are absent, which website has a Class I recommendation to be checked for pre-clinical safety data?"
+  },
+  {
+    "id": "61",
+    "text": "In patients with cardiogenic shock diagnosed in the field by emergency medical services, which transport measure allows bypassing the nearest spoke facility?"
+  },
+  {
+    "id": "62",
+    "text": "In patients with coronary artery disease who are eligible for ICD implantation, which intervention has a Class IIb recommendation to decrease subsequent ventricular tachycardia burden and ICD shocks?"
+  },
+  {
+    "id": "63",
+    "text": "For men with erectile dysfunction, which assessment should be considered?"
+  },
+  {
+    "id": "64",
+    "text": "For people with inflammation of the heart muscle (myocarditis) who, in the later phase, have a fast, regular heart rhythm from the lower chambers that their blood pressure can tolerate, how solid is the scientific evidence behind the advice to consider an implantable cardioverter-defibrillator (ICD)?"
+  },
+  {
+    "id": "65",
+    "text": "For close relatives (parents, siblings or children) of someone with a dangerous heart rhythm problem that has no clear cause, how strongly is it advised that they have tests such as an ECG, an exercise test and an echocardiogram?"
+  },
+  {
+    "id": "66",
+    "text": "For people with short QT syndrome who have a storm of dangerous fast heart rhythms (ventricular tachycardia or ventricular fibrillation), how solid is the scientific evidence that an isoproterenol infusion can help?"
+  },
+  {
+    "id": "67",
+    "text": "In people who have survived a sudden cardiac arrest and are being examined, when is a CT scan of the heart or an X-ray study of the heart arteries (coronary angiography) advised?"
+  },
+  {
+    "id": "68",
+    "text": "In first-degree relatives, which measure has a Class I recommendation?"
+  },
+  {
+    "id": "69",
+    "text": "In patients with long QT syndrome and an implantable cardioverter-defibrillator, under which circumstance is treatment intensification advised?"
+  },
+  {
+    "id": "70",
+    "text": "In patients with short QT syndrome and arrhythmic syncope, what level of evidence supports the recommendation that ICD implantation should be considered?"
+  },
+  {
+    "id": "71",
+    "text": "In patients with established coronary artery disease and long-standing chronic coronary syndrome without inducible myocardial ischaemia, who are asymptomatic with LVEF >50%, have no exercise-induced arrhythmias and a low-risk lesion, which activity is permitted, although some restrictions may apply?"
+  },
+  {
+    "id": "72",
+    "text": "In patients with cardiac sarcoidosis and left ventricular ejection fraction greater than 35%, which class of recommendation applies to performing an electrophysiological study and implanting an ICD if sustained ventricular arrhythmia is inducible? In patients who meet criteria for ICD implantation, which class of recommendation applies to an electrophysiological study performed solely to induce ventricular arrhythmia for risk stratification?"
+  },
+  {
+    "id": "73",
+    "text": "For someone who survived a sudden cardiac arrest and no clear cause has been found, how strongly is it advised to use coronary imaging and cardiac magnetic resonance imaging (CMR) with late gadolinium enhancement (LGE) to check the heart's structure and function?"
+  },
+  {
+    "id": "74",
+    "text": "In all survivors of sudden cardiac arrest without a clear underlying cause, which class of recommendation applies to the use of coronary imaging and cardiac magnetic resonance imaging with late gadolinium enhancement for evaluation of cardiac structure and function?"
+  },
+  {
+    "id": "75",
+    "text": "In older persons receiving primary prevention, which class of recommendation applies to the use of lipid-lowering drugs?"
+  },
+  {
+    "id": "76",
+    "text": "For a person with long QT syndrome who has an implanted defibrillator, what situation calls for stepping up treatment?"
+  },
+  {
+    "id": "77",
+    "text": "In individuals with established long-standing chronic coronary syndrome, which measure has a Class I recommendation prior to engaging in exercise?"
+  },
+  {
+    "id": "78",
+    "text": "In people with heart failure, which measurement is suggested to find out whether they have sleep-disordered breathing?"
+  },
+  {
+    "id": "79",
+    "text": "For people with sudden episodes of a fast, irregular heartbeat coming from the upper chambers of the heart (paroxysmal supraventricular tachycardia), how strongly is self-administered etripamil advised to stop the episode?"
+  },
+  {
+    "id": "80",
+    "text": "For people who have narrowed arteries from atherosclerosis along with chronic kidney disease and raised inflammation markers (C-reactive protein), how strongly is the medicine ziltivekimab advised?"
+  },
+  {
+    "id": "81",
+    "text": "If a woman is in the second or third trimester of pregnancy, how strongly is it advised that she continue taking a vitamin K antagonist (a blood thinner) and have her INR checked at least every two weeks?"
+  },
+  {
+    "id": "82",
+    "text": "For people with short QT syndrome who have fainted because of an abnormal heart rhythm, how solid is the scientific evidence behind the advice to consider an implantable cardioverter-defibrillator (ICD)?"
+  },
+  {
+    "id": "83",
+    "text": "In patients with resistant hypertension, which class of recommendation applies to the use of baxdrostat?"
+  },
+  {
+    "id": "84",
+    "text": "In a person with acute heart failure who is being treated with water tablets (diuretics), when should doctors consider other reasons for breathlessness?"
+  },
+  {
+    "id": "85",
+    "text": "Which intervention has a Class IIb recommendation for the treatment of recurrent polymorphic ventricular tachycardia or ventricular fibrillation not responding to beta-blockers or amiodarone, or when amiodarone is contraindicated during the acute phase of acute coronary syndrome?"
+  },
+  {
+    "id": "86",
+    "text": "In people whose tetralogy of Fallot has been repaired and who are having a pulmonary valve replaced (by surgery or through the skin), how strongly is it advised to map the heart's electrical pathways and cut the tissue that can trigger dangerous fast heart rhythms before or during the procedure?"
+  },
+  {
+    "id": "87",
+    "text": "In apparently healthy people at high or very high cardiovascular disease risk, which class of recommendation applies to the use of a stepwise treatment-intensification approach?"
+  },
+  {
+    "id": "88",
+    "text": "For people with Eisenmenger syndrome, which treatments should only be prescribed by an experienced pregnancy heart team that includes a pulmonary hypertension specialist?"
+  },
+  {
+    "id": "89",
+    "text": "If a person's heart condition means they must avoid certain sports, which treatment or device is not recommended as a replacement for those restrictions?"
+  },
+  {
+    "id": "90",
+    "text": "For a person with a stable abnormal fast heart rhythm from the lower chambers of the heart (ventricular tachycardia), how strongly is treatment with intravenous amiodarone or sotalol advised to try to stop the rhythm?"
+  },
+  {
+    "id": "91",
+    "text": "In patients with severe heart failure, which class of recommendation applies to the prevention of lactation given the metabolic demands of lactation and breastfeeding?"
+  },
+  {
+    "id": "92",
+    "text": "For people with very high levels of triglycerides in the blood, how strongly is the medicine olezarsen advised?"
+  },
+  {
+    "id": "93",
+    "text": "For people with short QT syndrome who have an electrical storm, how strongly is the drug isoproterenol advised? And for people with Brugada syndrome who have an electrical storm, how strongly is it advised?"
+  },
+  {
+    "id": "94",
+    "text": "In asymptomatic patients with only an inducible type 1 Brugada electrocardiographic pattern, observation without therapy is recommended. What is the level of evidence supporting this recommendation?"
+  },
+  {
+    "id": "95",
+    "text": "In patients with elevated lipoprotein(a) and established atherosclerotic cardiovascular disease, which class of recommendation applies to the use of pelacarsen?"
+  },
+  {
+    "id": "96",
+    "text": "In patients with VT/VF and an indication for an ICD in whom an ICD is unavailable, contraindicated, or declined, and in patients with recurrent PVT/VF during the acute phase of ACS, which class of recommendation applies to amiodarone in each setting?"
+  },
+  {
+    "id": "97",
+    "text": "When emergency medical services diagnose cardiogenic shock at the scene, which transport approach lets the patient bypass the nearest local hospital?"
+  },
+  {
+    "id": "98",
+    "text": "Which class of recommendation applies to clinical testing (history, ECG including high precordial leads, exercise test and echocardiogram) in first-degree family members of patients with idiopathic ventricular fibrillation?"
+  },
+  {
+    "id": "99",
+    "text": "In the second or third trimester of pregnancy, what class of recommendation applies to continuing vitamin K antagonist (VKA) therapy with INR monitoring at least every two weeks?"
+  },
+  {
+    "id": "100",
+    "text": "For someone with dangerous heart rhythms (VT/VF) who needs an implantable defibrillator (ICD) but cannot have one, and for someone with repeated dangerous heart rhythms during the early phase of a heart attack (ACS), how strongly is amiodarone advised in each situation?"
+  },
+  {
+    "id": "101",
+    "text": "For people with a heart muscle condition called arrhythmogenic right ventricular cardiomyopathy who have abnormal heart rhythms from the lower chambers (ventricular arrhythmias), and for adults born with a severe heart defect that has been repaired who have frequent or complex abnormal heart rhythms from the lower chambers, how strongly is a beta blocker advised in each group?"
+  },
+  {
+    "id": "102",
+    "text": "Which class of recommendation applies to the use of olezarsen in patients with severe hypertriglyceridaemia?"
+  },
+  {
+    "id": "103",
+    "text": "Which class of recommendation applies to the use of ziltivekimab in patients with atherosclerotic cardiovascular disease, chronic kidney disease and elevated C-reactive protein?"
+  },
+  {
+    "id": "104",
+    "text": "In patients whose disease-related recommendations mandate sports restrictions, which intervention has a Class III recommendation as a substitute for those recommendations?"
+  },
+  {
+    "id": "105",
+    "text": "For a person with severe heart failure, how strongly is it advised to prevent lactation (breast milk production) because breastfeeding uses a lot of energy?"
+  },
+  {
+    "id": "106",
+    "text": "In individuals with low/moderate cardiovascular risk, a Class III recommendation applies to an intervention because of an increased risk of major bleeding. What is recommended for patients receiving this intervention who are at high risk of gastrointestinal bleeding?"
+  },
+  {
+    "id": "107",
+    "text": "In people with coronary artery disease who have repeated, symptomatic sustained monomorphic ventricular tachycardia or shocks from an implantable cardioverter-defibrillator for this arrhythmia while taking a beta-blocker, which oral antiarrhythmic medicine added to the beta-blocker should be considered?"
+  },
+  {
+    "id": "108",
+    "text": "In patients whose LDL cholesterol remains above target despite maximally tolerated statin therapy, which class of recommendation applies to the use of obicetrapib?"
+  },
+  {
+    "id": "109",
+    "text": "For someone with high lipoprotein(a) who already has narrowing of the arteries from fatty deposits (atherosclerotic cardiovascular disease), how strongly is the medicine pelacarsen advised?"
+  },
+  {
+    "id": "110",
+    "text": "When an implantable cardioverter defibrillator (ICD) is indicated, which device has a Class I recommendation to be evaluated for potential benefit?"
+  },
+  {
+    "id": "111",
+    "text": "A person has stable coronary artery disease. Tests show no lack of blood flow to the heart during exercise, the heart pump function is normal (LVEF above 50%), and exercise does not cause an irregular heartbeat; the coronary narrowing is low risk. Which kind of activity can this person take part in, with some limits?"
+  },
+  {
+    "id": "112",
+    "text": "In survivors of sudden cardiac arrest undergoing evaluation, under which circumstance does cardiac CT or coronary angiography carry a Class I recommendation?"
+  }
+]
