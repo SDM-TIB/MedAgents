@@ -1,10 +1,12 @@
 # Test set judging
 
+[**Open the interactive viewer**](http://62.238.122.79/r/cardiocite-testset-judging-c7a87d9d/)
+
 This experiment uses three models to predict which of 50 non-BRINK questions resemble a selected set of BRINK examples. It preserves the original 112-question roster.
 
 [Excel workbook](outputs/testset_judging.xlsx) · [All 112 rows](outputs/all_112.csv) · [Hard selection](outputs/hard.csv) · [Summary](outputs/summary.json) · [Offline viewer](outputs/index.html)
 
-Download the folder and open `outputs/index.html` in a browser. In Excel, click a prediction's individual judge label to jump to the corresponding record on the Votes sheet. Each vote includes the trace filename and one-based line number.
+For offline use, download the folder and open `outputs/index.html` in a browser. In Excel, click a prediction's individual judge label to jump to the corresponding record on the Votes sheet. Each vote includes the trace filename and one-based line number.
 
 ## Data and scope
 
