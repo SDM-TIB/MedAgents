@@ -12,6 +12,3 @@ __pycache__/
 
 # Study records inside the step folders: each records/ folder carries its own generated .gitignore.
 # Only aggregates without guideline text, question text or local paths are tracked (see records/INDEX.tsv).
-
-# Third-party BRINK source input, supplied separately.
-/step1/s6_question_set/stage1_sources/source1_brink/data/val_cleaned_final_with_complexity.tsv

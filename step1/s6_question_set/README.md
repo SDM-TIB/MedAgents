@@ -8,7 +8,7 @@ The exact rules, counts and examples are in [DEFINITIONS.md](DEFINITIONS.md). Se
 s6_question_set/
 ├── stage1_sources/                    1 · Where the questions come from
 │   ├── source1_brink/                     BRINK rows (slides 10–11)
-│   │   ├── data/val_cleaned_final_with_complexity.tsv   299 BRINK rows (separate input)
+│   │   ├── data/val_cleaned_final_with_complexity.tsv   299 BRINK source rows
 │   │   ├── step1_anchor.py                anchor each row to a guideline statement   299 → 188
 │   │   ├── step2_audit.py                 audit against graph and page OCR
 │   │   └── step3_tasks.py                 one usable task per statement               188 → 156
@@ -63,4 +63,4 @@ In the code, unanswerable questions have the task types `gap_out_of_corpus` and 
 
 `records/` holds the stored runs of every stage: seeds, model requests and replies, rejections, image checks and the split. See [../RECORDS.md](../RECORDS.md).
 
-The original BRINK validation TSV is required only for rebuilding the questions. Supply it at the path above. Its SHA-256 is `5c2247ceeafef00134d749bf9d8f7a57186316cb4769b0245292bd4a8a14d192`.
+The [BRINK validation TSV](stage1_sources/source1_brink/data/val_cleaned_final_with_complexity.tsv) is included for rebuilding the questions. Its SHA-256 is `5c2247ceeafef00134d749bf9d8f7a57186316cb4769b0245292bd4a8a14d192`.

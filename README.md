@@ -49,6 +49,6 @@ python -m pytest -q step1 step2 step3 step4 step5
 
 The [study sequence](docs/study.md) links the five steps. The [protocol amendments](protocols/DEVIATIONS.md) distinguish the original design from the repeated test. Original study fingerprints are preserved in the protocol inventories. Repository locks cover the files supplied here.
 
-The [BRINK source guide](step1/s6_question_set/stage1_sources/source1_brink/README.md) links the original dataset and explains how to restore the verified input.
+The [BRINK validation table](step1/s6_question_set/stage1_sources/source1_brink/data/val_cleaned_final_with_complexity.tsv) contains the 299 source rows. The [BRINK guide](step1/s6_question_set/stage1_sources/source1_brink/README.md) explains how they were processed into benchmark questions.
 
 Use the [software license](LICENSE) and [data notice](LICENSE-DATA) separately. Source publications and raw traces require separate access. This research software has no clinical validation.
