@@ -14,6 +14,19 @@ The supplementary difficulty.csv reports Not hard minus Hard from unrounded scor
 
 Compile the self-contained figure with `pdflatex difficulty.tex` using TikZ, standalone and Helvetica. The download buttons in the presentation and viewer include the files for offline use.
 
+## Generate the heatmaps from question results
+
+Keep the sibling `testset_judging` directory in place for label verification. From this directory, install the plotting dependencies and run the offline command with a fresh destination.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 heatmaps.py outputs/per_question.csv build/heatmaps
+```
+
+[heatmaps.py](heatmaps.py) reads the 1,344 question–method records in [per_question.csv](outputs/per_question.csv). Each record already carries the difficulty label and its source. For each of the twelve methods, the script excludes evidence gaps and averages the unrounded scores separately over the 65 Hard and 27 Not hard questions. Each wording receives equal weight. Only the displayed cells are rounded to three decimal places.
+
+The destination contains the aggregated `scores.csv`, the supplementary `difficulty.csv` with intervals and both heatmaps together in `difficulty.png`, `difficulty.svg` and `difficulty.tex`. The command runs without a GPU, network access or HTML generation. To start from component rankings instead, first run `python3 evaluate.py build/replay` and pass `build/replay/per_question.csv` to the same command.
+
 ## Interpretation
 
 Late interaction over page images was selected on development data. On test it achieved 0.713 MRR and 0.957 Recall@10. No combination exceeded this overall on either metric. Text late interaction had higher MRR on the 27 not-hard questions. The search configuration remains unchanged.
