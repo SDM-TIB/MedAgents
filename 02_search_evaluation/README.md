@@ -4,8 +4,15 @@
 
 The same twelve rows as the development comparison are evaluated on the [112-question test roster](../testset_judging/inputs/testset.jsonl). Retrieval ran for every question. The 92 answerable questions represent 46 pairs in seven guideline families. The 20 evidence gaps have no relevant page and receive blank metrics. Performance measures retrieval only.
 
-![MRR by difficulty](outputs/mrr.png)
-![Recall at ten by difficulty](outputs/recall_10.png)
+[Download editable LaTeX](outputs/difficulty.tex) · [PNG](outputs/difficulty.png) · [SVG](outputs/difficulty.svg) · [Differences and intervals](outputs/difficulty.csv)
+
+![Search scores by difficulty](outputs/difficulty.png)
+
+Blue encodes Recall@10 and teal encodes MRR. Each dot marks the higher score within one row and metric. Hover over a row or tap it to see the four scores. The PNG and LaTeX exports preserve the uncluttered view. The LaTeX source includes scores in comments.
+
+The supplementary difficulty.csv reports Not hard minus Hard from unrounded scores. Its exploratory 95% percentile intervals use 10,000 whole-family bootstrap draws with seed 20261213. The same draws apply to every method and both metrics. Three draws lacked one group, leaving 9,997 usable draws. There is no adjustment for multiple comparisons.
+
+Compile the self-contained figure with `pdflatex difficulty.tex` using TikZ, standalone and Helvetica. The download buttons in the presentation and viewer include the files for offline use.
 
 ## Interpretation
 

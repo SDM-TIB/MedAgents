@@ -7,6 +7,7 @@ from pathlib import Path
 
 import cairosvg
 
+from difficulty import build, buttons
 from evaluate import METHODS
 
 OUT = Path(sys.argv[1])
@@ -37,52 +38,32 @@ def ink(v):
     return "#ffffff" if v >= 0.68 else "#09203b"
 
 
-def table(view):
-    ns = [scores[view, "late_image", l]["n"] for l in LABELS]
-    headings = "".join(
-        f"<th>{l}<small>n = {n}</small></th>" for l, n in zip(LABELS, ns)
-    )
-    body = ""
-    for m, name in METHODS.items():
-        body += '<tr><th scope="row">' + escape(name) + "</th>"
-        for metric in metrics:
-            for label in LABELS:
-                v = float(scores[view, m, label][metric])
-                body += f'<td style="background:{color(v)};color:{ink(v)}" title="{v:.6f}">{v:.3f}</td>'
-        body += "</tr>"
-    return (
-        '<table><thead><tr><th></th><th colspan="3">MRR</th><th colspan="3">Recall@10</th></tr><tr><th>Search method</th>'
-        + headings * 2
-        + "</tr></thead><tbody>"
-        + body
-        + "</tbody></table>"
-    )
-
-
-css = """table{font:13px -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;width:100%;border-spacing:3px;line-height:1.2;color:inherit}th{text-align:left;font-weight:500}thead th:not(:first-child){text-align:center}thead tr:first-child th{font-weight:650;font-size:16px}th,td{padding:7px 3px}td{font-weight:600;text-align:center;border-radius:4px;width:10%}small{display:block;font-size:11px;opacity:.73;margin-top:3px}tbody th{padding-right:7px}tr>*:nth-child(5){border-left:7px solid transparent;background-clip:padding-box!important}tbody tr:hover th{font-weight:700}thead tr:nth-child(2) th{font-size:12px} @media(max-width:600px){table{font-size:10px;border-spacing:1px}th,td{padding:6px 1px}small,thead tr:nth-child(2) th{font-size:9px}thead tr:first-child th{font-size:12px}tr>*:nth-child(5){border-left:2px solid transparent}}"""
-main = table("all_wordings")
+main = build(OUT)
 (OUT / "inline.html").write_text(
-    '<!doctype html><meta charset="utf-8"><style>' + css + "</style>" + main
+    '<!doctype html><meta charset="utf-8"><!--figure-->' + main + "<!--figure-->"
 )
 (OUT / "index.html").write_text(
     """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CardioCite · Test retrieval</title><style>"""
-    + css
     + """
-body{margin:0 auto;padding:4vw 3vw;max-width:980px;color:#152743;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+body{margin:0 auto;padding:4vw 3vw;max-width:1180px;color:#152743;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
 h1{font-size:clamp(23px,4vw,36px);letter-spacing:-.04em;margin:4px 0 12px}
 header{font-weight:650;color:#275f99;font-size:12px;letter-spacing:.08em}
 p,details{color:#516780;font-size:14px}summary{cursor:pointer}select{font:inherit;border:1px solid #d5dfeb;border-radius:8px;padding:7px;color:inherit;background:white}
 nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:13px}
 b{display:inline-block;width:90px;height:9px;border-radius:4px;background:linear-gradient(90deg,#f4f8fc,#c5dff6,#6eb2e5,#2670b9,#0c306c)}
 </style><header>CARDIOCITE &nbsp; / &nbsp; 2C &nbsp; · &nbsp; TEST SET</header><h1>Search performance by difficulty</h1>
-<nav><select aria-label="Subset" onchange="full.hidden=this.selectedIndex===1;direct.hidden=!full.hidden"><option>All answerable questions · 92</option><option>Without inherited labels · 61</option></select><span>0 &nbsp;<b></b>&nbsp; 1</span></nav>
-<section id="full">"""
+<nav><select aria-label="Subset" onchange="full.hidden=this.selectedIndex===1;direct.hidden=!full.hidden"><option>65 Hard · 27 Not hard</option><option>45 Hard · 16 Not hard (direct only)</option></select></nav>
+<section id="full"><div style="overflow:auto"><div style="min-width:860px">"""
     + main
+    + "</div></div>"
+    + buttons(OUT)
     + """</section><section id="direct" hidden>"""
-    + table("direct_only")
+    + '<div style="overflow:auto"><div style="min-width:860px">'
+    + build(OUT, "direct_only")
+    + "</div></div>"
     + """</section>
-<p>20 evidence gaps have no gold page and are excluded from both metrics.</p>
-<details><summary>How to read the results</summary><p>MRR measures how early the first relevant page appears. Recall@10 measures the fraction of relevant pages in the first ten. Both average over questions. Darker cells indicate higher values. The first row is the method chosen on development data.</p>
+<p>Hover over a row or tap it to see the scores.</p>
+<details><summary>How to read the results</summary><p>MRR measures how early the first relevant page appears. Recall@10 measures the fraction of relevant pages in the first ten. Both average over questions. Darker cells indicate higher values. The dot identifies the higher score within a pair. It does not indicate statistical significance. The 20 evidence gaps have no relevant page and are excluded.</p>
 <p>Difficulty approximates review selection. The primary view copies 31 BRINK expert labels to their paired patient wordings. The remaining answerable questions use three-judge majority votes. The two groups differ in topic and question type. Comparisons are descriptive.</p>
 <p>Late uses a vector per token or image patch. Dense uses one vector per unit. Combined methods use reciprocal rank fusion with k = 60. Crop means figure crop. Editor text and lettering are separate BM25 channels.</p></details></html>"""
 )
