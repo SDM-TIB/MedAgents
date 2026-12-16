@@ -1,5 +1,7 @@
 # CardioCite
 
+[Open the CardioCite research agent](https://innocent-frank-replacing-separation.trycloudflare.com) · Team access code required. This temporary link may change when the tunnel restarts.
+
 Evidence-grounded question answering over cardiology guidelines. The repository is ordered by study step; each step folder follows the order of the project slides.
 
 ## Start the desktop app
