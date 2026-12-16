@@ -1,0 +1,9 @@
+# Local configuration and Python caches.
+.env
+.env.*
+!.env.example
+.idea/
+__pycache__/
+*.pyc
+*.pckl
+

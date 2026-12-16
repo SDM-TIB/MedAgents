@@ -2,7 +2,7 @@
 
 Slides 9–14. The questions come from four sources. Each one is worded for experts and patients, filtered, checked on the original page image and split by document family. The folders follow the six stages on slide 9. Stage 1 has one subfolder per source.
 
-The exact rules, counts and examples are in [DEFINITIONS.md](DEFINITIONS.md). See the [BRINK source guide](stage1_sources/source1_brink/README.md) for the original generation code and study input.
+The exact rules, counts and examples are in [DEFINITIONS.md](DEFINITIONS.md). Browse [Mahsa’s original BRINK data](stage1_sources/source1_brink/upstream/data/AgentKG/) or see the [BRINK source guide](stage1_sources/source1_brink/README.md) for the original generation code and study input.
 
 ```
 s6_question_set/
