@@ -1,0 +1,100 @@
+{
+  "input_tsv": "build/brink_raw/val_cleaned_final_with_complexity.tsv",
+  "input_tsv_sha256": "5c2247ceeafef00134d749bf9d8f7a57186316cb4769b0245292bd4a8a14d192",
+  "input_kg_zip": "build/guidelinekg/GuideLineKG_step5.zip",
+  "input_kg_zip_sha256": "3b627a2d2a01cfa304705300be0b6426582aead364acb18c3053110499e6042e",
+  "total_rows": 299,
+  "candidates_total": 188,
+  "candidates_unique_text": 178,
+  "discarded_total": 111,
+  "unique_documents": 29,
+  "unique_pages": 143,
+  "candidate_categories": {
+    "A_grade_class_or_loe": 89,
+    "C_direction_FOR": 68,
+    "B_clinical_entity": 31
+  },
+  "unique_candidate_categories": {
+    "A_grade_class_or_loe": 81,
+    "C_direction_FOR": 67,
+    "B_clinical_entity": 30
+  },
+  "hop_scopes": {
+    "1hop_same_page": 32,
+    "2hop_same_page": 149,
+    "2hop_cross_page_same_doc": 7
+  },
+  "discard_reasons": {
+    "ontology_trivia": 11,
+    "schema_meta_NOT_STATED": 6,
+    "underdetermined_no_unit": 4,
+    "schema_meta_PROCEDURE_OR_INTERVENTION": 4,
+    "schema_meta_MEDICATION": 4,
+    "schema_meta_CONDITION_OR_FINDING": 7,
+    "schema_meta_NOT_A_RECOMMENDATION": 8,
+    "schema_meta_PRESENT": 65,
+    "schema_meta_ASSESS": 2
+  },
+  "top_documents": [
+    [
+      "zeppenfeld-2022-esc-guidelines-va-and-scd_d1710bde778e",
+      42
+    ],
+    [
+      "glikson-2021-2021-esc-guidelines-on-cardiac-pacing-and-cardiac-resynchro_768e18f1eeab",
+      24
+    ],
+    [
+      "mcdonagh-2023-esc-guidelines_66f14f762d9e",
+      22
+    ],
+    [
+      "regitz-zagrosek-2018-2018-esc-guideline-for-the-management-of-cardiovasc_43204eb00511",
+      17
+    ],
+    [
+      "pelliccia-2020-2020-esc-guidelines-on-sports-cardiology-and-exercise-in_d30b2e95fb9d",
+      15
+    ],
+    [
+      "visseren-2021-esc-guidelines-cardiovascular-disease-prevention_1d4ae21bdadb",
+      12
+    ],
+    [
+      "execut-1_2b6290b9ec9e",
+      11
+    ],
+    [
+      "al-khatib-2017-aha-acc-hrs-guideline-va-and-scd_58f849907b52",
+      10
+    ],
+    [
+      "heidenreich-2022-aha-acc-hfsa-guidelines_66b005a6484e",
+      3
+    ],
+    [
+      "mcdonagh-2023-2023-focused-update-of-the-2021-esc-guidelines-for-the-dia_44336e3b4a21",
+      3
+    ],
+    [
+      "riegel-2009-promoting-self-care-in-persons-with-heart-failure_99e9127436e5",
+      2
+    ],
+    [
+      "sectio-4_5eec0a2bc19e",
+      2
+    ],
+    [
+      "sectio-1_3756890c1e5f",
+      2
+    ],
+    [
+      "seab8c-1_3c2193354cb2",
+      2
+    ],
+    [
+      "cardiosmart-heart-disease-and-vaccines_6a504a9edd95",
+      2
+    ]
+  ]
+}

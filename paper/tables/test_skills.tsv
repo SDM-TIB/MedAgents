@@ -1,5 +1,0 @@
-Comparison	Audience	Answerable pairs	Families	Δ correct (pp)	95% CI	Noninferiority	Limits of the conclusion	Preference for skill (%)	95% CI (preference)	Wins/ties/losses	Rated pairs (%)	Correct skill choice (%)
-Qwen4-35B-A3B / Rewrite with minus without skill	expert	47	7	-2.1	[-3.1, 0.0]§	inconclusive	unverified inputs, few families	56.1	[45.2, 78.9]§	14/18/9	87.2	83.0
-Qwen4-35B-A3B / Rewrite with minus without skill	patient	47	7	+2.1	[0.0, +12.9]§	inconclusive	unverified inputs, few families	79.8	[67.5, 92.1]§	30/7/5	89.4	91.5
-Astra High / Rewrite with minus without skill	expert	47	7	0.0	[0.0, 0.0]§	inconclusive	few families, uninformative interval	36.2	[11.8, 48.1]§	9/16/22	100.0	100.0
-Astra High / Rewrite with minus without skill	patient	47	7	0.0	[0.0, 0.0]§	inconclusive	few families, uninformative interval	35.1	[24.2, 50.0]§	14/5/28	100.0	100.0

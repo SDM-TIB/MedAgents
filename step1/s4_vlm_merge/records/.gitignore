@@ -1,0 +1,14 @@
+# Generated from INDEX.tsv. Tracked: files marked kept_in=git. Everything else stays local.
+/*
+!/.gitignore
+!/INDEX.tsv
+!/20261213T222548Z-astra-sources-5c45810e3e/
+/20261213T222548Z-astra-sources-5c45810e3e/*
+!/20261213T222823Z-astra-native-bf17582c6d/
+/20261213T222823Z-astra-native-bf17582c6d/*
+!/20261213T222548Z-astra-sources-5c45810e3e/coverage.json
+!/20261213T222548Z-astra-sources-5c45810e3e/manifest.json
+!/20261213T222548Z-astra-sources-5c45810e3e/start.json
+!/20261213T222823Z-astra-native-bf17582c6d/manifest.json
+!/20261213T222823Z-astra-native-bf17582c6d/start.json
+!/20261213T222823Z-astra-native-bf17582c6d/summary.json

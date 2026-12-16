@@ -16,7 +16,7 @@ project, data split or experiment is used. `family_id` stays empty for the split
 
 | Input | Path (relative to the workspace) |
 |---|---|
-| GuideLineKG step 5 (Level-4 JSON, step-3 N-Triples) | `scratchpad/guidelinekg/GuideLineKG_step5.zip` |
+| GuideLineKG step 5 (Level-4 JSON, step-3 N-Triples) | `data/guidelinekg/GuideLineKG_step5.zip` |
 | Page OCR transcriptions and manifest | `data/ocr/` |
 | Page images (existence check only) | `data/images/` |
 | Main task items and published main candidates (statement ids only) | `repo/runs/<main run>/02_tasks/items.jsonl`, `repo/build/questions/candidates.jsonl` |

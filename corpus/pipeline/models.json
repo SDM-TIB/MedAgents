@@ -1,6 +1,0 @@
-{
-  "miner": ["opendatalab/MinerU2.5-Pro-2605-1.2B", "08aaea840498d49ce16247b6263196cf02814885"],
-  "chandra": ["datalab-to/chandra-ocr-2", "f656dff3516a3ead1bb03bd8abc81ee76ad3170a"],
-  "paddle": ["PaddlePaddle/PaddleOCR-VL-1.6", "7eb299a0d1cc8368566523e2f75a2aea95033bb5"],
-  "layout": ["PaddlePaddle/PP-DocLayoutV3_safetensors", "e4f489dc536556fc1be02b973ba06756e0d4a2ac"]
-}

@@ -1,0 +1,32 @@
+{
+  "base": {
+    "C": 1495,
+    "M": 789,
+    "P": 108
+  },
+  "counts": {
+    "blank": 3,
+    "declared_uncertain": 68,
+    "extra_tools": 1,
+    "figures": 625,
+    "images": 2392,
+    "irregular_table_markup": 2,
+    "label_agree": 1784,
+    "label_differ": 101,
+    "placements": 2415,
+    "repaired": 0,
+    "tables": 1222,
+    "with_edits": 2289,
+    "with_flags": 70
+  },
+  "ocr_manifests": {
+    "20261213T202727Z-ocr-chandra-bf42044e5a": "3385b223ea9e84c8c2d0dceabfb6cc5e9750cc69cf058d6a4acc69946f272811",
+    "20261213T203030Z-ocr-miner-d71d4ff2a6": "5d694db2a1ea0e4818694680571b4f6cd32d5ad5dc53596e17e69c53322758b6",
+    "20261213T203030Z-ocr-paddle-91920f254e": "1eb835ca1020cbbf9eeb98b7245b6d289818bd3e2ae8a3ecd7157fdfdbaf426b",
+    "20261213T204119Z-ocr-chandra-a56f3840a3": "e8c39af3353d1af3b22ad53664c1c65ff1b92747b8c1ff708dd74ef6e44d0f07",
+    "20261213T212152Z-ocr-chandra-618cc7715a": "483dcaeebbb1969bb039db243bce951516b0335a8e75357e309c8cac8cfdbc62"
+  },
+  "tool_calls": {
+    "crop": 1
+  }
+}

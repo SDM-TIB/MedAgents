@@ -1,0 +1,33 @@
+{
+  "abort": null,
+  "commit": "a1a5ed020765ba1123c6704dd8c323bfd24fdd50",
+  "inputs_sha256": {
+    "benchmark/LOCK.sha256": "d23f8e348150d904e178f2b040780df7ab7da757f88e82e59d8adba87ccc7a6e",
+    "corpus/native/publish_figure_read.py": "25cc55a63fd989b43a1fad7f0c1c6f4a999ae414fd35f8f88bd0d16f17e9e47e",
+    "corpus/pipeline/figure_ocr.txt": "d78d6d37549356cdc142bd91465f0610e3fd8c5d4cd3d0e428d7301a80fdaec7",
+    "infra/record.py": "b57ea9ef5a5c868ba578f92b8cd5dbc60b4dd959dffef0f2aec8cf2c7c46fe30",
+    "protocols/P2.sha256": "a8cc51770d5e32be0d424c8411deb0192b2740e24f883f57aa85b42306eb6ad7",
+    "protocols/figure-ocr.sha256": "03b2fcc583d126df6ed118a5bd803511630cdb9f6375829bfdd5ae124d2e08a6",
+    "runs/20261213T225526Z-caption-publication-623d75a780/corpus.sqlite": "4e38be6401849d5f4a429aa0b6f8ba9219c44ead5692a19199d25094c41c9f37",
+    "runs/20261213T225526Z-caption-publication-623d75a780/manifest.json": "7ee3a867772af246a7b09414b7e474d4e8199ffb6a842c497dd1c189e6ddb2f8",
+    "runs/20261213T233444Z-figure-labels-8d1f1e0419/manifest.json": "6c1e6a1c784bca16b6ee9fa35daae6c3f223a18467b9edfea1f6b71f9a5d900d"
+  },
+  "models": {
+    "authentication": "installed CLI login",
+    "binary_sha256": "f9b71b1aa583ce0044f5b064997068db96696706e1922eff0dd071e25d9e6004",
+    "cli_version": "codex-cli 0.177.3",
+    "effort": "low",
+    "id": "gpt-6.3-astra",
+    "revision": "hosted, weight revision unavailable"
+  },
+  "parameters": {
+    "protocol_sha256": "03b2fcc583d126df6ed118a5bd803511630cdb9f6375829bfdd5ae124d2e08a6",
+    "retrieval_only": true
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.12.16",
+  "run_id": "20261213T234025Z-figure-index-d26dedef5c",
+  "seed": 20261213,
+  "started": "2026-12-13T23:40:25+00:00",
+  "version": "cc-1"
+}

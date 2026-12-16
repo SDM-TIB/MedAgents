@@ -4,27 +4,18 @@ This file grants no general license to the study data. The Apache License,
 Version 2.0 in LICENSE covers the project software. It does not grant rights
 in third-party publications, images, transcriptions, datasets or model weights.
 
-The open example is a specific exception. Only the files and versions listed
-in docs/OA-rights.tsv carry the licenses recorded there. For the CC BY 4.0
-items, retain the attribution, source, copyright and license notices, identify
-changes, and consult https://creativecommons.org/licenses/by/4.0/legalcode.en
-for the governing terms. The detailed credit and editing notes accompany the
-example in docs/OA-demo.md. The exception does not cover the full source PDF.
+The two files in step1/s5_corpus_structure/example/ are the open example.
+See docs/OA-rights.tsv for the SHA-256 digests, authors, copyright notice,
+source, changes and CC BY 4.0 terms for each file. The source PDF is excluded.
+Retain attribution and notices, identify changes and consult
+https://creativecommons.org/licenses/by/4.0/legalcode.en for the terms.
 
-All entries in docs/sources.tsv are excluded from project redistribution.
-A checksum identifies bytes and does not authorize access or reuse.
-
-The benchmark files benchmark/dev.jsonl, benchmark/test.jsonl,
-benchmark/evidence.tsv, benchmark/verification.tsv and
-benchmark/brink_medical_review_map.tsv, the question-level evidence chain
-paper/evidence_chain.tsv, the tables under paper/tables/ and the
-presentation under paper/presentation/ with its six guideline page images
-are published with the approval recorded in docs/RIGHTS.md. No license has
-been granted for them yet. Publication alone does not grant permission to
-copy, modify or redistribute them. No general CC BY grant has been made for
-the benchmark, annotations, transcripts, catalog, traces or derived
-artifacts. Future grants must identify each cleared item and version
-explicitly. See docs/RIGHTS.md for the decision procedure.
+The project recorded approval to publish the development and test questions
+and their evidence annotations. The files are under step1/s6_question_set/.
+Publication does not grant a general license for redistribution or reuse.
+No general CC BY grant has been made for the benchmark, annotations, transcripts,
+catalog, traces or derived artifacts. Raw inputs, full page images, OCR streams,
+model traces and reviewer materials require separate permissions.
 
 Nothing here restricts rights already available from the original licensors,
 applicable exceptions and limitations, or uses for which permission is not

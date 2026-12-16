@@ -1,0 +1,13 @@
+# Generated from INDEX.tsv. Tracked: files marked kept_in=git. Everything else stays local.
+/*
+!/.gitignore
+!/INDEX.tsv
+!/catalog-build/
+/catalog-build/*
+!/sequences-20261213T204059Z-5a48029e6b16/
+/sequences-20261213T204059Z-5a48029e6b16/*
+!/catalog-build/manifest.json
+!/catalog-build/page_lineage.tsv
+!/sequences-20261213T204059Z-5a48029e6b16/checks.json
+!/sequences-20261213T204059Z-5a48029e6b16/manifest.json
+!/sequences-20261213T204059Z-5a48029e6b16/summary.json

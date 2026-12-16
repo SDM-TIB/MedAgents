@@ -1,1 +1,0 @@
-"""Independent, fixed retrieval channels."""

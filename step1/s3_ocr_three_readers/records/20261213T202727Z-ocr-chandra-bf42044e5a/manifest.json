@@ -1,0 +1,46 @@
+{
+  "abort": "TimeoutError",
+  "commit": "8b92e1fc3ad2c84501d235c816ed2cf50f1f9ff1",
+  "finished": "2026-12-13T20:40:40+00:00",
+  "inputs_sha256": {
+    "../../.local/bin/uv": "fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
+    "corpus/pipeline/gpu_ocr.py": "bf9761e5d56b234eb3f586344943fc61cd12f33b9e1b5336bf0c3dac9a678134",
+    "corpus/pipeline/models.json": "d6a77daebbc28863d45b5828addba5f208db043e615c8f09b2f1fa53b5a7aa4b",
+    "corpus/pipeline/ocr3.py": "161fe5b8eae051798af738bc3929a4b3970f343cb884a9445ab17d086349dabc",
+    "corpus/pipeline/setup_ocr.sh": "32b578a98e9930a6fd5a8dfd802188f08f7ef2732ccb47427a61415d19ea32c4",
+    "infra/record.py": "b57ea9ef5a5c868ba578f92b8cd5dbc60b4dd959dffef0f2aec8cf2c7c46fe30",
+    "infra/vast.py": "3661a22c06fddc4666be58e71cd075fd80f09d3c0d3845048ceec93080459f42"
+  },
+  "models": {
+    "chandra": [
+      "datalab-to/chandra-ocr-2",
+      "f656dff3516a3ead1bb03bd8abc81ee76ad3170a"
+    ]
+  },
+  "outputs_sha256": {
+    "connected.json": "5888ed4b91e953825d0a1bda4be5b88add5416bd6ff057548e4af99814e38055",
+    "images.json": "468c80d7b5420fb75d03733145a8174842f4878101e9f4e120c5037d8e721ca3",
+    "intent.json": "57728f49add866c304bb70a93ae132d7cb96225fbf0ab18cfb993a1830dda5a0",
+    "raw.jsonl": "5c8305f4eab8e7894e1187965d3159678d02d0f2e2ec96d63e4509374dee477c",
+    "released.json": "89b9c543029b9b4f889f8a4fef9203c07be08eeffb9abd08a74636dade26cd53",
+    "rented.json": "bb9568d0b7ab6059d6771c45243dd696b29c06316617156333e9c5a87948ef75",
+    "start.json": "2e18a8b60053882be276bf03fefa7877d104560a5279aa3d6790fe604f32acf1",
+    "worker.log": "f06690f7bf1ac7160d79fb77e39eab4dbe8886cd9ad2908ab5db4b219222e0c5"
+  },
+  "parameters": {
+    "channel": "chandra",
+    "limit": null,
+    "seconds": 10800,
+    "skip": [
+      45777,
+      151950
+    ]
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "run_id": "20261213T202727Z-ocr-chandra-bf42044e5a",
+  "seconds": 792.6238731649937,
+  "seed": 20261213,
+  "started": "2026-12-13T20:27:27+00:00",
+  "version": "cc-1"
+}

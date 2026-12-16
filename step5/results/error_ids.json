@@ -1,0 +1,27 @@
+[
+  {
+    "astra": true,
+    "id": "38b0984654e72abdf194",
+    "qwen4": false
+  },
+  {
+    "astra": true,
+    "id": "4d02d0345b1d674d8ca6",
+    "qwen4": false
+  },
+  {
+    "astra": true,
+    "id": "8b63e90007cce2ff1755",
+    "qwen4": false
+  },
+  {
+    "astra": false,
+    "id": "ab350493e06c86a91c7b",
+    "qwen4": true
+  },
+  {
+    "astra": true,
+    "id": "aed6277f2824686a38b9",
+    "qwen4": false
+  }
+]

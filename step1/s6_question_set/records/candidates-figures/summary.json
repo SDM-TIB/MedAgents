@@ -1,0 +1,36 @@
+{
+  "by_page_rank": {
+    "figure_statement_rank_1": 28,
+    "figure_statement_rank_2": 5,
+    "figure_statement_rank_3": 2
+  },
+  "by_task_type": {
+    "cor": 3,
+    "entity_condition": 11,
+    "entity_target": 21
+  },
+  "candidates": 35,
+  "clearly_derivable": 23,
+  "closed_book_n_correct_expert": {
+    "0": 14,
+    "1": 11,
+    "2": 10
+  },
+  "closed_book_n_correct_patient": {
+    "0": 17,
+    "1": 5,
+    "2": 9,
+    "3": 4
+  },
+  "documents": 16,
+  "pages_with_items": 71,
+  "pages_without_candidate": 36,
+  "pilot": false,
+  "rejected": 114,
+  "rejected_by_stage": {
+    "closed_book": 14,
+    "page_selection": 18,
+    "verbalize": 82
+  },
+  "unique_pages": 35
+}

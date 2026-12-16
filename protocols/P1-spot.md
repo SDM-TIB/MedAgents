@@ -1,6 +1,6 @@
 # P1 technical spot check of Terra proofreading
 
-The operator requested a second inspection after the ten integration examples. This is a deliberately difficult development sample, not a population error rate, a comparison of editors or an independent physician assessment. The inspecting assistant (gpt-6.3-astra in the interactive session) sees the original page before inspecting the final OCR. The Terra worker remains responsible for creating and proofing each transcript.
+A second inspection followed the ten integration examples. This is a deliberately difficult development sample, not a population error rate, a comparison of editors or an independent physician assessment. The inspecting assistant (gpt-6.3-astra in the interactive session) sees the original page before inspecting the final OCR. The Terra worker remains responsible for creating and proofing each transcript.
 
 Sample the first 1,000 successful Terra draft records in completion order. Exclude all integration images, use no questions, and take three images each in the following order. Require distinct PDFs across strata, sorted by SHA-256 of the UTF-8 string 20261213, a slash, stratum, a slash and the image digest. If exhausted first relax the PDF uniqueness constraint within the stratum, then across strata, never reuse an image. Report shortfalls.
 

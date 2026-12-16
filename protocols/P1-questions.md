@@ -12,9 +12,9 @@ family split are outside this protocol.
 
 | Input | Path (relative to the workspace) |
 |---|---|
-| BRINK graph questions, raw | `scratchpad/brink_raw/val_cleaned_final_with_complexity.tsv` |
-| BRINK questions resolved against the graph (188 candidates) | `scratchpad/brink_resolved/resolved_candidates.jsonl` |
-| GuideLineKG step 5 (Level-4 JSON of 3,264 units, step-3 N-Triples) | `scratchpad/guidelinekg/GuideLineKG_step5.zip` |
+| BRINK graph questions, raw | `step1/s6_question_set/stage1_sources/source1_brink/data/val_cleaned_final_with_complexity.tsv` |
+| BRINK questions resolved against the graph (188 candidates) | `build/brink/resolved_candidates.jsonl` |
+| GuideLineKG step 5 (Level-4 JSON of 3,264 units, step-3 N-Triples) | `data/guidelinekg/GuideLineKG_step5.zip` |
 | Page OCR transcriptions and manifest (2,780 pages) | `data/ocr/` |
 | Page images (existence check only) | `data/images/` |
 | Physician wording examples (private, style only) | `repo/build/inputs/doctor.docx` |

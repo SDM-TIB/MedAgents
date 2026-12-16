@@ -1,0 +1,9 @@
+file	role	kept_in	bytes	sha256	study_path
+astra/content.jsonl	result	local	94625	4ceb17eea3a00cc46821a0e55aaeeb6046456766226e36510343ec00b16d5414	runs/20261216T041014Z-final5-astra-score-test-837b540928/raw.jsonl
+astra/correctness.jsonl	result	local	40289	025dd6331ead540590fe88c07850b45c5f44d0c9e1e2bc3f80bb63a70dcc9bf0	runs/20261216T041014Z-final5-astra-score-test-837b540928/scores.jsonl
+astra/manifest.json	record	local	57529	6017b72ce3674ac72f16f72a8b626512bddc3ff2df7b53e564914348c8d248c6	runs/20261216T041014Z-final5-astra-score-test-837b540928/manifest.json
+astra/start.json	record	local	10523	45356b8d5d782bb106db0d9242955e510214988c112da6f85cfb08331722da12	runs/20261216T041014Z-final5-astra-score-test-837b540928/start.json
+qwen4/content.jsonl	result	local	94808	5192901130879e2774a4f9bf85b3722410237684e6305e806bec6aaeeb045390	runs/20261216T040959Z-final5-qwen4-score-test-bb59e26cc0/raw.jsonl
+qwen4/correctness.jsonl	result	local	41271	8ac040a48ef0353e53b2cdfe552c21711382961ea26e24ffeaa972c92924ff40	runs/20261216T040959Z-final5-qwen4-score-test-bb59e26cc0/scores.jsonl
+qwen4/manifest.json	record	local	57529	a3ab58bbc541abff8178e02de06f5e59069030f943ba18e6df2f9109b57bf4fb	runs/20261216T040959Z-final5-qwen4-score-test-bb59e26cc0/manifest.json
+qwen4/start.json	record	local	10523	f9eafa1823d47f4f66be104fa7fbfe462ee2f76e0febd77458fff503aaad2637	runs/20261216T040959Z-final5-qwen4-score-test-bb59e26cc0/start.json

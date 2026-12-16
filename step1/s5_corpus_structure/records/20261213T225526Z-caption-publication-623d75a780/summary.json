@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "missing_before": 246,
+    "pages": 2415,
+    "pdf_requests": 14,
+    "placements": 631
+  },
+  "origins": {
+    "generated": 182,
+    "printed": 368,
+    "recovered": 81
+  },
+  "status": {
+    "complete": 624,
+    "partial": 7
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Version 1.2. Closed set of inspections
 
-The operator stopped the additional pass at 22:00 UTC on 13 December 2026. All 2,392 images have an initial visual merge under P1-merge. Use the already completed decisions for the 41 images in P1-inspection.tsv. This includes 22 pilot images and 19 completions from a stopped batch. No subsequent model pass is required or permitted in this study. Verify the register against the private decision files and verify every primary or supplemental program against its source and original crops. A new reconstruction may have different model outputs and must use its own versioned register. A stored inspection is evidence of input receipt and a model judgment only.
+The additional pass ended at 22:00 UTC on 13 December 2026. All 2,392 images have an initial visual merge under P1-merge. Use the already completed decisions for the 41 images in P1-inspection.tsv. This includes 22 pilot images and 19 completions from a stopped batch. No subsequent model pass is required or permitted in this study. Verify the register against the private decision files and verify every primary or supplemental program against its source and original crops. A new reconstruction may have different model outputs and must use its own versioned register. A stored inspection is evidence of input receipt and a model judgment only.
 
 ## Procedure used on the 41 inspected images
 

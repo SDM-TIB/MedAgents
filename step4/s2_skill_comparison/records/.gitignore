@@ -1,0 +1,24 @@
+# Generated from INDEX.tsv. Tracked: files marked kept_in=git. Everything else stays local.
+/*
+!/.gitignore
+!/INDEX.tsv
+!/eval-compare-20261214T055012Z-f9c8b49841/
+/eval-compare-20261214T055012Z-f9c8b49841/*
+!/eval-compare-20261214T055153Z-71b931fae5/
+/eval-compare-20261214T055153Z-71b931fae5/*
+!/eval-compare-20261214T123531Z-21a5e36272/
+/eval-compare-20261214T123531Z-21a5e36272/*
+!/eval-compare-20261214T123532Z-a92fda57fc/
+/eval-compare-20261214T123532Z-a92fda57fc/*
+!/eval-compare-20261214T055012Z-f9c8b49841/manifest.json
+!/eval-compare-20261214T055012Z-f9c8b49841/start.json
+!/eval-compare-20261214T055012Z-f9c8b49841/summary.json
+!/eval-compare-20261214T055153Z-71b931fae5/manifest.json
+!/eval-compare-20261214T055153Z-71b931fae5/start.json
+!/eval-compare-20261214T055153Z-71b931fae5/summary.json
+!/eval-compare-20261214T123531Z-21a5e36272/manifest.json
+!/eval-compare-20261214T123531Z-21a5e36272/start.json
+!/eval-compare-20261214T123531Z-21a5e36272/summary.json
+!/eval-compare-20261214T123532Z-a92fda57fc/manifest.json
+!/eval-compare-20261214T123532Z-a92fda57fc/start.json
+!/eval-compare-20261214T123532Z-a92fda57fc/summary.json

@@ -1,11 +1,3 @@
-# Keep only these two AgentKG data files local.
-/evaluation/brink/data/AgentKG/agentKG.nt
-/evaluation/brink/data/AgentKG/facts.tsv
-
-# Local Git history backups.
-/.local-backups/
-
-# Private research inputs and run artifacts
 /data/
 /build/
 /runs/
@@ -15,10 +7,11 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-node_modules/
 *.webp
 *.pdf
-!corpus/sample_oa/*.pdf
-!corpus/sample_oa/*.webp
 
-/data
+# Study records inside the step folders: each records/ folder carries its own generated .gitignore.
+# Only aggregates without guideline text, question text or local paths are tracked (see records/INDEX.tsv).
+
+# Third-party BRINK source input, supplied separately.
+/step1/s6_question_set/stage1_sources/source1_brink/data/val_cleaned_final_with_complexity.tsv
