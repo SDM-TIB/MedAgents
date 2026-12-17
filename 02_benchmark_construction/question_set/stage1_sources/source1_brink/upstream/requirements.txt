@@ -1,4 +1,0 @@
-pandas
-dotenv
-openai
-colorama

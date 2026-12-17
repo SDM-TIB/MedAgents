@@ -1,9 +1,0 @@
-# Graphic metadata, 1.0
-
-Defined after the allocation lock, before any retrieval comparison. A field inventory identified empty labels at 241 of 625 crop records. Use the same fixed page editor model at low effort. Review each crop in its own document context, including repeated placements. The reviewer sees the exact figure crop and full WebP, can render arbitrary pages and regions from the SHA-256-bound canonical PDF, and receives no questions or reference answers.
-
-Reuse informative printed captions byte for byte. Recover missing or mismatched printed captions before writing any description. If an informative original is absent, obtain an English description grounded in the image. Keep the input caption, the effective caption, its origin, model, physical source page, crop status and note. Keep the figure pixel hash and page identifier. Additional page requests are recorded. Review reported truncations and uncertain associations against their images.
-
-Changes apply to metadata in figures only. The original searchable transcription, original printed captions, evidence regions, trial arms and split are fixed. The primary caption retrieval uses the resulting metadata, which may contain model descriptions. Identify this explicitly and give a separate diagnostic for captions without descriptions. The image channels do not consume caption text. Generated descriptions are search aids. The answer evidence and its visual assessment remain tied to the source pages.
-
-Before adoption verify the export for every placement including captions, digest identity, placement count, box geometry, ordering, caption lineage, table and crop counts. Sample further transcription checks by hashed page ID across layouts, and independently sample caption checks across origins. Retain all reviewer flags. Do not equate any technical audit with clinical validation.

@@ -1,4 +1,0 @@
-[
- {"id":"A1","clinician":"Which edition of the post-processing document does the text identify for updating?","patient":"What year is the older document about processing the images from?","reference":"2013.","example":"The excerpt identifies the 2013 post-processing document."},
- {"id":"A2","clinician":"Where does the excerpt locate protocols for congenital heart disease?","patient":"Where should I look for the protocols about heart conditions present at birth?","reference":"In a separate document.","example":"The excerpt points to a separate document. It does not give its title here."}
-]

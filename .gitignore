@@ -10,8 +10,6 @@ __pycache__/
 *.webp
 *.pdf
 
-# Study records inside the step folders: each records/ folder carries its own generated .gitignore.
-# Only aggregates without guideline text, question text or local paths are tracked (see records/INDEX.tsv).
 
 .ruff_cache/
 **/build/
@@ -19,3 +17,7 @@ __pycache__/
 .local/
 *.pem
 *.key
+
+*.sqlite
+*.sqlite3
+.venv-harness/

@@ -1,0 +1,14 @@
+**
+!requirements.lock.txt
+!Dockerfile
+!runtime/**/*.py
+!runtime/agent/harness/budget.yaml
+!runtime/agent/models/compatible.yaml
+!runtime/.agents/skills/*/SKILL.md
+!web/index.html
+!web/mark.svg
+!web/app.css
+!web/app.js
+!web/style.css
+!web/AI-Elements-LICENSE.txt
+!web/app.js.LEGAL.txt

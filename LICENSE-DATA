@@ -4,14 +4,14 @@ This file grants no general license to the study data. The Apache License,
 Version 2.0 in LICENSE covers the project software. It does not grant rights
 in third-party publications, images, transcriptions, datasets or model weights.
 
-The two files in 01_corpus_construction/s5_corpus_structure/example/ are the open example.
-See docs/OA-rights.tsv for the SHA-256 digests, authors, copyright notice,
+The two files in docker/example/ are the open example.
+See docker/example/OA-rights.tsv for the SHA-256 digests, authors, copyright notice,
 source, changes and CC BY 4.0 terms for each file. The source PDF is excluded.
 Retain attribution and notices, identify changes and consult
 https://creativecommons.org/licenses/by/4.0/legalcode.en for the terms.
 
 The project recorded approval to publish the development and test questions
-and their evidence annotations. The files are under 02_benchmark_construction/question_set/.
+and their evidence annotations. The files are under benchmark/.
 Publication does not grant a general license for redistribution or reuse.
 No general CC BY grant has been made for the benchmark, annotations, transcripts,
 catalog, traces or derived artifacts. Raw inputs, full page images, OCR streams,
@@ -20,3 +20,7 @@ model traces and reviewer materials require separate permissions.
 Nothing here restricts rights already available from the original licensors,
 applicable exceptions and limitations, or uses for which permission is not
 required.
+
+The banner uses the demo portrait and institutional marks for identification.
+Their respective owners retain all rights. The software license does not
+cover the portrait, logos or banner artwork.

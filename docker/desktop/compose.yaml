@@ -1,0 +1,22 @@
+name: cardiocite-desktop
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:3842:8080"]
+    environment:
+      CC_ENDPOINT: "${CC_ENDPOINT:-https://openrouter.ai/api/v1}"
+      CC_MODEL: "${CC_MODEL:-qwen/qwen4-35b-a3b}"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./.local/router:/run/secrets/router:ro
+      - ./.local/access:/run/secrets/access:ro
+      - ../example:/example:ro
+      - ../../build/corpus:/app/build/corpus:ro
+      - ../../data/images:/app/data/images:ro
+    init: true
+    user: "${CC_USER:-1000:1000}"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
