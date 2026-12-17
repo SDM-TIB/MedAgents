@@ -4,6 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
 COPY requirements.lock.txt .
 RUN pip install --no-cache-dir --no-deps -r requirements.lock.txt && python -c "from qwen_agent.agents import FnCallAgent; import uvicorn,starlette"
 COPY runtime/ ./
+COPY --from=harness /AGENTS.md /agent_prompt.py /guideline_policy.py ./
 COPY web/ ./web/
 USER 1000:1000
 EXPOSE 8080

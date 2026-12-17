@@ -20,7 +20,7 @@ stage() {
     done
 }
 stage "$core" app/runtime \
-    {chat_history,claim_stream,conversation,format_retry,guideline_policy,measured,passages,research}.py \
+    AGENTS.md agent_prompt.py {chat_history,claim_stream,conversation,format_retry,guideline_policy,measured,passages,research}.py \
     agent/harness/{__init__,config,corpus,images,loop,prompts,retrieval,sandbox,skills,tracer}.py \
     agent/harness/adapters/{__init__,base,qwen,qwen_runner}.py \
     agent/harness/budget.yaml agent/models/compatible.yaml \

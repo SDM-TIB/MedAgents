@@ -21,10 +21,8 @@ The physician assessed medical correctness separately for both formulations of e
 
 ## Complexity
 
-Complexity is an exploratory proxy for the physician's selection. The physician assessed correctness and did not directly rate difficulty. The `label_source` column distinguishes three ways of assigning labels.
+Complexity is an [exploratory proxy](validation.md) for the physician's selection. The physician assessed correctness and did not directly rate difficulty. The `label_source` column distinguishes three ways of assigning labels.
 
 * **Physician selection** covers 31 expert formulations. The 20 included in the physician's selection are Complex. The other 11 are Non-complex.
 * **Paired expert question** assigns the same label to the corresponding patient wording. Each wording retains its own medical correctness assessment.
 * **Model majority** covers the remaining 50 questions. GPT-4.1 mini, Gemini 2.5 Flash Lite and Claude Haiku 5.5 independently used the 31 examples to predict selection. Two or three votes for selection yield Complex. The two formulations were evaluated separately.
-
-In a leave-one-pair-out check, the majority recovered 17 of the 31 selections. Predicting selection for every example recovered 20. Use the labels for exploratory comparisons.

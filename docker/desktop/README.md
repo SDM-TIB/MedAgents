@@ -1,6 +1,6 @@
 # CardioCite Desktop
 
-Use Docker Desktop with Linux containers and Python 3.10 or later. For local inference, install [Ollama](https://ollama.com/download) on the host. Run from the repository root.
+Use Docker Desktop with Compose 2.17 or newer and Linux containers and Python 3.10 or later. For local inference, install [Ollama](https://ollama.com/download) on the host. Run from the repository root.
 
 | Platform | Choose on launch | Download and run locally | OpenRouter |
 |---|---|---|---|

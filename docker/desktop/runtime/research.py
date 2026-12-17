@@ -6,8 +6,9 @@ import json, os, tempfile, uuid
 from pathlib import Path
 from agent.harness import config, loop, images, prompts
 from agent.harness.retrieval import parse_ranking
-from guideline_policy import SYSTEM, GuidelineView, verified
-from measured import initial_prompt, INSTRUCTION
+from agent_prompt import SYSTEM, INSTRUCTION
+from guideline_policy import GuidelineView, verified
+from measured import initial_prompt
 
 
 

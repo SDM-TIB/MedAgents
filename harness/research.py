@@ -6,9 +6,9 @@ import json, os, socket, tempfile, uuid
 from pathlib import Path
 from agent.harness import config, loop, images, prompts
 from agent.harness.retrieval import parse_ranking
-from guideline_policy import SYSTEM, GuidelineView, verified
+from agent_prompt import SYSTEM, INSTRUCTION
+from guideline_policy import GuidelineView, verified
 from measured import initial_prompt
-from guideline_policy import INSTRUCTION
 
 SOCKET = "/search/search.sock"
 

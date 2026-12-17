@@ -1,4 +1,8 @@
-# CardioCite command line
+# CardioCite Harness
+
+[AGENTS.md](AGENTS.md) defines Luna’s persona, evidence rules, writing skill selection and chat routing. The [loader](agent_prompt.py) reads these sections at startup. The research prompt combines the persona and evidence rules with the available skill descriptions. The reader instructions go into the task alongside the question and retrieved pages. The web planner receives only the persona and routing instructions.
+
+## Command line
 
 Run one question against a separately supplied, authorized SQLite corpus. Use a
 trusted corpus and an endpoint approved to receive the question, page text and

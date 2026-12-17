@@ -29,3 +29,16 @@ assert launch.env[payload['api_key_env']] == 'test-only'
 assert 'test-only' not in launch.stdin
 assert payload['use_raw_api'] and 'extra_body' not in payload['generate_cfg']
 """], cwd=runtime, check=True)
+
+
+def test_prompt_sections(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT.parent / "harness"))
+    from agent_prompt import load_prompts
+
+    path = tmp_path / "AGENTS.md"
+    path.write_text("# Test\n\n## Persona\nLuna\n## Guideline research\nCite pages\n"
+                    "## Writing skill selection\nChoose one\n## Chat routing\nRoute only\n")
+    assert load_prompts(path) == ("Luna\nCite pages", "Luna\n\nRoute only", "Choose one")
+    with pytest.raises(ValueError):
+        path.write_text(path.read_text().replace("## Persona", "## Unknown"))
+        load_prompts(path)
