@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: software
+message: "Cite the software version and commit you used. Data permissions are specified in LICENSE-DATA."
+title: "CardioCite: A Multimodal Agent for Evidence-Grounded Question Answering over Cardiology Guidelines"
+authors:
+  - name: Steffan W
+license: Apache-2.0
+version: 0.1.0
+repository-code: "https://github.com/SDM-TIB/MedAgents"
+keywords:
+  - information retrieval
+  - multimodal question answering
+  - evidence attribution
+  - reproducible evaluation

@@ -1,0 +1,5 @@
+file	role	kept_in	bytes	sha256	study_path
+LOCK.sha256	input	local	2047	d23f8e348150d904e178f2b040780df7ab7da757f88e82e59d8adba87ccc7a6e	benchmark/LOCK.sha256
+plan.json	input	local	13723	6bed5dcf4b341a5432bd1c3cb17d8b428af930718d96f698bf9ce3e0340016a4	final-Q104EDke/plan.json
+test.filtered.jsonl	input	local	162756	95afbcbd3ffb3fa68be59e5608a94365b05fa898f9c3aa8d957f2a7c8613a285	final-Q104EDke/test.filtered.jsonl
+test.jsonl	input	local	167538	9d93d47e843bc759af7f0a416b3e7d202f73e22b699e69f0aaac379b3dc7e34a	benchmark/test.jsonl

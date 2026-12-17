@@ -1,0 +1,21 @@
+/data/
+/build/
+/runs/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.webp
+*.pdf
+
+# Study records inside the step folders: each records/ folder carries its own generated .gitignore.
+# Only aggregates without guideline text, question text or local paths are tracked (see records/INDEX.tsv).
+
+.ruff_cache/
+**/build/
+**/node_modules/
+.local/
+*.pem
+*.key

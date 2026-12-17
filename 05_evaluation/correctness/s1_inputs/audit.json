@@ -1,0 +1,8 @@
+{
+  "source_count": 114, "eligible_count": 112,
+  "excluded": ["325521a32f3c45b04522","aa2ba6858594dacdfc28"],
+  "source_lines": [24,78], "seed": "MH-0021",
+  "reason": "Both variants ask about the intravenous route in both scenarios. The cited primary tables support that route in only one scenario. The second reference therefore cannot establish the requested route-specific class.",
+  "primary": "58f849907b52e99bd23af800f8d763a8229c9f259761916e6f9cd2caf9fafd1d, p0029 printed e119 item 2 and p0042 printed e132 section 7.2.1 item 3",
+  "review": "Three independent partitions 1-38, 39-76, 77-114. Two reviewers flagged the same seed. Lead verified both pages. No model outputs used. Keep interpretable cases including 12, 69, 83 and 101. Retain all 20 intentional evidence gaps."
+}

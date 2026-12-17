@@ -1,0 +1,15 @@
+method	search_method	search_unit	run
+late_page	Text embedding · late	Page	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+late_image	Image embedding · late	Page image	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+late_context	Text embedding · late	Chunk + context	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+late_chunk	Text embedding · late	Chunk	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+dense_chunk	Text embedding · dense	Chunk	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+dense_image	Image embedding · dense	Page image	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+dense_page	Text embedding · dense	Page	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+dense_context	Text embedding · dense	Chunk + context	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+bm25_context	BM25 + context	Chunk + context	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+bm25_en_chunk	BM25 (DE → EN)	Chunk	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+bm25_chunk	BM25 (raw)	Chunk	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+bm25_en_page	BM25 (DE → EN)	Page	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+bm25_page	BM25 (raw)	Page	s4_combined_search/records/search-evaluate-20261214T030037Z-ec0caf13
+umls	UMLS concept search	Page	s5_umls_concept_search/records/search-concept-diagnostic-20261214T030230Z-0b4e729f

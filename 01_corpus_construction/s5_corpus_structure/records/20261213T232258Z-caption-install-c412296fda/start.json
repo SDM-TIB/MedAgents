@@ -1,0 +1,22 @@
+{
+  "abort": null,
+  "commit": "620e86eec32c124919bb482b66bf49d4c0eb5631",
+  "inputs_sha256": {
+    "build/corpus/editions/7e2d927abfdaee8244a7fe6acc5d41259d4fcbc5e05fe8d97d6ef8706d5298ac.sqlite": "7e2d927abfdaee8244a7fe6acc5d41259d4fcbc5e05fe8d97d6ef8706d5298ac",
+    "corpus/native/verify_deliver.py": "e8483499064f6b2335d6d6e5d7b9fe6465911b6bbce6fc1a6473e56cadf517dc",
+    "infra/record.py": "b57ea9ef5a5c868ba578f92b8cd5dbc60b4dd959dffef0f2aec8cf2c7c46fe30",
+    "runs/20261213T225526Z-caption-publication-623d75a780/corpus.sqlite": "4e38be6401849d5f4a429aa0b6f8ba9219c44ead5692a19199d25094c41c9f37",
+    "runs/20261213T225526Z-caption-publication-623d75a780/manifest.json": "7ee3a867772af246a7b09414b7e474d4e8199ffb6a842c497dd1c189e6ddb2f8",
+    "runs/20261213T230618Z-caption-integrity-3a18848db1/manifest.json": "76a075dd1e4b4f9f348a5de8445fa045ff8a020322a30621ff5c1febce657d67"
+  },
+  "models": {},
+  "parameters": {
+    "check": "20261213T230618Z-caption-integrity-3a18848db1"
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.12.16",
+  "run_id": "20261213T232258Z-caption-install-c412296fda",
+  "seed": 20261213,
+  "started": "2026-12-13T23:22:58+00:00",
+  "version": "cc-1"
+}

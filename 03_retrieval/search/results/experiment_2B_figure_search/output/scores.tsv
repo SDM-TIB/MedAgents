@@ -1,0 +1,12 @@
+method	search_method	search_unit	n	families	recall_1	recall_3	recall_10	mrr
+dense_crop	Image embedding · dense	Figure crop	16	5	0.6875	0.9375	1	0.825
+late_crop	Image embedding · late	Figure crop	16	5	0.6875	0.9375	1	0.817708333333
+late_image	Image embedding · late	Page image	16	5	0.5	0.875	0.9375	0.686182950192
+late_caption	Text embedding · late	Caption	16	5	0.6875	0.75	0.8125	0.739138924801
+lettering	BM25 figure lettering	Figure crop	16	5	0.5	0.625	0.8125	0.602218593054
+dense_image	Image embedding · dense	Page image	16	5	0.25	0.625	0.8125	0.453201755111
+dense_caption	Text embedding · dense	Caption	16	5	0.5625	0.6875	0.6875	0.636300519011
+bm25_caption	BM25 (raw)	Caption	16	5	0.4375	0.5625	0.625	0.493780037164
+bm25_en_caption	BM25 (DE → EN)	Caption	16	5	0.4375	0.5625	0.5625	0.503474168924
+umls	UMLS concept search	Page	16	5	0.0625	0.125	0.3125	0.127788104602
+editor	BM25 figure text (editor)	Figure crop	16	5	0.125	0.125	0.1875	0.142410714286

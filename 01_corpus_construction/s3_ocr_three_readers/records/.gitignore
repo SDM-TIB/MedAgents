@@ -1,0 +1,24 @@
+# Generated from INDEX.tsv. Tracked: files marked kept_in=git. Everything else stays local.
+/*
+!/.gitignore
+!/INDEX.tsv
+!/20261213T202727Z-ocr-chandra-bf42044e5a/
+/20261213T202727Z-ocr-chandra-bf42044e5a/*
+!/20261213T203030Z-ocr-miner-d71d4ff2a6/
+/20261213T203030Z-ocr-miner-d71d4ff2a6/*
+!/20261213T203030Z-ocr-paddle-91920f254e/
+/20261213T203030Z-ocr-paddle-91920f254e/*
+!/20261213T204119Z-ocr-chandra-a56f3840a3/
+/20261213T204119Z-ocr-chandra-a56f3840a3/*
+!/20261213T212152Z-ocr-chandra-618cc7715a/
+/20261213T212152Z-ocr-chandra-618cc7715a/*
+!/20261213T202727Z-ocr-chandra-bf42044e5a/manifest.json
+!/20261213T202727Z-ocr-chandra-bf42044e5a/start.json
+!/20261213T203030Z-ocr-miner-d71d4ff2a6/manifest.json
+!/20261213T203030Z-ocr-miner-d71d4ff2a6/start.json
+!/20261213T203030Z-ocr-paddle-91920f254e/manifest.json
+!/20261213T203030Z-ocr-paddle-91920f254e/start.json
+!/20261213T204119Z-ocr-chandra-a56f3840a3/manifest.json
+!/20261213T204119Z-ocr-chandra-a56f3840a3/start.json
+!/20261213T212152Z-ocr-chandra-618cc7715a/manifest.json
+!/20261213T212152Z-ocr-chandra-618cc7715a/start.json

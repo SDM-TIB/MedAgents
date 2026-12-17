@@ -1,0 +1,19 @@
+{
+  "at_least_100_words": 2080,
+  "contains_replacement_or_pua": 12,
+  "images": 2392,
+  "max_words": 3731,
+  "method": {
+    "insert_pdf": 2318,
+    "prune_tree": 11,
+    "select": 63
+  },
+  "pdf_files": 197,
+  "placements": 2415,
+  "rotation": {
+    "0": 2316,
+    "90": 76
+  },
+  "total_words": 1674734,
+  "with_words": 2113
+}

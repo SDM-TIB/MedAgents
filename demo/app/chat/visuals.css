@@ -1,0 +1,178 @@
+.shell .sheetCard {
+  background: white;
+  border: 1px solid #dfe8f3;
+  padding: 0;
+  border-radius: 14px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.shell .sheetCard .sourceHead {
+  padding: 12px;
+  align-items: flex-start;
+  border: 0;
+  gap: 12px;
+  text-align: left;
+}
+.shell .sheetCard .sourceHead:hover {
+  background: #f3f8ff;
+}
+.sheetCard .sourceHead small {
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.sheetCard .sourceHead svg {
+  color: #2363ad;
+}
+.visualAid {
+  --line: #dae6f3;
+  --blue: #1457a5;
+  margin: 20px 0 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #edf5ff, #f6f9fd);
+  color: #172f4c;
+  container-type: inline-size;
+}
+.visualAid .aidToolbar,
+.visualAid .aidBar,
+.visualAid .aidNav,
+.visualAid .aidPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.visualAid .aidToolbar {
+  margin: 0 2px 12px;
+  font-size: 14px;
+  color: #234b7d;
+}
+.aidToolbar strong {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.aidNav {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.visualAid .aidNav button {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  background: white;
+}
+.visualAid .aidNav button:disabled {
+  opacity: 0.42;
+}
+.aidPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.aidSheet {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+}
+.aidBar {
+  justify-content: space-between;
+  font-size: 12px;
+  color: #546b87;
+}
+.aidBar span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.visualAid .openOriginal,
+.visualAid .aidPills button {
+  background: #ecf4ff;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 550;
+  gap: 3px;
+  flex: none;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 20px;
+}
+.visualAid .openOriginal svg {
+  width: 15px;
+  height: 15px;
+}
+.visualAid .openOriginal:hover,
+.visualAid .aidPills button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.aidBody {
+  margin-top: 14px;
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+.visualAid .aidPage {
+  float: left;
+  display: block;
+  width: 52px;
+  padding: 0;
+  margin: 0 12px 8px 0;
+  cursor: zoom-in;
+}
+.aidPage img {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px #112c5321;
+  outline: 1px solid #dce5ef;
+}
+.aidFocus .aidBody {
+  display: grid;
+  grid-template-columns: minmax(105px, 30%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.visualAid .aidFocus .aidPage {
+  width: 100%;
+  float: none;
+  margin: 0;
+}
+.aidBody p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.aidBody small {
+  display: block;
+  color: #526c8a;
+  font-size: 12px;
+  line-height: 1.5;
+  clear: both;
+}
+.aidPills {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+@container (max-width:540px) {
+  .aidPair {
+    grid-template-columns: 1fr;
+  }
+  .aidFocus .aidBody {
+    display: flow-root;
+  }
+  .visualAid .aidFocus .aidPage {
+    width: 72px;
+    float: left;
+    margin: 0 12px 8px 0;
+  }
+  .visualAid .aidToolbar {
+    font-size: 13px;
+  }
+  .aidToolbar > svg {
+    display: none;
+  }
+}

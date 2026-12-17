@@ -1,0 +1,69 @@
+{
+  "ocr_readers": {
+    "chandra": {
+      "repo": "datalab-to/chandra-ocr-2",
+      "revision": "f656dff3516a3ead1bb03bd8abc81ee76ad3170a"
+    },
+    "miner": {
+      "repo": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+      "revision": "08aaea840498d49ce16247b6263196cf02814885"
+    },
+    "paddle": {
+      "repo": "PaddlePaddle/PaddleOCR-VL-1.6",
+      "revision": "7eb299a0d1cc8368566523e2f75a2aea95033bb5"
+    },
+    "layout": {
+      "repo": "PaddlePaddle/PP-DocLayoutV3_safetensors",
+      "revision": "e4f489dc536556fc1be02b973ba06756e0d4a2ac"
+    }
+  },
+  "vlm_merge": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "max_tokens": 8000
+  },
+  "captions": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low"
+  },
+  "figure_transcription": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low"
+  },
+  "question_set": {
+    "seed": 20261213,
+    "temperature": 0,
+    "data_collection": "deny",
+    "verbalizer": {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "reasoning_effort": "low",
+      "max_tokens": 4000
+    },
+    "closed_book": [
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "reasoning_effort": "low",
+        "max_tokens": 4000
+      },
+      {
+        "model": "nvidia/nemotron-3.5-lightning",
+        "reasoning_effort": "low",
+        "max_tokens": 4000
+      },
+      {
+        "model": "minimax/minimax-m3.1-flash",
+        "reasoning_effort": "low",
+        "max_tokens": 4000
+      }
+    ],
+    "answer_judge": {
+      "model": "tencent/hy4-flash",
+      "reasoning_effort": "low",
+      "max_tokens": 3000
+    },
+    "image_verification": {
+      "locator": "bytedance-seed/seed-2.1-turbo",
+      "reader": "z-ai/glm-5.3-flash"
+    }
+  }
+}

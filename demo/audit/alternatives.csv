@@ -1,0 +1,9 @@
+seed,audience,config,reference_print,other_print,strict,either
+BRINK-0119,patient,A,75,41,0,1
+BRINK-0119,patient,B,75,41,0,1
+BRINK-0853,expert,A,3237,3261,1,1
+BRINK-0853,expert,B,3237,3261,0,1
+BRINK-0853,patient,A,3237,3261,0,1
+BRINK-0853,patient,B,3237,3261,0,1
+BRINK-0119,expert,A,75,41,1,1
+BRINK-0119,expert,B,75,41,0,1

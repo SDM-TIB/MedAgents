@@ -1,0 +1,516 @@
+{
+  "answerable": {
+    "baseline": 1,
+    "candidate": 3,
+    "ci95": [
+      0.0,
+      0.030612244897959183
+    ],
+    "degenerate": false,
+    "descriptive_only": true,
+    "estimate": 0.02127659574468085,
+    "families": 7,
+    "improved": 3,
+    "n": 94,
+    "replicates": 10000,
+    "seed": 20261213,
+    "worsened": 1
+  },
+  "arm_judge_switches": {
+    "baseline": null,
+    "candidate": null
+  },
+  "complete_judgments": false,
+  "decision_transitions": {
+    "answered_to_answered": 84,
+    "answered_to_format": 1,
+    "error_to_error": 9,
+    "format_to_answered": 1,
+    "insufficient_to_insufficient": 19
+  },
+  "direction": "candidate_minus_baseline",
+  "elapsed_seconds_delta_observed": {
+    "ci95": [
+      -0.011631578947368453,
+      1.0124355208333329
+    ],
+    "degenerate": false,
+    "descriptive_only": true,
+    "estimate": 0.6343333333333333,
+    "families": 9,
+    "n": 114,
+    "replicates": 10000,
+    "seed": 20261213
+  },
+  "gaps": {
+    "baseline": 19,
+    "candidate": 19,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "degenerate": true,
+    "descriptive_only": true,
+    "estimate": 0.0,
+    "families": 4,
+    "improved": 0,
+    "n": 20,
+    "replicates": 10000,
+    "seed": 20261213,
+    "worsened": 0
+  },
+  "human_calibration": "pending",
+  "judge_calls": 83,
+  "judge_provider": "gemma-openrouter",
+  "judge_providers": [
+    "gemma-openrouter"
+  ],
+  "judge_registration": {
+    "judge_fallback": "gemma-vllm",
+    "judge_provider": "gemma-openrouter",
+    "judge_switch": null
+  },
+  "judge_requested": "google/gemma-4-26b-a4b-it",
+  "judge_route": {
+    "checkpoint_registry_sha256": "2e19cd4dafefc34e5447982141aa9d5c9b62c9c4c706fe3ab629697bdf5e4181",
+    "endpoint": "coreweave/bf16",
+    "expected_revision": "google/gemma-4-26b-a4b-it",
+    "family": "gemma",
+    "hf_repo": "google/gemma-4-26B-A4B-it",
+    "hf_sha": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "provider": "gemma-openrouter",
+    "requested_model": "google/gemma-4-26b-a4b-it",
+    "revision": "google/gemma-4-26b-a4b-it-20260403",
+    "weight_identity": "unattested_hosted_revision"
+  },
+  "judge_versions": [
+    "google/gemma-4-26b-a4b-it"
+  ],
+  "missing_latency_pairs": 0,
+  "preference_route_sensitivity": {
+    "by_group": {
+      "gemma-openrouter": {
+        "estimate": {
+          "ci95": [
+            0.6408450704225352,
+            0.7755102040816326
+          ],
+          "degenerate": false,
+          "descriptive_only": true,
+          "estimate": 0.6807228915662651,
+          "families": 7,
+          "n": 83,
+          "replicates": 10000,
+          "seed": 20261213
+        },
+        "questions": 83,
+        "unrated": 0
+      },
+      "no_judge": {
+        "estimate": {
+          "ci95": null,
+          "degenerate": null,
+          "descriptive_only": true,
+          "estimate": null,
+          "families": 0,
+          "n": 0,
+          "replicates": 0,
+          "seed": 20261213
+        },
+        "questions": 11,
+        "unrated": 11
+      }
+    },
+    "descriptive_only": true,
+    "endpoint": "preference",
+    "excluding_fallback": {
+      "estimate": {
+        "ci95": [
+          0.6408450704225352,
+          0.7755102040816326
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.6807228915662651,
+        "families": 7,
+        "n": 83,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "questions": 94,
+      "unrated": 11
+    }
+  },
+  "route_sensitivity": {
+    "by_group": [
+      {
+        "baseline_route": "gemma-openrouter",
+        "candidate_route": "gemma-openrouter",
+        "delta": {
+          "baseline": 1,
+          "candidate": 3,
+          "ci95": [
+            0.0,
+            0.03550295857988166
+          ],
+          "degenerate": false,
+          "descriptive_only": true,
+          "estimate": 0.023809523809523808,
+          "families": 7,
+          "improved": 3,
+          "n": 84,
+          "replicates": 10000,
+          "seed": 20261213,
+          "worsened": 1
+        }
+      },
+      {
+        "baseline_route": "gemma-openrouter",
+        "candidate_route": "no_judge",
+        "delta": {
+          "baseline": 0,
+          "candidate": 0,
+          "ci95": null,
+          "degenerate": null,
+          "descriptive_only": true,
+          "estimate": 0.0,
+          "families": 1,
+          "improved": 0,
+          "n": 1,
+          "replicates": 0,
+          "seed": 20261213,
+          "worsened": 0
+        }
+      },
+      {
+        "baseline_route": "no_judge",
+        "candidate_route": "gemma-openrouter",
+        "delta": {
+          "baseline": 0,
+          "candidate": 0,
+          "ci95": null,
+          "degenerate": null,
+          "descriptive_only": true,
+          "estimate": 0.0,
+          "families": 1,
+          "improved": 0,
+          "n": 1,
+          "replicates": 0,
+          "seed": 20261213,
+          "worsened": 0
+        }
+      },
+      {
+        "baseline_route": "no_judge",
+        "candidate_route": "no_judge",
+        "delta": {
+          "baseline": 19,
+          "candidate": 19,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "degenerate": true,
+          "descriptive_only": true,
+          "estimate": 0.0,
+          "families": 5,
+          "improved": 0,
+          "n": 28,
+          "replicates": 10000,
+          "seed": 20261213,
+          "worsened": 0
+        }
+      }
+    ],
+    "descriptive_only": true,
+    "endpoint": "strict_delta",
+    "excluding_fallback": {
+      "baseline": 20,
+      "candidate": 22,
+      "ci95": [
+        0.0,
+        0.028846153846153848
+      ],
+      "degenerate": false,
+      "descriptive_only": true,
+      "estimate": 0.017543859649122806,
+      "families": 9,
+      "improved": 3,
+      "n": 114,
+      "replicates": 10000,
+      "seed": 20261213,
+      "worsened": 1
+    }
+  },
+  "skills": {
+    "all": {
+      "candidate_preference": {
+        "ci95": [
+          0.6408450704225352,
+          0.7755102040816326
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.6807228915662651,
+        "families": 7,
+        "n": 83,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "coverage": 0.8829787234042553,
+      "losses": 14,
+      "noninferiority": {
+        "delta": {
+          "baseline": 1,
+          "candidate": 3,
+          "ci95": [
+            0.0,
+            0.030612244897959183
+          ],
+          "degenerate": false,
+          "descriptive_only": true,
+          "estimate": 0.02127659574468085,
+          "families": 7,
+          "improved": 3,
+          "n": 94,
+          "replicates": 10000,
+          "seed": 20261213,
+          "worsened": 1
+        },
+        "limitations": [
+          "incomplete_audit",
+          "unverified_inputs",
+          "few_families"
+        ],
+        "margin": 0.05,
+        "result": "inconclusive"
+      },
+      "routing": {
+        "ambiguous": 2,
+        "correct": 82,
+        "unobservable": 10
+      },
+      "skill_correct": {
+        "ci95": [
+          0.8307692307692308,
+          0.9814814814814815
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.8723404255319149,
+        "families": 7,
+        "n": 94,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "skill_correct_observed": {
+        "ci95": [
+          0.9090909090909091,
+          1.0
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.9761904761904762,
+        "families": 7,
+        "n": 84,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "source_not_completed": 9,
+      "ties": 25,
+      "unrated": {
+        "missing_answer": 2,
+        "source_not_completed": 9
+      },
+      "unverified_pairs": 0,
+      "wins": 44
+    },
+    "both_audiences_meet_criterion": false,
+    "expert": {
+      "candidate_preference": {
+        "ci95": [
+          0.45161290322580644,
+          0.7894736842105263
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.5609756097560976,
+        "families": 7,
+        "n": 41,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "coverage": 0.8723404255319149,
+      "losses": 9,
+      "noninferiority": {
+        "delta": {
+          "baseline": 1,
+          "candidate": 3,
+          "ci95": [
+            0.0,
+            0.061224489795918366
+          ],
+          "degenerate": false,
+          "descriptive_only": true,
+          "estimate": 0.0425531914893617,
+          "families": 7,
+          "improved": 3,
+          "n": 47,
+          "replicates": 10000,
+          "seed": 20261213,
+          "worsened": 1
+        },
+        "limitations": [
+          "incomplete_audit",
+          "unverified_inputs",
+          "few_families"
+        ],
+        "margin": 0.05,
+        "result": "inconclusive"
+      },
+      "routing": {
+        "ambiguous": 2,
+        "correct": 39,
+        "unobservable": 6
+      },
+      "skill_correct": {
+        "ci95": [
+          0.7333333333333333,
+          0.9629629629629629
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.8297872340425532,
+        "families": 7,
+        "n": 47,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "skill_correct_observed": {
+        "ci95": [
+          0.8181818181818182,
+          1.0
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.9512195121951219,
+        "families": 7,
+        "n": 41,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "source_not_completed": 5,
+      "ties": 18,
+      "unrated": {
+        "missing_answer": 1,
+        "source_not_completed": 5
+      },
+      "unverified_pairs": 0,
+      "wins": 14
+    },
+    "patient": {
+      "candidate_preference": {
+        "ci95": [
+          0.675,
+          0.9210526315789473
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.7976190476190477,
+        "families": 7,
+        "n": 42,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "coverage": 0.8936170212765957,
+      "losses": 5,
+      "noninferiority": {
+        "delta": {
+          "baseline": 0,
+          "candidate": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "degenerate": true,
+          "descriptive_only": true,
+          "estimate": 0.0,
+          "families": 7,
+          "improved": 0,
+          "n": 47,
+          "replicates": 10000,
+          "seed": 20261213,
+          "worsened": 0
+        },
+        "limitations": [
+          "incomplete_audit",
+          "unverified_inputs",
+          "few_families",
+          "uninformative_interval"
+        ],
+        "margin": 0.05,
+        "result": "inconclusive"
+      },
+      "routing": {
+        "correct": 43,
+        "unobservable": 4
+      },
+      "skill_correct": {
+        "ci95": [
+          0.8775510204081632,
+          1.0
+        ],
+        "degenerate": false,
+        "descriptive_only": true,
+        "estimate": 0.9148936170212766,
+        "families": 7,
+        "n": 47,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "skill_correct_observed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "degenerate": true,
+        "descriptive_only": true,
+        "estimate": 1.0,
+        "families": 7,
+        "n": 43,
+        "replicates": 10000,
+        "seed": 20261213
+      },
+      "source_not_completed": 4,
+      "ties": 7,
+      "unrated": {
+        "missing_answer": 1,
+        "source_not_completed": 4
+      },
+      "unverified_pairs": 0,
+      "wins": 30
+    },
+    "source_errors_all_questions": {
+      "format": 6,
+      "unseen_citation": 3
+    },
+    "source_not_completed_all_questions": 9
+  },
+  "strict_delta": {
+    "baseline": 20,
+    "candidate": 22,
+    "ci95": [
+      0.0,
+      0.028846153846153848
+    ],
+    "degenerate": false,
+    "descriptive_only": true,
+    "estimate": 0.017543859649122806,
+    "families": 9,
+    "improved": 3,
+    "n": 114,
+    "replicates": 10000,
+    "seed": 20261213,
+    "worsened": 1
+  }
+}

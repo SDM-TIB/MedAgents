@@ -1,0 +1,200 @@
+.researchTrace {
+  color: #4a627d;
+  font-size: 13px;
+  line-height: 1.45;
+  min-width: 0;
+  max-width: 100%;
+}
+.researchTrace summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.researchTrace summary:hover {
+  color: #185ebb;
+}
+.researchTrace summary:focus-visible {
+  outline: 2px solid #3476cf;
+  outline-offset: 3px;
+}
+.researchTrace .traceHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 26px;
+}
+.traceSymbol {
+  display: inline-flex;
+  color: #557aa7;
+}
+.traceLabel {
+  font-weight: 580;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.traceCount {
+  color: #5f738c;
+  font-size: 12px;
+}
+.researchTrace summary > svg:last-child {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.16s ease;
+}
+.researchTrace.inProgress .traceHeader {
+  color: #1956a2;
+  flex-wrap: nowrap;
+  width: 100%;
+  background: linear-gradient(95deg, #eef6ff, #f8fbff);
+  border-radius: 14px;
+  padding: 12px 15px;
+}
+.researchTrace.inProgress .traceSymbol {
+  color: #2169c7;
+}
+.traceWave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding-inline: 8px;
+}
+.traceWave i {
+  width: 3px;
+  height: 16px;
+  border-radius: 4px;
+  background: #347bdd;
+  transform: scaleY(0.38);
+  animation: trace-wave 1.3s ease-in-out infinite;
+}
+.traceWave i:nth-child(2) {
+  animation-delay: 0.11s;
+  height: 12px;
+}
+.traceWave i:nth-child(3) {
+  animation-delay: 0.22s;
+  height: 18px;
+}
+.traceWave i:nth-child(4) {
+  animation-delay: 0.33s;
+  height: 14px;
+}
+.traceWave i:nth-child(5) {
+  animation-delay: 0.44s;
+  height: 10px;
+}
+@keyframes trace-wave {
+  0%,
+  70%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.62;
+  }
+  35% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.traceList {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.traceList > li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.traceList > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  width: 1px;
+  top: 39px;
+  bottom: -9px;
+  background: #dce7f3;
+  pointer-events: none;
+}
+.traceList .toolTop,
+.traceList .traceEnd {
+  padding: 9px;
+  gap: 12px;
+}
+.traceList .toolTop:hover {
+  background: #f6f9fd;
+}
+.traceList .stepMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 10px;
+  background: #eff5fc;
+  color: #3d6c9e;
+  align-self: start;
+}
+.traceList .stepMark svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+.stepWords {
+  min-width: 0;
+  flex: 1;
+}
+.stepWords b {
+  display: block;
+  font-weight: 550;
+  color: #1c385a;
+}
+.stepWords > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: #57708c;
+  margin-top: 1px;
+}
+.traceList .toolBody {
+  padding: 0 16px 10px 50px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.traceList .toolBody ol {
+  padding-left: 17px;
+  margin: 6px 0;
+}
+.traceList .toolBody li + li {
+  margin-top: 5px;
+}
+.traceList .toolBody code {
+  display: inline-block;
+  margin: 7px 0 0;
+  color: #516c8b;
+  font-size: 11px;
+}
+.traceList .traceEnd {
+  display: flex;
+  align-items: center;
+  color: #266856;
+}
+.traceEnd .stepMark {
+  color: #25715e;
+  background: #e8f6f1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .traceWave i {
+    animation: none;
+  }
+  .researchTrace summary > svg:last-child {
+    transition: none;
+  }
+}

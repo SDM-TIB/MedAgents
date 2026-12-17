@@ -1,0 +1,97 @@
+{
+  "models": {
+    "astra": {
+      "_sha256": "1bbe006039aeea29d9ed59980401b5861a8f045919603b20ecb5e0ddd2479c96",
+      "auth": {
+        "kind": "codex_login"
+      },
+      "codex_binary": "/usr/bin/codex",
+      "display_name": "GPT-6.3 Astra",
+      "harness": "codex_cli",
+      "license": "proprietary",
+      "model_family": "openai-gpt",
+      "model_id": "gpt-6.3-astra",
+      "name": "astra",
+      "reasoning_effort": "low",
+      "revision": {
+        "kind": "hosted",
+        "verified": "2026-12-13: listed in the Codex model catalogue of codex-cli 0.177.3"
+      },
+      "role": "frontier_reference",
+      "vision": true
+    },
+    "qwen4": {
+      "_sha256": "0dc0f9d8cfc25cb0376f92c15c60485be2a2177cf32f030699d3e9c92dbacb48",
+      "display_name": "Qwen4-35B-A3B",
+      "endpoint": {
+        "api_key_env": "OPENROUTER_API_KEY",
+        "base_url": "https://openrouter.ai/api/v1",
+        "base_url_env": "CARDIOCITE_QWEN4_BASE_URL",
+        "model_id_env": "CARDIOCITE_QWEN4_MODEL_ID",
+        "provider": "openrouter"
+      },
+      "harness": "qwen_agent",
+      "license": "Apache-2.0",
+      "model_family": "alibaba-qwen",
+      "model_id": "qwen/qwen4-35b-a3b",
+      "name": "qwen4",
+      "qwen_agent": {
+        "fncall_prompt_type": "nous",
+        "generate_cfg": {
+          "extra_body": {
+            "provider": {
+              "sort": "throughput"
+            }
+          },
+          "max_input_tokens": 900000,
+          "presence_penalty": 0.0,
+          "temperature": 1.0,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "use_raw_api": true
+      },
+      "revision": {
+        "commit": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "huggingface": "Qwen/Qwen4-35B-A3B",
+        "kind": "open_weights",
+        "verified": "2026-12-13: Hugging Face API; served on OpenRouter as qwen/qwen4-35b-a3b"
+      },
+      "role": "open_candidate",
+      "vision": true
+    }
+  },
+  "seed": 20261213,
+  "budget": {
+    "bash": {
+      "default_timeout_s": 60,
+      "max_attached_images": 4,
+      "max_file_bytes": 268435456,
+      "max_output_chars": 20000,
+      "max_timeout_s": 300
+    },
+    "images": {
+      "format": "png",
+      "max_side_px": 2000
+    },
+    "kill_grace_s": 10,
+    "rag": {
+      "image_pages": 3,
+      "text_pages": 10
+    },
+    "read_page": {
+      "max_neighbors": 2
+    },
+    "search": {
+      "calls": 12,
+      "timeout_s": 120,
+      "top_k": 10
+    },
+    "version": 1,
+    "wall_clock_s": 900
+  },
+  "jobs": 4,
+  "stage": "s3",
+  "skills": "auto",
+  "audience_hint": false
+}

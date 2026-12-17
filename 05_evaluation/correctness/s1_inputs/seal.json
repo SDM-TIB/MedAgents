@@ -1,0 +1,17 @@
+{
+  "arms": {
+    "astra": "62be35d8fc37eab27381eed09b44661dad0a6839471e4ce2516b8765d44c1ac8",
+    "qwen4": "48f0f7735bacd0a353c2be1e16d538bb84e59bb843b4ba63098ecaaef4367259"
+  },
+  "comparisons": {
+    "paired": {
+      "baseline": "qwen4",
+      "candidate": "astra",
+      "skills": true
+    }
+  },
+  "filtered_sha256": "95afbcbd3ffb3fa68be59e5608a94365b05fa898f9c3aa8d957f2a7c8613a285",
+  "judge_provider": "gemma-openrouter",
+  "lock_sha256": "d23f8e348150d904e178f2b040780df7ab7da757f88e82e59d8adba87ccc7a6e",
+  "protocol_sha256": "e6f31597af01c247068342f7776f971a69ea5ad13c39306c38789bba12fa1160"
+}

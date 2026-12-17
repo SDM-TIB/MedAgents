@@ -1,0 +1,55 @@
+{
+  "dev": {
+    "distinct_evidence_images": 43,
+    "families": 9,
+    "figure_pairs": 8,
+    "formulations": 102,
+    "pairs": 51,
+    "pairs_by_origin": {
+      "brink": 26,
+      "gap": 10,
+      "kg_figure": 8,
+      "kg_multihop": 7
+    },
+    "primary_pairs": 41
+  },
+  "overall": {
+    "distinct_evidence_images": 90,
+    "families": 18,
+    "figure_pairs": 16,
+    "formulations": 216,
+    "pairs": 108,
+    "pairs_by_origin": {
+      "brink": 57,
+      "gap": 20,
+      "kg_figure": 16,
+      "kg_multihop": 15
+    },
+    "primary_pairs": 88
+  },
+  "screening": {
+    "closed_book": 3,
+    "invalid_review_format": 21,
+    "locator": 4,
+    "missing_second_page": 1,
+    "not_graphical": 12,
+    "reader": 5,
+    "target_coverage": 3,
+    "two_negative_readers": 20,
+    "two_readers": 88
+  },
+  "test": {
+    "distinct_evidence_images": 47,
+    "families": 9,
+    "figure_pairs": 8,
+    "formulations": 114,
+    "pairs": 57,
+    "pairs_by_origin": {
+      "brink": 31,
+      "gap": 10,
+      "kg_figure": 8,
+      "kg_multihop": 8
+    },
+    "primary_pairs": 47
+  }
+}

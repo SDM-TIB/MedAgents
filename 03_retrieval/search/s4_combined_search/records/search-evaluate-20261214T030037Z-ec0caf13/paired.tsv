@@ -1,0 +1,16 @@
+method	reference	stratum	n	families	delta_10	ci_low	ci_high	identity_control_for
+bm25_chunk	bm25_page	text	78	8	0.025641025641	-0.0227272727273	0.0555555555556	
+bm25_context	bm25_chunk	text	78	8	0.0384615384615	0.00909090909091	0.0833333333333	
+bm25_en_page	bm25_page	text	78	8	0	-0.0285714285714	0.0625	
+bm25_en_chunk	bm25_chunk	text	78	8	0.00641025641026	-0.0141509433962	0.0652173913043	
+bm25_en_caption	bm25_caption	figure	16	5	-0.0625	-0.25	0	
+dense_chunk	dense_page	text	78	8	0.0448717948718	-0.06	0.127358490566	
+dense_context	dense_chunk	text	78	8	-0.0705128205128	-0.219512195122	0.0288461538462	
+dense_image	dense_page	text	78	8	0.0192307692308	-0.0576923076923	0.0694444444444	
+dense_crop	dense_image	figure	16	5	0.1875	0	0.291666666667	
+dense_crop	dense_caption	figure	16	5	0.3125	0.0714285714286	0.6	
+late_chunk	late_page	text	78	8	-0.025641025641	-0.0609756097561	-0.00454545454545	
+late_context	late_chunk	text	78	8	0.00641025641026	0	0.0277777777778	
+late_image	late_page	text	78	8	-0.00641025641026	-0.0364583333333	0.0441176470588	
+late_crop	late_image	figure	16	5	0.0625	0	0.136363636364	
+late_crop	late_caption	figure	16	5	0.1875	0	0.5	

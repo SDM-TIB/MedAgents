@@ -1,0 +1,675 @@
+body.inChat {
+  background: #cae3fa;
+}
+body .sky,
+body.inChat > .sky {
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background:
+    linear-gradient(165deg, #b3dcff1c, #e9f4ff33),
+    url(/sky.svg) center center/cover no-repeat,
+    #cce5ff;
+}
+#workspace,
+.launch {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#workspace {
+  padding: clamp(18px, 5vh, 68px) clamp(22px, 6vw, 120px);
+}
+.launch {
+  position: fixed;
+  inset: 0;
+  padding: 24px;
+  overflow: auto;
+}
+.launchCard,
+.shell,
+#gate {
+  border: 1px solid #ffffffeb;
+  box-shadow:
+    0 32px 85px -28px #1739604a,
+    0 6px 22px #214a7512,
+    0 0 0 6px #ffffff42;
+  backdrop-filter: blur(26px) saturate(130%);
+}
+.launchCard,
+#gate {
+  text-align: center;
+  max-width: 680px;
+  background: #ffffffb8;
+  border-radius: 34px;
+  padding: clamp(24px, 5vw, 56px);
+  margin: auto;
+}
+.launchCard {
+  width: min(100%, 500px);
+}
+.launchCard img {
+  margin-bottom: 20px;
+  filter: drop-shadow(0 8px 13px #165cb33d);
+}
+.launchCard h1,
+#gate h1 {
+  font:
+    500 clamp(32px, 3.8vw, 54px)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 16px auto;
+  text-wrap: balance;
+}
+.launchCard p {
+  font-size: 16px;
+  color: #405874;
+  margin: 14px auto 28px;
+  text-wrap: balance;
+}
+.launchCard .primary,
+.launchProgress {
+  border-radius: 40px;
+  padding: 13px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+}
+.launchProgress {
+  color: #1854a2;
+  background: #e4f0ff;
+}
+.cancelStart {
+  display: block;
+  margin: 18px auto 0;
+  color: #44617f;
+}
+body:not(.inChat) main {
+  margin: auto;
+  flex: none;
+  padding: 32px 0 64px;
+}
+#gate .marks {
+  padding: 6px 15px;
+  border: 1px solid #ecf1f8;
+}
+.shell {
+  position: relative;
+  width: min(100%, 1340px);
+  height: min(100%, 980px);
+  min-height: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffffffbd;
+}
+#workspace {
+  grid-template-rows: minmax(0, 1fr);
+}
+.shell .rail {
+  background: #edf5fcaf;
+  border-color: #dbe5ef;
+  padding: 0 16px;
+}
+.shell .railBrand {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  height: 72px;
+}
+.railBrand > svg {
+  color: #df506a;
+  width: 22px;
+  height: 22px;
+}
+.stage,
+.stage:has(.welcome) {
+  background: #ffffffef;
+}
+.stage:has(.welcome) {
+  background: linear-gradient(#f7fbffeb, #ffffff 78%);
+}
+.stage .top {
+  height: 72px;
+  border-bottom: 1px solid #e6edf5;
+  padding: 0 clamp(16px, 2.4vw, 36px);
+  background: #ffffffbb;
+}
+.contact,
+.contact > span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+}
+.contact {
+  font-weight: 620;
+  font-size: 16px;
+  letter-spacing: -0.035em;
+  line-height: 1.28;
+}
+.contact small {
+  display: block;
+  font-weight: 450;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #63768d;
+  margin-top: 2px;
+}
+.contact > span:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background: #15ab77;
+  border: 2px solid white;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.top .phone {
+  margin-left: auto;
+  background: #1757ac;
+  color: white;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 9px 18px;
+  border-radius: 22px;
+  box-shadow: 0 3px 8px #204a861c;
+}
+.top .phone:hover {
+  background: #104793;
+  color: white;
+}
+.top .power {
+  margin: 0;
+  padding: 10px;
+  font-size: 0;
+  gap: 0;
+  color: #58708d;
+  background: transparent;
+}
+.top .power i {
+  display: none;
+}
+.top .power:hover {
+  color: #ae3e49;
+  background: #fff2f4;
+}
+.pulseLine {
+  height: 57px;
+  display: grid;
+  place-items: center;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 25%,
+    black 46% 54%,
+    transparent 75%
+  );
+}
+.pulseLine svg {
+  width: 295px;
+  max-width: 100%;
+  height: 57px;
+  stroke: #e85571;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.welcome h1 {
+  font:
+    500 clamp(32px, 3.55vw, 52px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.052em;
+  max-width: 540px;
+  margin: 17px auto 14px;
+}
+.suggestions button {
+  box-shadow: 0 4px 14px #2b507408;
+  border-color: #e1e9f3;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+.suggestions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px #17457910;
+}
+.suggestions button:nth-child(3) svg:first-child {
+  color: #d84664;
+}
+.dock {
+  padding-bottom: 20px;
+}
+.compose {
+  box-shadow:
+    0 5px 25px #2549770d,
+    0 1px 5px #2549770b;
+}
+.sourceStrip {
+  display: flex;
+  gap: 12px;
+  overflow: auto;
+  padding: 8px 2px 12px;
+  scroll-snap-type: x proximity;
+}
+.sourceCard {
+  flex: 0 0 min(340px, 90%);
+  min-width: 0;
+  border: 1px solid #dfe8f3;
+  border-radius: 16px;
+  background: #f8fbff;
+  padding: 13px;
+  scroll-snap-align: start;
+}
+.sourceCard:only-child {
+  flex-basis: 100%;
+}
+.sourceCard .sourceHead {
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.sourceHead img {
+  width: 44px;
+  height: 59px;
+  object-fit: contain;
+  background: white;
+  box-shadow: 0 2px 5px #133c6420;
+  border-radius: 4px;
+}
+.sourceHead span {
+  min-width: 0;
+  flex: 1;
+}
+.sourceHead b,
+.sourceHead small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.sourceHead b {
+  font-weight: 580;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.sourceHead small {
+  font-size: 12px;
+  color: #557191;
+  margin-bottom: 4px;
+}
+.sourceCard .quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font:
+    15px/1.5 Georgia,
+    serif;
+  color: #445976;
+  margin-top: 10px;
+  text-align: left;
+  border-left: 2px solid #aacaed;
+  padding-left: 10px;
+  overflow-wrap: anywhere;
+}
+.gridScroll {
+  overflow: auto;
+  max-height: 210px;
+}
+.gridScroll table {
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.gridScroll caption {
+  text-align: left;
+  color: #536d88;
+  margin: 10px 0;
+}
+.gridScroll th,
+.gridScroll td {
+  border: 1px solid #dce5f1;
+  padding: 6px;
+  min-width: 85px;
+}
+.sourceCard .openTable {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #18549a;
+}
+dialog.voiceRoom {
+  width: min(475px, 94vw);
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+  border-radius: 30px;
+  color: #172e50;
+  background:
+    linear-gradient(#eff7ff4a, #fff 68%),
+    url(/sky.svg) center top/cover;
+}
+.voiceRoom::backdrop {
+  background: #0b24475c;
+  backdrop-filter: blur(10px);
+}
+.duration {
+  font-weight: 570;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.voiceMark {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fffc;
+  margin: 36px auto 22px;
+  box-shadow:
+    0 0 0 11px #ffffff63,
+    0 12px 30px #245a9921;
+}
+.voiceMark.active {
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    box-shadow:
+      0 0 0 16px #75bafe66,
+      0 0 0 27px #fff7;
+  }
+}
+.voiceRoom h2 {
+  font:
+    500 29px/1.15 Georgia,
+    serif;
+  margin: 12px auto;
+}
+.voiceRoom .captions {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 21vh;
+  min-height: 65px;
+  color: #31496a;
+}
+.voiceRoom form {
+  background: white;
+  border: 1px solid #d8e2f0;
+  display: flex;
+  align-items: center;
+  border-radius: 18px;
+  padding: 5px;
+  margin: 18px auto 10px;
+}
+.voiceRoom input {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+}
+.voiceRoom small {
+  font-size: 12px;
+  color: #5a6e85;
+  display: block;
+  text-wrap: balance;
+}
+.callControls {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 24px 0 0;
+}
+.voiceRoom button {
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  background: #edf3fa;
+  color: #173c6d;
+}
+.voiceRoom button:disabled,
+.phone:disabled {
+  opacity: 0.5;
+}
+.voiceRoom button[aria-pressed="true"],
+.voiceRoom form button {
+  color: white;
+  background: #1858b1;
+}
+.voiceRoom .hang {
+  background: #cf3344;
+  color: white;
+  width: 66px;
+  border-radius: 30px;
+}
+.voiceRoom svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 900px) {
+  .shell .rail {
+    flex-basis: 215px;
+    width: 215px;
+  }
+}
+@media (max-width: 760px) {
+  #workspace {
+    padding: 10px 7px;
+  }
+  .shell {
+    border-radius: 20px;
+    box-shadow: 0 0 0 3px #ffffff6b;
+  }
+  .shell .rail {
+    background: #f4f8fc;
+    width: min(280px, 86vw);
+  }
+  .stage .top {
+    height: 61px;
+    padding: 0 12px;
+  }
+  .top .phone {
+    font-size: 0;
+    gap: 0;
+    padding: 10px;
+  }
+  .top .power {
+    padding: 9px;
+  }
+  .contact {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .contact small {
+    font-size: 11px;
+  }
+  .pulseLine {
+    height: 40px;
+    mask-image: linear-gradient(90deg, transparent, black 45% 55%, transparent);
+  }
+  .pulseLine svg {
+    height: 40px;
+    width: 210px;
+  }
+  .dock {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #gate {
+    border-radius: 24px;
+    padding: 24px 15px;
+  }
+  body:not(.inChat) main {
+    padding: 15px 0 32px;
+  }
+  #gate .marks {
+    gap: 8px;
+    padding: 6px;
+  }
+  #gate .marks img {
+    max-width: 16vw;
+  }
+}
+@media (max-height: 700px) {
+  .pulseLine {
+    display: none;
+  }
+  .welcome h1 {
+    font-size: 31px;
+    margin: 8px auto;
+  }
+  .welcome p {
+    margin-bottom: 14px;
+  }
+  .welcome {
+    padding-block: 12px;
+  }
+  .compose textarea {
+    min-height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voiceMark.active,
+  .spin {
+    animation: none;
+  }
+  .suggestions button:hover {
+    transform: none;
+  }
+}
+.top .audioBtn {
+  margin: 0;
+  border: 1px solid #d5e0ee;
+  background: white;
+  color: #1c548d;
+  padding: 10px;
+}
+.top .audioBtn:hover {
+  background: #e5f1ff;
+  color: #18549a;
+}
+.voiceRoom.videoRoom {
+  width: min(94vw, 630px);
+  padding: 16px 22px 18px;
+  background: #f8fbff;
+}
+.videoRoom .duration {
+  padding: 0 0 12px;
+}
+.videoRoom h2 {
+  font-size: 21px;
+  margin: 12px auto 4px;
+}
+.videoRoom .captions {
+  min-height: 0;
+  max-height: 12dvh;
+  font-size: 14px;
+}
+.videoRoom form {
+  margin-top: 12px;
+}
+.videoRoom .callControls {
+  margin-top: 14px;
+}
+.videoTile {
+  height: clamp(195px, 39dvh, 410px);
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+  background: #142b48;
+}
+.videoTile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.videoLobby {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background:
+    linear-gradient(#17386366, #123961bf),
+    url(/sky.svg) center/cover;
+  color: white;
+}
+.videoLobby strong {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.videoLobby span {
+  font-size: 14px;
+  max-width: 380px;
+  text-wrap: balance;
+  padding: 0 10px;
+}
+.voiceRoom .videoLobby button,
+.voiceRoom .enableAudio,
+.voiceRoom .callSource {
+  width: auto;
+  border-radius: 24px;
+  padding: 8px 18px;
+  font-size: 14px;
+  height: auto;
+  font-weight: 600;
+  background: white;
+  color: #164985;
+}
+.voiceRoom .callSource {
+  background: #e6eff9;
+  margin-top: 8px;
+}
+.aiTag,
+.voiceRoom .enableAudio {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+}
+.aiTag {
+  background: #102743bd;
+  color: white;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 16px;
+}
+.voiceRoom .enableAudio {
+  left: auto;
+  right: 12px;
+}
+@media (max-height: 720px), (max-width: 480px) {
+  .videoRoom.voiceRoom {
+    padding: 12px;
+  }
+  .videoLobby {
+    gap: 7px;
+  }
+  .videoLobby img {
+    width: 30px;
+  }
+  .videoLobby strong {
+    font-size: 19px;
+  }
+  .videoLobby span {
+    font-size: 12px;
+  }
+  .videoRoom .duration {
+    padding-bottom: 7px;
+  }
+  .stage .top {
+    gap: 5px;
+  }
+}

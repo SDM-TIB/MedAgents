@@ -1,0 +1,22 @@
+{
+  "all_checks_passed": true,
+  "lineage_covers_all_2780_occurrences": true,
+  "lookup_covers_all_2392_source_webps": true,
+  "pages_cover_all_2391_unique_renders": true,
+  "pages_cover_all_2392_source_webps": true,
+  "printed_page_anchor_3620_verified": true,
+  "segment_plan_partitions_2780_primary_pages": true,
+  "shared_pages_primary_main_and_additional_refs_documented": true,
+  "source_occurrences_verified": true,
+  "source_pdfs_verified": true,
+  "split_pdf_determinism_verified": true,
+  "split_pdf_render_fidelity_verified": true,
+  "sqlite_exact_4_tables": true,
+  "sqlite_foreign_keys_ok": true,
+  "sqlite_integrity_ok": true,
+  "sqlite_page_ocr_empty": true,
+  "unique_webp_sequences_match_written_pdfs": true,
+  "zero_cross_family_exact_image": true,
+  "zero_cross_family_rendered_pixel": true,
+  "zero_cross_family_split_origin": true
+}

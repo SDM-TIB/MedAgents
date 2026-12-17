@@ -1,0 +1,5 @@
+# Step 5 v1 · repeated test evaluation
+
+Before review, freeze the 114 entries and their references under benchmark/LOCK.sha256. This test split was previously used (P7). No tuning or selection. Two separate fresh-session runs on the same eligible items, Qwen4-35B-A3B and GPT-6.3 Astra Low, fixed 4A iteration 3 prompt, skills and budget, native isolated settings, live search with ten texts and three images, no prior history. Use the existing P5 v2 automated correctness rule including abstentions. Format errors fail. Evaluate paired changes with family bootstrap intervals and report errors.
+
+Audit without model outputs before generation. Exclude only an unambiguous demonstrable contradiction, a broken question with no valid interpretation or a clearly incorrect reference established from its primary source. Retain deliberate evidence gaps, difficult or imprecise but interpretable wording and ambiguous concerns. Record IDs before generation. No edits to locked sources. This is a new repeated analysis, not an independent first evaluation.

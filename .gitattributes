@@ -1,0 +1,8 @@
+# Byte-for-byte protocol, data and script fingerprints must survive Windows checkouts.
+* -text
+*.jar binary
+*.gz binary
+*.npy binary
+*.xlsx binary
+*.png binary
+*.jpg binary

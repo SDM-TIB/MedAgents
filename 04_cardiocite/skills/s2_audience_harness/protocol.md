@@ -1,0 +1,7 @@
+# Experiment 4A · Reader inferred from wording
+
+Exploratory development analysis, version 1. The target is the intended register of the benchmark wording, not a person's identity. Use the same 101 development questions as 3B, including 20 evidence gaps. Keep the 51 expert and 50 patient wordings. One patient wording was removed previously for a figure-path issue. Paired wordings share seeds and nine document families, so report descriptive results only.
+
+Send a fresh session per question with the exact question, two skill names and descriptions and one optional load_skill tool. Shuffle question order and balance catalogue order independently of labels using seed 20261216. Never send IDs, audience labels, references, previous output, clinical evidence or the authoring examples. Use one attempt, temperature 0, up to 1024 generated tokens. Limit concurrency to four and stop submitting on transport failure. No retrieval or answer generation.
+
+Record a selection only after a single valid tool request and successful local file read with matching digest. Multiple requests are ambiguous. Missing, invalid and ambiguous outputs remain failures in the denominator. Report per-class precision, recall and F1, macro-F1, accuracy, coverage and counts by decision. A correct load does not establish that the agent followed the skill or improved an answer. No preference, clinical correctness or human assessment is part of 4A.

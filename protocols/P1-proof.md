@@ -1,0 +1,22 @@
+# P1. Supplemental PDF detail check
+
+## Version 1.2. Closed set of inspections
+
+The additional pass ended at 22:00 UTC on 13 December 2026. All 2,392 images have an initial visual merge under P1-merge. Use the already completed decisions for the 41 images in P1-inspection.tsv. This includes 22 pilot images and 19 completions from a stopped batch. No subsequent model pass is required or permitted in this study. Verify the register against the private decision files and verify every primary or supplemental program against its source and original crops. A new reconstruction may have different model outputs and must use its own versioned register. A stored inspection is evidence of input receipt and a model judgment only.
+
+## Procedure used on the 41 inspected images
+
+The original plan for a second pass followed an omission of explanatory prose during the technical audit. The procedure below describes the completed inspections only.
+
+1. Open a new local CLI session with `gpt-6.1-terra`, medium effort, original WebP, three transcriptions with block geometry, draft program and four overlapping magnified tiles. Keep the document assignment and deduplicate only exact image hashes. Supply no question, answer key or benchmark output. Re-render the source PDF using its original SHA-256 and one-based page address. Require the catalog RGB digest at 1,100 pixels before rendering the same PDF at 2,200 pixels wide. Use the four rectangles from `proof.py`, spanning 0–54% and 46–100% on both axes. The added top strip is outside the source. It carries a position and deterministic five-digit check number transmitted visually only.
+2. Require the reading of all four check numbers, a short printed anchor or explicit no-text description per view, and separate coverage, table and graphic checks. Show geometry warnings where the sum of text intersections is below 42% of a candidate area. This heuristic prompts inspection only. Allow three further targeted details at PDF resolution or sandbox tool calls and up to two format corrections. Do not reveal missing check numbers in error messages. These checks confirm receipt and a model report, not completeness or human accuracy.
+3. Accept the draft or replace the entire editing program. Preserve the draft, raw model decisions, visual-input fingerprints and new layout separately. Mark unresolved readings. Store all crops in the coordinates of the original WebP. Validate source and receipt bindings, program replay, all coordinates, page identity and crop pixels. Retry technical failures in fresh runs, never resample a valid decision.
+4. The known omission and a small set of varied drafts form the technical integration check. They remain part of the census if the same checks pass. No model selection or estimate of improvement is based on this check. Report counts for kept, replaced, unresolved, technical failures and missing views. Shared draft and review model families preclude a claim of independent validation.
+
+The technical samples use explicit image identifiers. Input validation, publication and program replay are deterministic. Hosted generation can vary.
+
+## Reading order in the searchable view, version 1.1
+
+The ten-image technical check includes the example on slide 6. The model's provisional file links were sequential, page-local inventory references appended to the text. In the export, place each crop once in the ordered layout and insert its Markdown reference at the same position. Use a printed label from the caption or an unnumbered description. Associate an image with a graphic block when their intersection covers at least 45% of the smaller box. Failing that, check for a shared region (50%), an explicit caption, the next lower block in the same column, then the end. Count these choices in the materialization run. Keep searchable prose in shared regions and leave unsupported image descriptions out of the text.
+
+A local numbered heading may inherit an exact numbered ancestor from earlier consecutive pages of the same PDF. Require the ancestor in the preceding section metadata and in the page transcript. Clear conflicts, discontinuities and document transitions. Keep the parent page ID in the placement log. No unprinted parent is invented. This is a geometric and structural heuristic; the page-level visual decisions stay unchanged. The SQLite rows and the run's page_ocr.jsonl are the authoritative search view.

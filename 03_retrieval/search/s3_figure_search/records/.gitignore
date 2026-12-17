@@ -1,0 +1,16 @@
+# Generated from INDEX.tsv. Tracked: files marked kept_in=git. Everything else stays local.
+/*
+!/.gitignore
+!/INDEX.tsv
+!/20261213T234025Z-figure-index-d26dedef5c/
+/20261213T234025Z-figure-index-d26dedef5c/*
+!/search-figure-diagnostic-20261214T030226Z-76c91b3b/
+/search-figure-diagnostic-20261214T030226Z-76c91b3b/*
+!/20261213T234025Z-figure-index-d26dedef5c/manifest.json
+!/20261213T234025Z-figure-index-d26dedef5c/start.json
+!/20261213T234025Z-figure-index-d26dedef5c/summary.json
+!/search-figure-diagnostic-20261214T030226Z-76c91b3b/coverage.json
+!/search-figure-diagnostic-20261214T030226Z-76c91b3b/manifest.json
+!/search-figure-diagnostic-20261214T030226Z-76c91b3b/paired.tsv
+!/search-figure-diagnostic-20261214T030226Z-76c91b3b/scores.tsv
+!/search-figure-diagnostic-20261214T030226Z-76c91b3b/start.json

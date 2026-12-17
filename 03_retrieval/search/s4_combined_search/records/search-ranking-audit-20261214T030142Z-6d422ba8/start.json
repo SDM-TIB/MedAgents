@@ -1,0 +1,79 @@
+{
+  "abort": null,
+  "commit": "4674ccf8b70b29876f8b262a8d25bab1a9bea679",
+  "cpu_count": 8,
+  "inputs_sha256": {
+    "checkers": {
+      "lexical_check.py": "2e6dfa85087a8985404e411af1a1ca72e17713ec43ffe0bb168e6a67624f2941",
+      "p2_full_check.py": "593373be140fd3fc8a2d6aed31db1da7b759b02c94180f91ab3bef7fac27a388",
+      "p2_ranking_check.py": "b3485a26a1631f6c91300e199777319fd0f0d5fcadd395d31555ace595b13446"
+    },
+    "evaluation": "c3f8df59cc3d12027335874eb0d28fc93b325e353e2929e88b19ae13c3ecb0c3",
+    "index": "dd1d71c10e61cd25e545ce9f5f8ec16d7e0239d67645c1c15ffe3db7f7204509",
+    "source": {
+      "code": {
+        "retrieval/__init__.py": "5e76435471befae5fd647ec6adf5291032d4a53e69d9ac3ee7b7995b5206f0b8",
+        "retrieval/__main__.py": "f8dfa889c1253212eb2e3aa717345d82859fe84366f8a52a439ec9c8f62d655d",
+        "retrieval/adapter.py": "fa14e88bb17c162003b89b5d1c6070435c155d44ecc216a57e0ec63812a2c5ee",
+        "retrieval/channels/__init__.py": "1eabe38d062dc3d003f257f02f07076d781ceec7e8c08703b6e56b4664a64828",
+        "retrieval/channels/bm25.py": "cb4968c3fb254d449c0aa78c79156f2c88fef45e2b608bc00ac31ea848afcb6e",
+        "retrieval/channels/fusion.py": "54f1b9331349d73a2acfd234051874eabb0630d846f6316d040aa954b1cb5769",
+        "retrieval/channels/image_emb.py": "38b152e2378f0ecb7f48dc0e989ef0e22c1dbff1483c55b7278b2d3dbd669710",
+        "retrieval/channels/text_emb.py": "4c4e0d67320cd5e46b9c628853be8d87ea4831ac629ce696cf66e1c68e5d557c",
+        "retrieval/corpus.py": "aad0dcf47c3264942bd1aac2e2fc0a000c87cc30c0967703f0e8b98a0bfe9785",
+        "retrieval/enrichment.py": "ce689897e98edd696172c204a57c000ad1da321de471ad774283719f75b8a3f6",
+        "retrieval/gpu/__init__.py": "0a147bb24bf2d4c4760d441688307b01d05b5a28a5ccc75cc85d37accd2a5f49",
+        "retrieval/gpu/backends.py": "01886e23146dfd1de55cdaf0a2250ffd707a894b3da1abb46e0491a6c181a425",
+        "retrieval/gpu/cuda_utils.py": "d9a26299245f3a36d237938291ea29bcf6479c34c67b79551e3a00f17eb074cc",
+        "retrieval/gpu/io_schema.py": "1873cdffd6202f420c2fa1d11bc39468cb0ae189a2f6f0fd6aad480d81295bf6",
+        "retrieval/gpu/models.py": "7045ebcb6b3baf7d19bbbdf61d8d35a97d8ba1d24255b54a3a459483eca68e01",
+        "retrieval/gpu/scoring.py": "aa829154db6c12239d1d5736bcf38c3355e514e34a342ccd2daac7b0a5b06daf",
+        "retrieval/gpu/storage.py": "6949785d43575419befc1b6ae39023693dd6197b98803ee11f556e091f0eee04",
+        "retrieval/gpu/worker.py": "e617324b0536395870ee1df77e1f8ec219477abeb1ba83c99bca7bd2e71fd867",
+        "retrieval/live.py": "85db4349a542bd9ef41f9064047bc2db0784ee2ce41d4bf9833eb0241acb813e",
+        "retrieval/metrics.py": "8982b83c252d8ef27698cc30cd2401b78a3795064bde5048418823836e8ba4e0",
+        "retrieval/partial.py": "a865ae3f3b93e53165ca63c72aa0d78289d64a8e2f8bef9de7f40a1906e4a2f6",
+        "retrieval/pipeline.py": "f399dfb70505abcee9611363b7ac5e734470c3daf73971c2be5e2831190259ac",
+        "retrieval/records.py": "5026167cec8d5e3e51ba4eb396666915999d6b6ed8db2d209de78b985818f0b9",
+        "retrieval/translation.py": "8609c0b51e03877b8e2da2e75addb232076e2af5f6c7814677af43d4c0179f00"
+      },
+      "files": {
+        "benchmark/LOCK.sha256": "d23f8e348150d904e178f2b040780df7ab7da757f88e82e59d8adba87ccc7a6e",
+        "benchmark/dev.jsonl": "e5d3dbcb5f7421a8925ef43cf2ba1feebec67e1e3c27acec63da53f10f685ddc",
+        "build/corpus/corpus.sqlite": "4e38be6401849d5f4a429aa0b6f8ba9219c44ead5692a19199d25094c41c9f37",
+        "corpus/documents.tsv": "01ef2d682d23282b5d974b1b7e2bfa48f319646ec9de902fae641552be8a0713",
+        "corpus/families.tsv": "a02c6d5d3361ea58873f38d69afdcef2aea0d3f3a0340deffb0cdf642ca065c1",
+        "corpus/pages.tsv": "6dc56c89731e9a7a64f409b432c570b5c57d8c4a5ed3972410b221b2e603e28e",
+        "protocols/P2.md": "f936ac0b0a8cac2b28e7cdf8cd49d8b505388a2134d5a7fb32ed0c18989db93b",
+        "protocols/P2.sha256": "13f7b0ee5367a3f59d0485a0d040d31cac2da7a410dd5e7938b6f7d01cdfb118"
+      }
+    }
+  },
+  "parameters": {
+    "evaluation": "search-evaluate-20261214T030037Z-ec0caf13",
+    "fusions": {
+      "rrf+bm25_context+dense_crop+late_page": [
+        "bm25_context",
+        "dense_crop",
+        "late_page"
+      ],
+      "rrf+bm25_context+late_page": [
+        "bm25_context",
+        "late_page"
+      ],
+      "rrf+dense_crop+late_page": [
+        "dense_crop",
+        "late_page"
+      ]
+    },
+    "index": "search-prepare-20261214T002228Z-136ccbf1",
+    "selection": false
+  },
+  "phase": "ranking-audit",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.12.16",
+  "run_id": "search-ranking-audit-20261214T030142Z-6d422ba8",
+  "schema": "cardiocite-p2-v1",
+  "seed": 20261213,
+  "started": "2026-12-14T03:01:42+00:00"
+}

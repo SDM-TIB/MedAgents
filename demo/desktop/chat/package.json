@@ -1,0 +1,20 @@
+{
+  "name": "chat",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "esbuild main.jsx --bundle --minify --jsx=automatic --outfile=../web/app.js --legal-comments=linked && node -e \"require('fs').copyFileSync('elements/LICENSE','../web/AI-Elements-LICENSE.txt')\""
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@radix-ui/react-collapsible": "^1.2.4",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "use-stick-to-bottom": "^1.1.6"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

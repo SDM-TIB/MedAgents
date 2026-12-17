@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "all_checks_passed": true,
+    "lineage_covers_all_2780_occurrences": true,
+    "lookup_covers_all_2392_source_webps": true,
+    "pages_cover_all_2391_unique_renders": true,
+    "pages_cover_all_2392_source_webps": true,
+    "printed_page_anchor_3620_verified": true,
+    "segment_plan_partitions_2780_primary_pages": true,
+    "shared_pages_primary_main_and_additional_refs_documented": true,
+    "source_occurrences_verified": true,
+    "source_pdfs_verified": true,
+    "split_pdf_determinism_verified": true,
+    "split_pdf_render_fidelity_verified": true,
+    "sqlite_exact_4_tables": true,
+    "sqlite_foreign_keys_ok": true,
+    "sqlite_integrity_ok": true,
+    "sqlite_page_ocr_empty": true,
+    "unique_webp_sequences_match_written_pdfs": true,
+    "zero_cross_family_exact_image": true,
+    "zero_cross_family_rendered_pixel": true,
+    "zero_cross_family_split_origin": true
+  },
+  "counts": {
+    "documents": 230,
+    "families": 40,
+    "lineage_rows": 2780,
+    "page_ocr": 0,
+    "pages": 2415,
+    "shared_page_references": 4
+  },
+  "created_utc": "2026-12-13T20:42:49Z",
+  "outputs": {
+    "build/corpus/corpus.sqlite": {
+      "bytes": 3354624,
+      "sha256": "f86fe7e3c6fe24fd6a64122e026b3e7b16421772c91208397d81ea47cc8f090d"
+    },
+    "build/corpus/documents.tsv": {
+      "bytes": 88009,
+      "sha256": "01ef2d682d23282b5d974b1b7e2bfa48f319646ec9de902fae641552be8a0713"
+    },
+    "build/corpus/families.tsv": {
+      "bytes": 9781,
+      "sha256": "a02c6d5d3361ea58873f38d69afdcef2aea0d3f3a0340deffb0cdf642ca065c1"
+    },
+    "build/corpus/id_lookup.json": {
+      "bytes": 4214398,
+      "sha256": "76ca3ab1661219d9186edfb1b32e96ab9d2c9f0b1e134e4cb4e3c458c467ab9f"
+    },
+    "build/corpus/insert_regions.json": {
+      "bytes": 3993,
+      "sha256": "2065de3d5bfc4d4d4af88b0e22d12959102210ec536e061680382999a66d3f57"
+    },
+    "build/corpus/page_lineage.jsonl": {
+      "bytes": 2982654,
+      "sha256": "b6cb1c4807d5a4b095f551c1a371efce3076addfd8e7bf5e31d8cc18d7e14fe8"
+    },
+    "build/corpus/page_lineage.tsv": {
+      "bytes": 1915427,
+      "sha256": "a5035f097a4936cdf36cbdc64517dc94d1525315c346a05978b07c30eff5b2c8"
+    },
+    "build/corpus/pages.tsv": {
+      "bytes": 1234229,
+      "sha256": "6dc56c89731e9a7a64f409b432c570b5c57d8c4a5ed3972410b221b2e603e28e"
+    },
+    "build/corpus/shared_page_references.json": {
+      "bytes": 4809,
+      "sha256": "7d046a1b5cf75c970da5fd4e923919d0602f50228294c74c8e66e9df1ff8838c"
+    },
+    "corpus/documents.tsv": {
+      "bytes": 88009,
+      "sha256": "01ef2d682d23282b5d974b1b7e2bfa48f319646ec9de902fae641552be8a0713"
+    },
+    "corpus/families.tsv": {
+      "bytes": 9781,
+      "sha256": "a02c6d5d3361ea58873f38d69afdcef2aea0d3f3a0340deffb0cdf642ca065c1"
+    },
+    "corpus/pages.tsv": {
+      "bytes": 1234229,
+      "sha256": "6dc56c89731e9a7a64f409b432c570b5c57d8c4a5ed3972410b221b2e603e28e"
+    }
+  },
+  "pdf_manifest_sha256": "5a48029e6b16a1a707b9229275a496fc5a5c2b7b793347d22bd038b4f7b12567",
+  "pipeline": "corpus/pipeline/split_dedup.py",
+  "pipeline_version": "1.0.0"
+}

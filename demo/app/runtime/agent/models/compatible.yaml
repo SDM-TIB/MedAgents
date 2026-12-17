@@ -1,0 +1,13 @@
+name: compatible
+model_family: chat-completions
+harness: qwen_agent
+model_id: qwen/qwen4-35b-a3b
+endpoint:
+  base_url: https://openrouter.ai/api/v1
+  base_url_env: CC_ENDPOINT
+  model_id_env: CC_MODEL
+  api_key_env: CC_API_KEY
+vision: true
+qwen_agent:
+  use_raw_api: true
+  generate_cfg: {}

@@ -1,0 +1,11 @@
+audience,config,blood_creatinine,eGFR,electrolytes,ACR
+expert,L1,1,1,0,0
+expert,L2,1,0,0,0
+expert,L3,1,1,0,0
+expert,A,1,1,1,1
+expert,B,1,1,1,1
+patient,L1,1,1,1,0
+patient,L2,1,0,0,1
+patient,L3,1,1,0,1
+patient,A,1,1,1,1
+patient,B,1,1,1,1

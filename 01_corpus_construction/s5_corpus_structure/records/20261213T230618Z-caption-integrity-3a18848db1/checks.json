@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "documents": 230,
+    "families": 40,
+    "figure_pages": 482,
+    "graphic_images": 477,
+    "pages": 2415,
+    "placements": 631,
+    "unique_crops": 625,
+    "unique_images": 2392
+  },
+  "database": "4e38be6401849d5f4a429aa0b6f8ba9219c44ead5692a19199d25094c41c9f37",
+  "generated_by_kind": {
+    "chart": 5,
+    "diagram": 9,
+    "document": 18,
+    "icon": 27,
+    "illustration": 17,
+    "photo": 106
+  },
+  "jsonl": "1165680370bba3b95b55a9ae6bdf5d11736bfa716a8a0987ba011849fb165406",
+  "origins": {
+    "generated": 182,
+    "printed": 368,
+    "recovered": 81
+  },
+  "other_caption_page": 9,
+  "previously_empty": {
+    "generated": 176,
+    "recovered": 70
+  },
+  "reviews": {
+    "additional": {
+      "checks": 359,
+      "detail_flag": 72,
+      "documents": 96,
+      "figure_checks": 27,
+      "pages": 96,
+      "verdicts": {
+        "clean": 44,
+        "material": 1,
+        "minor": 50,
+        "unclear": 1
+      }
+    },
+    "early": {
+      "checks": 95,
+      "documents": 20,
+      "pages": 20,
+      "verdicts": {
+        "clean": 9,
+        "material": 1,
+        "minor": 10
+      }
+    }
+  },
+  "status": {
+    "complete": 624,
+    "partial": 7
+  },
+  "unique_review_renders": 116
+}

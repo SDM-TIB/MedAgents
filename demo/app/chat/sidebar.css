@@ -1,0 +1,173 @@
+.shell .rail {
+  background: linear-gradient(155deg, #f7fbffeb, #eaf3fce8);
+  padding: 0 14px;
+}
+.shell .railBrand {
+  padding: 0 5px 0 9px;
+  height: 76px;
+}
+.railBrand img {
+  height: auto;
+  max-width: 72%;
+}
+.shell .newChat,
+.shell .searchChats {
+  display: flex;
+  justify-content: flex-start;
+  gap: 11px;
+  height: 42px;
+  width: 100%;
+  padding: 0 13px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 510;
+  flex-shrink: 0;
+}
+.shell .newChat {
+  background: #fff;
+  border: 1px solid #dce7f3;
+  box-shadow: 0 2px 6px #163b6608;
+  color: #173453;
+}
+.newChat svg,
+.searchChats svg {
+  color: #315f91;
+}
+.shell .searchChats {
+  margin: 5px 0 17px;
+  color: #395471;
+}
+.searchChats kbd {
+  font: 500 11px system-ui;
+  color: #5a718a;
+  margin-left: auto;
+}
+.shell .searchChats:hover,
+.shell .newChat:hover {
+  background: #e2eefb;
+}
+.rail .recents {
+  padding: 19px 12px 9px;
+  border-top: 1px solid #dbe6f2;
+  color: #566f8c;
+}
+.rail .thread {
+  margin: 2px 0;
+}
+.rail .thread.chosen {
+  background: #dcecff;
+  color: #124f98;
+}
+dialog.chatFinder {
+  position: fixed;
+  inset: 0;
+  margin: 0 auto;
+  top: 13dvh;
+  bottom: auto;
+  width: min(560px, calc(100vw - 28px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ffffffae;
+  border-radius: 22px;
+  background: #fff;
+  color: #152e4e;
+  box-shadow:
+    0 26px 90px #0e345438,
+    0 6px 20px #16335414;
+  text-align: left;
+  font: 15px/1.5 system-ui;
+}
+.chatFinder::backdrop {
+  background: #132f5540;
+  backdrop-filter: blur(7px);
+}
+.chatFinder svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+  color: #577291;
+}
+.chatFinder button {
+  display: flex;
+  align-items: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+.findBar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid #e6ecf4;
+  padding: 14px 16px 14px 21px;
+}
+.findBar input {
+  padding: 6px 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  font-size: 17px;
+}
+.findBar button {
+  padding: 7px;
+  background: #f0f4f9;
+  border-radius: 50%;
+}
+.matches {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(52dvh, 400px);
+  padding: 10px;
+}
+.matches [role="status"] {
+  padding: 6px 12px 10px;
+  font-size: 13px;
+  color: #576d88;
+}
+.matches .match {
+  width: 100%;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 13px;
+}
+.matches .highlighted {
+  background: #edf5ff;
+  color: #113e79;
+}
+.match span {
+  flex: 1;
+  min-width: 0;
+}
+.match strong {
+  display: block;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.match small {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+  color: #506989;
+  overflow-wrap: anywhere;
+}
+.match mark {
+  color: #063978;
+  background: #cbe4ff;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  .searchChats kbd {
+    display: none;
+  }
+  dialog.chatFinder {
+    top: 6dvh;
+  }
+  .matches {
+    max-height: 46dvh;
+  }
+}
