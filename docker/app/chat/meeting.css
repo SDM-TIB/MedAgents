@@ -300,24 +300,39 @@
   font-size: 13px;
   color: #165eb7;
 }
-.heard {
-  background: #edf5ff;
-  border-radius: 15px;
-  padding: 12px 16px;
-  max-height: 24%;
-  overflow: auto;
-  flex-shrink: 0;
+.meeting .meetBoard .callPage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 120px;
+  padding: 8px;
+  background: #edf3fa;
+  border-radius: 12px;
+  cursor: zoom-in;
 }
-.boardScroll {
-  overflow: auto;
+.callPage img {
+  position: absolute;
+  inset: 9px;
+  width: calc(100% - 18px);
+  height: calc(100% - 18px);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px #163a6026);
 }
-.boardScroll p {
-  margin: 8px 0 14px;
-  line-height: 1.55;
+.meeting .callPage svg {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 8px;
+  color: #155da6;
+  background: #fffffff2;
+  box-shadow: 0 2px 7px #11355820;
 }
-.boardScroll .sourceCard {
-  margin-bottom: 10px;
-}
+.boardNav span { margin: auto; }
+.boardNav small { margin-left: 14px; }
+.boardNav button:disabled { opacity: .38; }
 .boardNav {
   justify-content: space-between;
 }
@@ -335,22 +350,6 @@
   padding: 8px;
   border-radius: 50%;
   background: #eef4fd;
-}
-.meeting .boardScroll {
-  min-height: 0;
-}
-.meeting .meetBoard .sourceHead span {
-  min-width: 0;
-}
-.meeting .sourceHead:hover {
-  color: #105fbe;
-}
-.meeting .meetBoard p {
-  color: #203754;
-  overflow-wrap: anywhere;
-}
-.meeting .heard {
-  overflow-wrap: anywhere;
 }
 .meeting .videoLobby {
   text-align: center;

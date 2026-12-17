@@ -299,6 +299,9 @@ if (process.env.MOCK_VIDEO) {
   await pause(40);
   assert($(".meetBoard .sourceHead"));
   assert(!$(".meetBoard .quote"));
+  assert(!$(".meetBoard").textContent.includes("Voice question"));
+  assert(!$(".meetBoard").textContent.includes("Answer"));
+  assert($(".meetBoard .callPage img").src.endsWith("/result/2/p1"));
   $(".boardTitle button").click();
   await pause(40);
   assert(!$(".meetBoard"));

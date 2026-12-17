@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Avatar } from "./video";
-import { Source } from "./assets";
+import { view } from "./viewer";
 
 function stop(stream) {
   stream?.getTracks().forEach((t) => t.stop());
@@ -75,8 +75,7 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
   const [speech, setSpeech] = useState(""),
     [board, display] = useState(null),
     [position, focus] = useState(0),
-    [hidden, hide] = useState(true),
-    [question, setQuestion] = useState("");
+    [hidden, hide] = useState(true);
   const initialParent = useRef(previous?.key);
   function interrupt() {
     avatar.current?.stop();
@@ -173,14 +172,18 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
     const t = setInterval(() => time((n) => n + 1), 1000);
     return () => clearInterval(t);
   }, [ready]);
-  const claims = board?.r.claims || [],
-    claim = claims[position];
-  const hasPages = ready && claim?.pages?.some((pid) => board.r.sources?.[pid]);
+  // Keep the transcript in chat. During a call each original page appears once.
+  const claims = board?.r.claims || [];
+  const pages = [...new Set(claims.flatMap(c => c.pages || []))]
+    .filter(id => board.r.sources?.[id]);
+  const pid = pages[position];
+  const claim = claims.find(c => c.pages?.includes(pid));
+  const hasPages = ready && !!pid;
   const boardOpen = Boolean(hasPages && !hidden);
   // Spoken display commands stay inside this call. No model HTML or arbitrary URLs.
   function show(index) {
     hide(false);
-    focus(Math.max(0, Math.min(claims.length - 1, index)));
+    focus(Math.max(0, Math.min(pages.length - 1, index)));
   }
   // The PAL chooses when to call the tool. Medical content is always the
   // validated harness answer, returned directly to Tavus TTS.
@@ -207,7 +210,6 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
     display(null);
     hide(true);
     focus(0);
-    setQuestion(q.trim());
     const turn = await ask(q.trim());
     if (!alive.current || !turn) return;
     const r = turn.r;
@@ -231,7 +233,10 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
     const idx = claims.findIndex((c) =>
       normalized.includes(c.text.slice(0, 45).toLowerCase()),
     );
-    if (idx >= 0) focus(idx);
+    if (idx >= 0) {
+      const match = pages.findIndex(id => claims[idx].pages.includes(id));
+      if (match >= 0 && !claims[idx].pages.includes(pid)) focus(match);
+    }
   }
   now.current = { audio, camera };
   useEffect(() => {
@@ -266,7 +271,6 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
     if (fresh) newChat();
     else if (previous) {
       display(previous);
-      setQuestion(previous.q);
     }
     warn("");
     join(true);
@@ -441,37 +445,31 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
                   <X />
                 </button>
               </div>
-              {question && <div className="heard">{question}</div>}
-              <div className="boardScroll" key={board.id + ":" + position}>
-                {claims.length > 1 && (
-                  <div className="boardNav">
-                    <button
-                      aria-label="Previous statement"
-                      disabled={!position}
-                      onClick={() => show(position - 1)}
-                    >
-                      <ChevronLeft />
-                    </button>
-                    Statement {position + 1} of {claims.length}
-                    <button
-                      aria-label="Next statement"
-                      disabled={position === claims.length - 1}
-                      onClick={() => show(position + 1)}
-                    >
-                      <ChevronRight />
-                    </button>
-                  </div>
+              <button
+                key={board.key + pid}
+                className="sourceHead callPage"
+                aria-label={"Open original page " + board.r.sources[pid].sheet}
+                onClick={() => view(board, pid, claim, true)}
+              >
+                <img
+                  src={"/result/" + encodeURIComponent(board.key) + "/" + encodeURIComponent(pid)}
+                  alt={"PDF " + board.r.sources[pid].sheet}
+                />
+                <Maximize aria-hidden="true" />
+              </button>
+              <div className="boardNav">
+                {pages.length > 1 && (
+                  <button aria-label="Previous page" disabled={!position}
+                    onClick={() => show(position - 1)}><ChevronLeft /></button>
                 )}
-                <p>{claim.text}</p>
-                {[...new Set(claim.pages)].map((pid) => (
-                  <Source
-                    key={pid}
-                    current={claim}
-                    turn={board}
-                    pid={pid}
-                    index={Object.keys(board.r.sources).indexOf(pid)}
-                  />
-                ))}
+                <span aria-live="polite">
+                  PDF {board.r.sources[pid].sheet}
+                  {pages.length > 1 && <small>{position + 1} / {pages.length}</small>}
+                </span>
+                {pages.length > 1 && (
+                  <button aria-label="Next page" disabled={position === pages.length - 1}
+                    onClick={() => show(position + 1)}><ChevronRight /></button>
+                )}
               </div>
             </aside>
           )
