@@ -14,7 +14,7 @@ button svg,.eyebrow svg{width:19px;height:19px;fill:none;stroke:currentColor;str
 :focus-visible{outline:3px solid #3884dc;outline-offset:3px}
 header,nav,.brand,.actions,.bar,.viewerTools{display:flex;align-items:center}
 header{padding:24px clamp(18px,4vw,70px);justify-content:space-between}
-.brand img{display:block;width:166px;height:auto}.brand{font-size:22px;font-weight:650;letter-spacing:-.9px;gap:10px;text-decoration:none;color:#102e53}
+.brand img{display:block;width:38px;height:auto}.brand{font-size:22px;font-weight:650;letter-spacing:-.9px;gap:10px;text-decoration:none;color:#102e53}
 nav{gap:6px}
 nav button,.x,.viewerTools button,.utility{font-size:14px;font-weight:550;padding:9px 14px;border-radius:20px}
 nav button:hover,.x:hover,.utility:hover,.viewerTools button:hover{background:#ffffff80}
@@ -87,7 +87,7 @@ dialog::backdrop{background:#0d234759;backdrop-filter:blur(5px)}
 #image.big{width:max(155%,900px)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 -apple-system,BlinkMacSystemFont,sans-serif;padding:20px}
 @media(max-width:600px){
-header{padding:18px 15px}.brand{font-size:19px;gap:7px}.brand img{width:146px}nav button{font-size:13px;padding:8px;gap:5px}#recent{font-size:0;gap:0}nav{gap:2px}
+header{padding:18px 15px}.brand{font-size:19px;gap:7px}.brand img{width:32px}nav button{font-size:13px;padding:8px;gap:5px}#recent{font-size:0;gap:0}nav{gap:2px}
 main{margin-top:6svh;width:calc(100% - 34px)}h1{font-size:39px}p{font-size:15px}
 #composer{padding:16px;margin-top:25px;border-radius:21px}textarea{font-size:17px}
 #starters{margin-top:30px}#starters button{font-size:14px}small{font-size:12px}

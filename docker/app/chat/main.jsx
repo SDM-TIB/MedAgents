@@ -310,8 +310,15 @@ function App({ demo, started }) {
     select(c.id);
     setTimeout(() => editor.current?.focus(), 20);
   }
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const deleteDialog = useRef(null);
+  function dismissDelete() {
+    deleteDialog.current.close();
+    setPendingDelete(null);
+  }
   function remove(c) {
-    if (c.id === busy || !confirm("Delete this chat from this tab?")) return;
+    dismissDelete();
+    if (!c || c.id === busy) return;
     const next = chats.filter((x) => x.id !== c.id);
     if (!next.length) next.push(empty());
     setChats(next);
@@ -564,9 +571,27 @@ function App({ demo, started }) {
           onClick={() => setDrawer(false)}
         />
       )}
+      <dialog
+        ref={deleteDialog}
+        className="deleteDialog"
+        aria-labelledby="deleteTitle"
+        aria-describedby="deleteNote"
+        onCancel={() => setPendingDelete(null)}
+        onKeyDown={(e) => e.stopPropagation()}
+        onClick={(e) => { if (e.target === e.currentTarget) dismissDelete(); }}
+      >
+        <div>
+          <h2 id="deleteTitle">Delete chat?</h2>
+          <p id="deleteNote">This chat will be removed from this tab. You can’t undo this.</p>
+          <div className="deleteActions">
+            <button onClick={dismissDelete}>Cancel</button>
+            <button className="removeChat" onClick={() => remove(pendingDelete)}>Delete chat</button>
+          </div>
+        </div>
+      </dialog>
       <aside className="rail">
         <div className="railBrand">
-          <img src="/cardiocite.svg?v=3" alt="CardioCite" width="128" />
+          <span className="brandText"><img src="/mark.svg?v=3" width="30" height="30" alt="" />CardioCite</span>
           <button onClick={toggle} aria-label="Close sidebar">
             <PanelLeft size={18} />
           </button>
@@ -595,7 +620,10 @@ function App({ demo, started }) {
                 <button
                   aria-label="Delete chat"
                   className="delete"
-                  onClick={() => remove(c)}
+                  onClick={() => {
+                    setPendingDelete(c);
+                    deleteDialog.current.showModal();
+                  }}
                 >
                   <Trash2 size={15} />
                 </button>

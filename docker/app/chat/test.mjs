@@ -24,7 +24,7 @@ w.HTMLDialogElement.prototype.showModal = function () {
 w.HTMLDialogElement.prototype.close = function () {
   this.open = false;
 };
-w.confirm = () => true;
+w.confirm = () => assert.fail("Unexpected native confirmation");
 const questions = [];
 let auth = false,
   phase = "off";
@@ -346,7 +346,16 @@ assert($(".visualAid .openOriginal"));
 $(".visualAid .openOriginal").click();
 assert($("#image").src.endsWith("/result/2/p1"));
 $("#viewer .x").click();
+assert.equal($(".brandText").textContent, "CardioCite");
 $(".chosen .delete").click();
+await pause(30);
+assert($(".deleteDialog").open);
+$(".deleteActions button").click();
+await pause(30);
+assert(!$(".deleteDialog").open && $(".chosen"));
+$(".chosen .delete").click();
+await pause(30);
+$(".removeChat").click();
 await pause(40);
 assert.equal(w.document.querySelectorAll(".thread").length, 0);
 for (const q of ["hey", "Erkläre mir die guidelines über das herz"]) {

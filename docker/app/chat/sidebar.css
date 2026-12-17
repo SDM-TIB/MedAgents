@@ -6,10 +6,45 @@
   padding: 0 5px 0 9px;
   height: 76px;
 }
-.railBrand img {
-  height: auto;
-  max-width: 72%;
+.railBrand .brandText {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #102b4b;
+  font: 600 19px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.045em;
 }
+dialog.deleteDialog {
+  margin: auto;
+  padding: 0;
+  width: min(390px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 24px 80px #102f5c35;
+  color: #112b48;
+  background: white;
+  text-align: left;
+}
+.deleteDialog::backdrop {
+  background: #10294645;
+  backdrop-filter: blur(7px);
+}
+.deleteDialog > div { padding: 26px; }
+.deleteDialog h2 { margin: 0; font: 650 21px/1.3 system-ui; letter-spacing: -.035em; }
+.deleteDialog p { margin: 9px 0 24px; color: #506580; font: 15px/1.5 system-ui; }
+.deleteActions { display: flex; gap: 10px; justify-content: flex-end; }
+.deleteActions button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #eef4fa;
+  color: #233d5b;
+  font: 600 14px system-ui;
+}
+.deleteActions .removeChat { background: #c53040; color: white; }
+.deleteActions button:hover { filter: brightness(.94); }
+.deleteActions button:focus-visible { outline: 3px solid #639de1; outline-offset: 2px; }
 .shell .newChat,
 .shell .searchChats {
   display: flex;
