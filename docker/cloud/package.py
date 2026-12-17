@@ -2,7 +2,7 @@
 import argparse, hashlib, json, sqlite3, tarfile, tempfile
 from pathlib import Path
 
-def package(root, index, out):
+def package(root, index, out, geometry=None):
     with tempfile.TemporaryDirectory() as work, tarfile.open(out, "x:gz", compresslevel=1) as archive:
         db = Path(work)/"corpus.sqlite"
         source = sqlite3.connect((root/"build/corpus/corpus.sqlite").resolve().as_uri() + "?mode=ro", uri=True)
@@ -29,10 +29,18 @@ def package(root, index, out):
         manifest = Path(work)/"index.json"
         manifest.write_text(json.dumps({row["page_id"]:row["image_sha256"] for row in json.loads(index.read_text()).values()}))
         archive.add(manifest,arcname="build/index.json")
+        # Coordinates stay in the private runtime archive, outside image layers.
+        if geometry is not None:
+            for name in ("locations.zip", "regions.zip"):
+                path = geometry / name
+                if path.is_symlink() or not path.is_file():
+                    raise ValueError(f"Missing or linked geometry file: {name}")
+                archive.add(path, arcname="build/" + name)
     print("Private pages",len(assets),"SHA-256",hashlib.file_digest(out.open("rb"),"sha256").hexdigest())
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     for arg in ("root","index","out"):
         parser.add_argument(arg,type=Path)
+    parser.add_argument("--geometry", type=Path, help="Private directory containing both page geometry indexes")
     package(**vars(parser.parse_args()))

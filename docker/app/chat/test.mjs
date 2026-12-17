@@ -48,6 +48,11 @@ w.fetch = async (url, options) => {
     result = { id: String(questions.length) };
   } else if (url.endsWith("mode=text"))
     result = { text: "One exact quote here" };
+  else if (url.includes("?mode=focus")) result={
+    marks:[[.1,.2,.3,.03],[.1,.24,.25,.03]],selected:1,column:null,
+    regions:[{kind:"figure",label:"Figure 1",box:[.1,.1,.8,.5],columns:[]},
+    {kind:"table",label:"Table 2",box:[.1,.1,.8,.8],columns:[[.1,.1,.4,.8],[.5,.1,.4,.8]]}]
+  };
   else if (url.startsWith("/result/")) {
     result = url.includes("starting-")
       ? { status: "reading", activity }
@@ -71,6 +76,10 @@ w.fetch = async (url, options) => {
           ],
           sources: { p1: { title: "Test source", sheet: 1 } },
         };
+    if (questions.at(-1)?.question === "Voice question" && result.status==="answered") {
+      result.claims[0].pages=["p1","p2","p1"];
+      result.sources.p2={title:"Another guideline",sheet:12};
+    }
     if (questions.at(-1)?.question==="Okay beeindrucke mich mal") result.example="Wie unterscheiden sich zwei Messverfahren?";
     if(result.status==="answered" && questions.at(-1)?.question==="Compare two findings"){
       result.claims.push({...result.claims[0],text:"Second finding"});
@@ -235,12 +244,38 @@ assert($("#viewer").open);
 assert(!$("#image").hidden);
 assert($("#image").src.endsWith("/result/1/p1"));
 $("#viewer .x").click();
-$(".cite").click();
-assert(!$("#image").hidden);
+$(".statement .prose").click();
+await pause(45);
+assert($(".sourcePane .callPage") && $(".selectedQuote"));
+assert(!$("#viewer").open);
+const sourceImage = $(".sourcePane img");
+Object.defineProperties(sourceImage,{naturalWidth:{value:1000},naturalHeight:{value:1400}});
+sourceImage.dispatchEvent(new w.Event("load"));
+await pause(45);
+assert.equal(w.document.querySelectorAll(".sourcePane .pageOverlay rect").length,2);
+// Simulated DOM bounds let us check the connector independently of fonts.
+let tailY = 185;
+$(".selectedQuote .citedTail").getBoundingClientRect=()=>({top:tailY,right:520,width:48,height:20});
+$(".chatStream").getBoundingClientRect=()=>({top:80,bottom:600});
+$(".sourcePane").getBoundingClientRect=()=>({left:600});
+$(".sourcePane .pageSurface").getBoundingClientRect=()=>({left:628,top:140,bottom:580,right:940});
+$(".sourcePane .pageOverlay rect").getBoundingClientRect=()=>({left:658,top:240,height:12});
+const scrollStream=async()=>{$(".chatStream").dispatchEvent(new w.Event("scroll"));await pause(45)};
+await scrollStream();
+assert.equal($(".citationWire circle").getAttribute("cy"),"195");
+assert.equal($(".citationWire circle:last-child").getAttribute("cy"),"246");
+tailY=110;await scrollStream();
+assert.equal($(".citationWire circle").getAttribute("cy"),"120");
+tailY=5;await scrollStream();assert(!$(".citationWire"));
+$(".sourcePane .originalLink").click();
+assert($("#viewer").open && !$("#image").hidden);
 assert(!$("#ocr") && !$("#transcript") && !$("#found") && !$("#context"));
 $("#zoom").click();
 assert($("#image").classList.contains("big"));
 $("#viewer .x").click();
+$(".sourcePane header button").click();
+await pause(30);
+assert(!$(".sourcePane"));
 function type(text) {
   const input = $(".compose textarea");
   Object.getOwnPropertyDescriptor(
@@ -302,6 +337,30 @@ if (process.env.MOCK_VIDEO) {
   assert(!$(".meetBoard").textContent.includes("Voice question"));
   assert(!$(".meetBoard").textContent.includes("Answer"));
   assert($(".meetBoard .callPage img").src.endsWith("/result/2/p1"));
+  const cards = w.document.querySelectorAll(".pagePanel");
+  assert.equal(cards.length,2);
+  assert(cards[1].querySelector(".originalLink").textContent.includes("PDF 12"));
+  cards[1].querySelector(".originalLink").click();
+  assert($("#image").src.endsWith("/result/2/p2"));
+  $("#viewer .x").click();
+  const img = $(".callPage img");
+  Object.defineProperties(img,{naturalWidth:{value:1000},naturalHeight:{value:1400}});
+  img.dispatchEvent(new w.Event("load"));
+  await pause(40);
+  assert.equal(w.document.querySelectorAll(".pageOverlay rect").length,2);
+  cards[0].querySelector(".detailZoom").click();await pause(30);
+  assert(cards[0].querySelector(".pageSurface.enlarged .pageOverlay"));
+  assert(!cards[1].querySelector(".pageSurface.enlarged"));
+  cards[0].querySelector(".detailZoom").click();await pause(30);
+  const select = $(".focusChoices select");
+  function pick(value) {select.value=value;select.dispatchEvent(new w.Event("change",{bubbles:true}));}
+  pick("0:0");await pause(30);
+  assert.equal($(".pageOverlay rect").getAttribute("width"),"800");
+  pick("1:1");await pause(30);
+  $(".focusColumns button:last-child").click();await pause(30);
+  assert.equal($(".pageOverlay rect").getAttribute("x"),"500");
+  pick("page");await pause(30);assert(!$(".pageOverlay"));
+  assert.equal(cards[1].querySelector("select").value,"text");
   $(".boardTitle button").click();
   await pause(40);
   assert(!$(".meetBoard"));
@@ -334,6 +393,14 @@ assert.equal(questions[1].parent, "1");
 assert(!$(".gridScroll") && !$(".quote"));
 assert(!$(".chatStream").textContent.includes("<tr>"));
 w.document.querySelectorAll(".cite")[1].click();
+await pause(40);
+assert($(".sourcePane") && !$("#viewer").open);
+if ($(".sourcePane nav")) {
+  $(".sourcePane nav button:last-child").click();await pause(35);
+  assert($(".sourcePane img").src.endsWith("/result/2/p2"));
+  $(".sourcePane nav button:first-child").click();await pause(35);
+}
+$(".sourcePane .originalLink").click();
 assert($("#image").src.endsWith("/result/2/p1"));
 $("#viewer .x").click();
 assert.equal(w.document.querySelectorAll(".pair").length, 2);

@@ -87,7 +87,12 @@ class Research(loop.QuestionRun):
                 "and group references by the point they support. Use one short spoken step per "
                 "claim, keep essential qualifiers together and cite exact passages. Where useful, "
                 "select a complete table with its header. Avoid relying on gestures or page numbers "
-                "in the spoken text. Keep the required JSON format unchanged."
+                "in the spoken text. In a page evidence entry you may optionally set "
+                ' "focus": {"label":"Figure 2"} for a whole figure or '
+                ' "focus": {"label":"Table 3","column":2} for the second column from the left. '
+                "Use the exact caption label on that page only. Omit column to show a whole table. "
+                "Never guess an index. For a text highlight use quote alone, copying the entire relevant "
+                "span verbatim. Each spoken claim can select a different focus on the same page."
             )
         current = self.q["question"]
         prompt = prompt.replace("__QUESTION__", current, 1)
@@ -188,6 +193,14 @@ def answer(question, progress, history=(), video=False):
                     note = match_passage(texts[pid], pid, runner.notes[i])
                     if note:
                         c["passages"][pid] = note
+                    if video and isinstance(runner.notes[i], list):
+                        targets = [n.get("focus") for n in runner.notes[i]
+                                   if isinstance(n, dict) and n.get("page_id")==pid]
+                        target = targets[0] if len(targets)==1 else None
+                        if isinstance(target, dict) and isinstance(target.get("label"), str):
+                            c.setdefault("focus", {})[pid] = dict(
+                                label=target["label"].strip()[:60],
+                                column=target.get("column") if type(target.get("column")) is int else None)
                     if pid in sources:
                         continue
                     sources[pid] = dict(

@@ -10,9 +10,10 @@ GUIDE = """
   evidence with its exact page_id, quote and why. Copy one short, distinctive,
   continuous passage verbatim from that page's supplied text, in its original
   language, including qualifiers. No ellipses, translation or paraphrase in quote.
-  For a compact Markdown table that fits in 600 characters, quote the complete
-  table with its header, separator and rows, retaining line breaks. Never reconstruct
-  or reformat a table. For a purely visual finding use an empty quote. In why, describe in one short
+  For a table, copy the exact relevant sentence inside one cell, without HTML
+  tags or trailing citation superscripts. Keep all clinical values and units.
+  Use a separate evidence entry for each page. Escape quotes and line breaks
+  as JSON. Never reconstruct or reformat a table. For a purely visual finding use an empty quote. In why, describe in one short
   sentence in the user's language what this passage contributes to this claim.
   Do not add any new facts, recommendations or private reasoning.
 - For an explicit visualization request, write for interactive cards. Use one
@@ -72,7 +73,7 @@ def without_passages(raw, *, presentation=None):
 
 
 def match_passage(text, pid, notes):
-    """Return original OCR bytes as text. Only whitespace may vary in a quote."""
+    """Return original OCR bytes as text. Allow whitespace and explicitly tagged citation superscripts."""
     if not isinstance(notes, list):
         return None
     matches = [n for n in notes if isinstance(n, dict) and n.get("page_id") == pid]
@@ -88,6 +89,20 @@ def match_passage(text, pid, notes):
     # ambiguous. Use the original offsets even across OCR line breaks.
     normalized = " ".join(text.split())
     start = normalized.find(needle)
+    if start < 0:
+        # Some readers concatenate a superscript reference to the sentence.
+        # Require the exact same digits in an actual source tag after punctuation.
+        # Never discard a numeric suffix or try a shorter prefix.
+        ref = re.fullmatch(r"(.+[.!?])\s*([0-9]+(?:[,–-] *[0-9]+)*)", needle)
+        if not ref:
+            excerpt = layout_match(text, needle)
+            if excerpt:
+                return {"quote": excerpt, "why": ""}
+            return None
+        needle = ref[1] + "<sup>" + ref[2] + "</sup>"
+        start = normalized.find(needle)
+        if normalized.count(ref[1]) != 1:
+            return None
     if start < 0 or normalized.find(needle, start + 1) >= 0:
         return None
     end = start + len(needle)
@@ -100,3 +115,50 @@ def match_passage(text, pid, notes):
     b = spans[last].start() + end - (normalized.rfind(" ", 0, end) + 1)
     why = matches[0].get("why")
     return {"quote": text[a:b], "why": why.strip() if isinstance(why, str) and len(why) <= 360 else ""}
+
+
+def _readable(text):
+    """Keep offsets into the original OCR. Never normalize decimal or inequality signs."""
+    import html
+    chunks, offsets = [], []
+    for m in _LAYOUT.finditer(text):
+        raw = m[0]
+        if m.lastgroup == "join":
+            continue
+        if m.lastgroup == "cell":
+            value = "\x00"
+        elif m.lastgroup == "tag":
+            continue
+        else:
+            value = html.unescape(raw).translate(_PUNCT)
+        for char in value:
+            if char.isspace():
+                char = " "
+                if chunks and chunks[-1] == " ":
+                    continue
+            chunks.append(char)
+            offsets.append(m.span())
+    return "".join(chunks), offsets
+
+
+_LAYOUT = re.compile(
+    r"(?P<join>\u00ad|(?<=[a-zA-Z])[-‐] *\r?\n *(?=[a-z]))"
+    r"|(?P<cell></?(?:td|th|tr)\b[^>]*>)"
+    r"|(?P<tag></?(?:b|em|i|strong|sup|sub)>)"
+    r"|&(?:[a-z]+|#\d+|#x[0-9a-f]+);|.", re.I | re.S)
+_PUNCT = str.maketrans("‐‑‘’“”", "--''\"\"")
+
+
+def layout_match(text, needle):
+    """One continuous passage in a single cell, allowing typographic differences."""
+    page, offsets = _readable(text)
+    fragment = _readable(needle)[0].strip(" \x00")
+    if len(fragment) < 16 or "\x00" in fragment:
+        return None
+    start = page.find(fragment)
+    if start < 0 or page.find(fragment, start+1) >= 0:
+        return None
+    end = start + len(fragment)
+    if (start and page[start-1].isalnum()) or (end < len(page) and page[end].isalnum()):
+        return None
+    return text[offsets[start][0]:offsets[end-1][1]]

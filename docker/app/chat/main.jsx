@@ -29,7 +29,8 @@ import {
   ChevronDown,
   X,
 } from "lucide-react";
-import { api, view, meta } from "./viewer";
+import {Citation, SourcePane} from "./SourcePane";
+import { api, meta } from "./viewer";
 import "./chat.css";
 import { Meeting } from "./meeting";
 import { Assets, Source, wantsVisual, canVisualize } from "./assets";
@@ -79,6 +80,17 @@ function restore() {
   return [empty()];
 }
 function Statement({ turn, claim, ids }) {
+  const {selection, change} = React.useContext(Citation);
+  const anchor = useRef(null);
+  const active = selection?.anchor === anchor.current && !!anchor.current;
+  const open = pid => {
+    if (turn.r.status === "answered")
+      change({turn,claim,pid,anchor:anchor.current});
+  };
+  useEffect(()=>{
+    const node=anchor.current;
+    return ()=>change(current=>current?.anchor===node ? null : current);
+  },[change]);
   const pages = [...new Set(claim.pages)];
   const first = pages.find((p) => claim.passages?.[p]) || pages[0];
   // Keep the citation cluster attached to the last word even in narrow columns.
@@ -86,10 +98,10 @@ function Statement({ turn, claim, ids }) {
   const split = text.search(/\S+$/u);
   return (
     <div
-      className="statement"
+      ref={anchor} className={active ? "statement selectedQuote" : "statement"}
       onClick={(e) => {
         if (!e.target.closest("button") && !window.getSelection()?.toString())
-          view(turn, first, claim, true);
+          open(first);
       }}
     >
       <span className="prose">
@@ -102,7 +114,9 @@ function Statement({ turn, claim, ids }) {
               key={pid}
               title={turn.r.sources[pid].title}
               aria-label={"Open source " + (ids.indexOf(pid) + 1)}
-              onClick={() => view(turn, pid, claim, true)}
+              disabled={turn.r.status !== "answered"}
+              aria-pressed={active && selection.pid===pid}
+              onClick={() => open(pid)}
             >
               {ids.indexOf(pid) + 1}
             </button>
@@ -293,6 +307,7 @@ function presentationOnly(q) {
   );
 }
 function App({ demo, started }) {
+  const [selection, change] = useState(null);
   const [calling, setCalling] = useState(false);
   const [chats, setChats] = useState(restore),
     [current, setCurrent] = useState(chats[0].id);
@@ -312,6 +327,7 @@ function App({ demo, started }) {
     editor.current?.focus();
   }
   function select(cid) {
+    change(null);
     setCurrent(cid);
     setDrawer(false);
   }
@@ -603,7 +619,7 @@ function App({ demo, started }) {
       <aside className="rail">
         <div className="railBrand">
           <span className="brandText"><img src="/mark.svg?v=3" width="30" height="30" alt="" />CardioCite</span>
-          <button onClick={toggle} aria-label="Close sidebar">
+          <button onClick={() => {change(null);toggle()}} aria-label="Close sidebar">
             <PanelLeft size={18} />
           </button>
         </div>
@@ -652,7 +668,7 @@ function App({ demo, started }) {
       </aside>
       <div className="stage">
         <div className="top">
-          <button className="menu" aria-label="Open sidebar" onClick={toggle}>
+          <button className="menu" aria-label="Open sidebar" onClick={() => {change(null);toggle()}}>
             <PanelLeft size={19} />
           </button>
           <div className="contact">
@@ -676,7 +692,7 @@ function App({ demo, started }) {
             className="phone videoBtn"
             aria-label="Video call with Luna"
             title="Video call with Luna"
-            onClick={() => setCalling("video")}
+            onClick={() => {change(null);setCalling("video")}}
             disabled={!!busy}
           >
             <Video /> Video call
@@ -696,6 +712,7 @@ function App({ demo, started }) {
         )}
         {machine.error && <div role="alert">{machine.error}</div>}
         {turns.length ? (
+          <Citation.Provider value={{selection,change}}>
           <Conversation key={chat.id} className="chatStream" initial="instant">
             <ConversationContent className="streamInner">
               {turns.map((t) => (
@@ -708,6 +725,7 @@ function App({ demo, started }) {
               ))}
             </ConversationContent>
           </Conversation>
+          </Citation.Provider>
         ) : (
           <div className="welcome">
             <div>
@@ -793,6 +811,9 @@ function App({ demo, started }) {
           </small>
         </div>
       </div>
+      {selection && !calling && turns.includes(selection.turn) &&
+        <SourcePane selection={selection} change={change}
+          key={selection.turn.id + "-" + selection.turn.r.claims.indexOf(selection.claim)}/>}
     </div>
   );
 }

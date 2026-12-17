@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Avatar } from "./video";
-import { view } from "./viewer";
+import { PageFocus } from "./PageFocus";
 
 function stop(stream) {
   stream?.getTracks().forEach((t) => t.stop());
@@ -74,7 +74,7 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
     [elapsed, time] = useState(0);
   const [speech, setSpeech] = useState(""),
     [board, display] = useState(null),
-    [position, focus] = useState(0),
+    [spoken, setSpoken] = useState(0),
     [hidden, hide] = useState(true);
   const initialParent = useRef(previous?.key);
   function interrupt() {
@@ -172,18 +172,16 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
     const t = setInterval(() => time((n) => n + 1), 1000);
     return () => clearInterval(t);
   }, [ready]);
-  // Keep the transcript in chat. During a call each original page appears once.
+  // Every statement owns a group of independently zoomable references.
   const claims = board?.r.claims || [];
-  const pages = [...new Set(claims.flatMap(c => c.pages || []))]
-    .filter(id => board.r.sources?.[id]);
-  const pid = pages[position];
-  const claim = claims.find(c => c.pages?.includes(pid));
-  const hasPages = ready && !!pid;
+  const claim = claims[spoken];
+  const pages = [...new Set(claim?.pages || [])].filter(id => board.r.sources?.[id]);
+  const hasPages = ready && pages.length > 0;
   const boardOpen = Boolean(hasPages && !hidden);
   // Spoken display commands stay inside this call. No model HTML or arbitrary URLs.
   function show(index) {
     hide(false);
-    focus(Math.max(0, Math.min(pages.length - 1, index)));
+    setSpoken(Math.max(0, Math.min(claims.length - 1, index)));
   }
   // The PAL chooses when to call the tool. Medical content is always the
   // validated harness answer, returned directly to Tavus TTS.
@@ -192,7 +190,7 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
       if (args.action === "clear") hide(true);
       else if (["show", "next", "previous"].includes(args.action))
         show(
-          position +
+          spoken +
             (args.action === "next" ? 1 : args.action === "previous" ? -1 : 0),
         );
       return board ? "Panel updated." : "No sources available.";
@@ -208,15 +206,14 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
       return;
     warn("");
     display(null);
+    setSpoken(0);
     hide(true);
-    focus(0);
     const turn = await ask(q.trim());
     if (!alive.current || !turn) return;
     const r = turn.r;
     if (r.status === "answered") {
       display(turn);
       hide(false);
-      focus(0);
       return r.claims.map((c) => c.text).join(" ");
     }
     if (r.status === "introduction") return r.text;
@@ -229,14 +226,12 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
       );
   }
   function follow(text) {
-    const normalized = text.toLowerCase();
-    const idx = claims.findIndex((c) =>
-      normalized.includes(c.text.slice(0, 45).toLowerCase()),
-    );
-    if (idx >= 0) {
-      const match = pages.findIndex(id => claims[idx].pages.includes(id));
-      if (match >= 0 && !claims[idx].pages.includes(pid)) focus(match);
-    }
+    const normalize = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+    const normalized = normalize(text);
+    const matches = claims.map((c,i) => ({i,at:normalized.lastIndexOf(normalize(c.text).slice(0,65))}))
+      .filter(m=>m.at>=0).sort((a,b)=>b.at-a.at);
+    const idx = matches.length && matches[0].at!==matches[1]?.at ? matches[0].i : -1;
+    if (idx >= 0) setSpoken(idx);
   }
   now.current = { audio, camera };
   useEffect(() => {
@@ -304,7 +299,7 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
       className={
         "meeting videoRoom" +
         (joined ? " inCall" : " preCall") +
-        (boardOpen ? " withBoard" : "")
+        (boardOpen ? (pages.length > 1 ? " withBoard multiPage" : " withBoard") : "")
       }
       aria-label="Video call with Luna"
     >
@@ -445,32 +440,20 @@ export function Meeting({ close, waiting, ask, previous, newChat }) {
                   <X />
                 </button>
               </div>
-              <button
-                key={board.key + pid}
-                className="sourceHead callPage"
-                aria-label={"Open original page " + board.r.sources[pid].sheet}
-                onClick={() => view(board, pid, claim, true)}
-              >
-                <img
-                  src={"/result/" + encodeURIComponent(board.key) + "/" + encodeURIComponent(pid)}
-                  alt={"PDF " + board.r.sources[pid].sheet}
-                />
-                <Maximize aria-hidden="true" />
-              </button>
-              <div className="boardNav">
-                {pages.length > 1 && (
-                  <button aria-label="Previous page" disabled={!position}
-                    onClick={() => show(position - 1)}><ChevronLeft /></button>
-                )}
-                <span aria-live="polite">
-                  PDF {board.r.sources[pid].sheet}
-                  {pages.length > 1 && <small>{position + 1} / {pages.length}</small>}
-                </span>
-                {pages.length > 1 && (
-                  <button aria-label="Next page" disabled={position === pages.length - 1}
-                    onClick={() => show(position + 1)}><ChevronRight /></button>
-                )}
+              <div className="sourceGrid" key={board.key + ":" + spoken}>
+                {pages.map(pid => (
+                  <PageFocus key={pid} {...{board,pid,claim}} />
+                ))}
               </div>
+              {claims.length > 1 && (
+                <div className="boardNav">
+                  <button aria-label="Previous source group" disabled={!spoken}
+                    onClick={() => show(spoken - 1)}><ChevronLeft /></button>
+                  <span aria-live="polite">{spoken + 1} / {claims.length}</span>
+                  <button aria-label="Next source group" disabled={spoken === claims.length - 1}
+                    onClick={() => show(spoken + 1)}><ChevronRight /></button>
+                </div>
+              )}
             </aside>
           )
         )}

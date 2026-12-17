@@ -71,6 +71,19 @@ def emit(**event):
     print(json.dumps(event), flush=True)
 
 
+def needs_json_retry(answer):
+    from agent.harness.prompts import strict_final
+    from format_retry import reformat
+    from passages import without_passages
+    projected, _ = without_passages(answer)
+    parsed = strict_final(projected)
+    if parsed["parse_status"] != "unparsed" or reformat(answer):
+        return False
+    # Do not reinterpret a refusal, conflicting drafts or a malformed abstention.
+    return (answer.strip().startswith("{") and answer.count('"status"') == 1
+            and '"answered"' in answer and '"insufficient"' not in answer)
+
+
 def run(req):
     from agent.tools.client import ToolClient
     from claim_stream import prefix
@@ -90,6 +103,7 @@ def run(req):
              "tools":[{"functionDeclarations":tools}],
              "generationConfig":{"thinkingConfig":thinking(os.environ["CC_MODEL"]),"maxOutputTokens":8192}}
     with httpx.Client(timeout=150,trust_env=False) as api:
+        retry_json = False
         for _ in range(20):
             parts=[]
             answer=""
@@ -127,6 +141,19 @@ def run(req):
                 raise ValueError("Incomplete Vertex response")
             calls=[p["functionCall"] for p in parts if "functionCall" in p]
             if not calls:
+                # A malformed final message may follow a successful tool session.
+                # Reuse the delivered sources once, with tools disabled. Never
+                # retry a valid abstention or promote a streamed partial answer.
+                if not retry_json and needs_json_retry(answer):
+                    retry_json = True
+                    payload.pop("tools", None)
+                    payload["generationConfig"]["responseMimeType"] = "application/json"
+                    payload["systemInstruction"]["parts"].append({"text":
+                        "Return the final JSON now using only the evidence already provided. "
+                        "Use only status and claims at the top level, and text, pages, evidence "
+                        "inside each claim. Copy one short sentence per quote without table markup. "
+                        "If evidence is insufficient, return insufficient with an empty claims list."})
+                    continue
                 emit(type="done",final_text=answer)
                 return
             # Preserve native thought signatures and call IDs for subsequent Vertex requests.

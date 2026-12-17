@@ -246,6 +246,8 @@ async def ask(req):
     return JSONResponse({"id": key}, status_code=202)
 
 
+focus_lock = asyncio.Semaphore(2)
+
 async def result(req):
     job = jobs.get(req.path_params["key"])
     if not job or job["owner"] != owner(req):
@@ -279,6 +281,29 @@ async def result(req):
         src = page.image_path.resolve()
         if not src.is_relative_to(Path("/app/data/images")):
             return Response(status_code=404)
+        if req.query_params.get("mode") == "focus":
+            from page_focus import focus_spec
+            try:
+                index = int(req.query_params.get("claim", ""))
+                claims = job.get("result", {}).get("claims", [])
+                if not 0 <= index < len(claims):
+                    return JSONResponse(None)
+            except ValueError:
+                return JSONResponse(None)
+            claim = claims[index]
+            if pid not in claim.get("pages", []):
+                return JSONResponse(None)
+            notes = claim.get("passages", {})
+            note = notes.get(pid) or {}
+            alternatives = [other["quote"] for key,other in notes.items()
+                            if key != pid and key in claim["pages"] and other.get("quote")]
+            cache = job.setdefault("focus", {})
+            key = (pid, index)
+            if key not in cache:
+                async with focus_lock:
+                    if key not in cache:
+                        cache[key] = await asyncio.to_thread(focus_spec, src, note, claim.get("focus", {}).get(pid, {}), alternatives)
+            return JSONResponse(cache[key])
         return FileResponse(src, media_type="image/webp")
     finally:
         corpus.close()

@@ -5,9 +5,9 @@ For EVERY substantive question, follow-up, request to explain or verify, call ca
 Wait for the result. It is spoken automatically. Do not speak a second answer, summarize, refine, add advice or infer anything from your own knowledge. Never answer from a prior result alone. If a call fails or is pending, only state that the answer is unavailable or still pending. Never fill gaps.
 For requests to hide, show or navigate already displayed sources, use cardiocite_screen_v1. Never invent references. For greetings and logistics only you may respond directly. No internet searches or independent medical answers."""
 TOOLS = [
-    dict(name="cardiocite_guidelines_v1",description="Required for every medical or guideline question and every follow-up. CardioCite performs retrieval and returns the complete spoken answer.",
+    dict(name="cardiocite_guidelines_v1",description="Required for every medical or guideline question and every follow-up. For response_to_user, briefly acknowledge the lookup in the caller’s language. Vary naturally, e.g. “Ich schaue kurz in den Leitlinien nach.” or “Let me check the guidelines.” Never include medical content in this acknowledgement. CardioCite performs retrieval and returns the complete spoken answer.",
          parameters={"type":"object","properties":{"question":{"type":"string","description":"Complete self-contained user question in the original language, including relevant conversation context. Up to 1200 characters."}},"required":["question"]},
-         on_call="silent",on_resolve="response_in_result",delivery={"app_message":True}),
+         on_call="generate_filler",on_resolve="response_in_result",delivery={"app_message":True}),
     dict(name="cardiocite_screen_v1",description="Show, clear or navigate the current answer's evidence panel when requested.",
          parameters={"type":"object","properties":{"action":{"type":"string","enum":["show","clear","next","previous"]}},"required":["action"]},
          on_call="silent",on_resolve="add_to_context",delivery={"app_message":True})

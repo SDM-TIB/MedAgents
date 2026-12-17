@@ -156,3 +156,26 @@ def test_format_retry_preserves_strings_and_rejects_unknown_content():
     assert reformat(raw.replace('"pages"', '"other"')[:-1]+",}") is None
     assert reformat(raw[:-1]+',"status":"answered",}') is None
     assert reformat(raw[:-7]) is None
+
+
+def test_tagged_citation_number_requires_source_confirmation():
+    from passages import match_passage
+    phrase = 'A sample statement includes a value of 25 units.'
+    tagged = phrase + '<sup>367</sup>'
+    def find(text, quote):
+        return match_passage(text, 'a', [dict(page_id='a', quote=quote)])
+    assert find('<td>'+tagged+'</td>', phrase+'367')['quote'] == tagged
+    assert not find(tagged, phrase+'368')
+    assert not find(tagged, phrase.replace('25','26')+'367')
+    assert not find(tagged+tagged, phrase+'367')
+    assert not find(phrase, phrase+'367')
+
+
+def test_layout_preserves_numbers_and_table_boundaries():
+    from passages import layout_match
+    text = '<td>Follow‑up after inter-\nvention &gt; 0.25 units</td><td>other value</td>'
+    assert layout_match(text, 'Follow-up after intervention > 0.25 units') == text.split('</td>')[0][4:]
+    assert not layout_match(text, 'Follow-up after intervention > 025 units')
+    assert not layout_match(text, 'Follow-up after intervention < 0.25 units')
+    assert not layout_match(text, 'intervention > 0.25 units other value')
+    assert not layout_match(text*2, 'Follow-up after intervention > 0.25 units')

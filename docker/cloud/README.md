@@ -4,6 +4,12 @@ This deployment is a research demonstration. The model serving the interactive d
 
 The cloud build stages selected files from `../../harness` and `../app` in a temporary directory. The hosting overlay runs inside the image. Set `MODEL` to a supported model ID for the global Vertex AI endpoint. The adapter streams complete claims to the existing citation checks and passes tool calls back to the CardioCite tool service. The Modal application performs retrieval against its existing embedding volume. The Tavus PAL delegates guideline questions to that same service. No OpenRouter key, Google JSON key or token file belongs in the image or repository.
 
+## Source highlights in video calls
+
+The image contains the user interface and the OCR engine. It contains no guideline PDFs, page images, embeddings or page geometry. At runtime, the server can locate a quotation on the cited page with Tesseract. If the match is ambiguous, the viewer shows the original page.
+
+For faster highlighting and table, column and figure selection, pass `--geometry /private/geometry` to `package.py`. This optional directory must contain `locations.zip` and `regions.zip`. Each archive maps the SHA-256 digest of a page image to a JSON array. Locations store token hashes, line identifiers and normalized bounds. Regions store labels, bounding boxes and optional column boxes. The packer places both files under `build/` in the private corpus archive. Keep the directory and archive outside the checkout. No PDF is needed at runtime.
+
 ## Model routing
 
 The cloud demo tries Gemini 3.8 Flash and then Gemini 2.5 Flash on Vertex AI. Set `MODEL` and `SECONDARY_MODEL` to choose supported models. An empty `SECONDARY_MODEL` disables the second attempt. An access denial (403 or 404) pauses attempts for that model and operation for five minutes in the current process. Model availability depends on the project.
