@@ -1,10 +1,10 @@
 # CardioCite
 
-**[Try Luna on Google Cloud](https://cardiocite-492516556185.europe-west3.run.app/)** · [Reproduce the results](docs/reproduce.md) · [Choose your own model](demo/desktop/README.md) · [Inspect the benchmark](02_benchmark_construction/)
+**[Live demo](https://cardiocite-492516556185.europe-west3.run.app/)** · [Reproduce the results](docs/reproduce.md) · [Choose your own model](demo/desktop/README.md) · [Inspect the benchmark](02_benchmark_construction/)
 
 CardioCite studies how a question's wording affects retrieval and citation of cardiology guideline pages. The benchmark links clinician and patient formulations through a shared seed. The software compares text and image retrieval, exposes the pages to a tool-using assistant and measures which reference pages survive into its answer.
 
-For research use only. Check statements against the original pages. Keep identifying and patient information out of the demo and issue tracker. The hosted demo uses Gemini 4 Argon, Modal search and optional Tavus video. The archived experiments use the configurations recorded in their protocols.
+For research use only. Check statements against the original pages. Keep identifying and patient information out of the demo and issue tracker. See [demo services and privacy](demo/README.md) before use. The archived experiments use the configurations recorded in their protocols.
 
 ## Start here
 
