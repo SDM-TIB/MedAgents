@@ -14,7 +14,7 @@ class VertexAdapter(QwenAgentAdapter):
         env = config.base_env()
         env.update(PYTHONPATH=str(config.REPO_ROOT), PYTHONUNBUFFERED="1",
                    GOOGLE_CLOUD_PROJECT=os.environ["GOOGLE_CLOUD_PROJECT"],
-                   CC_MODEL=os.environ["CC_MODEL"])
+                   CC_MODEL=job.model["model_id"])
         payload = dict(socket=job.socket_path, tools=list(job.tools), prompt=job.prompt,
                        images=[image.path for image in job.images],
                        system_suffix=skills.catalogue_xml(job.skills))

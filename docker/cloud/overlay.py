@@ -33,9 +33,22 @@ replace("agent/harness/adapters/__init__.py",'    if harness == "codex_cli":',' 
         from vertex_adapter import VertexAdapter
         return VertexAdapter()
 ''')
-replace("research.py",'    model = config.load_model("compatible")','    with tempfile.TemporaryDirectory() as work:', '''    model = dict(name="gemini",model_family="google",model_id=os.environ["CC_MODEL"],
-                 harness="vertex",vision=True)
-''')
+replace("research.py",'def answer(question, progress, history=(), video=False):','    with tempfile.TemporaryDirectory() as work:', """def answer(question, progress, history=(), video=False):
+    from routes import generate
+    return generate(_attempt, question, progress, history, video)
+
+
+def _attempt(question, progress, history, video, model):
+""")
+replace("research.py",'            print("Research failed"', '            return dict(', """            if row["error_type"] in ("provider_error", "timeout", "empty_output"):
+                error = row.get("error")
+                code = error if error in ("400","401","403","404","408","429","500","502","503","504") else row["error_type"]
+                if model["harness"] == "vertex":
+                    from routes import deny
+                    deny("stream", model["model_id"], code)
+                print("Provider failure", model["model_id"], code, flush=True)
+                return dict(status="error", reason="provider")
+""")
 replace("conversation.py",'    model = config.load_model("compatible")','    data = {', '''    from vertex import complete
 ''')
 replace("conversation.py",'    payload = dict(model=', '    except (TimeoutError,', '''    try:

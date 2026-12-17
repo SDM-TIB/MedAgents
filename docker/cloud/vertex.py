@@ -15,27 +15,50 @@ def token():
     return response.json()["access_token"]
 
 
-def endpoint(method):
+def endpoint(method, model=None):
     project=os.environ["GOOGLE_CLOUD_PROJECT"]
-    model=os.environ["CC_MODEL"]
+    model=model or os.environ["CC_MODEL"]
     return f"https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/{model}:{method}"
 
 
+def thinking(model):
+    return {"thinkingBudget":0} if model.startswith("gemini-2.5") else {"thinkingLevel":"LOW"}
+
+
 async def complete(system, text, max_tokens, json_mode=False):
-    cfg = {"maxOutputTokens":max_tokens,"thinkingConfig":{"thinkingLevel":"LOW"}}
-    if json_mode:
-        cfg["responseMimeType"]="application/json"
-    payload = {"systemInstruction":{"parts":[{"text":system}]},
-               "contents":[{"role":"user","parts":[{"text":text}]}], "generationConfig":cfg}
-    auth = await asyncio.to_thread(token)
-    async with httpx.AsyncClient(timeout=44,trust_env=False) as client:
-        response=await client.post(endpoint("generateContent"),
-                                   headers={"Authorization":"Bearer "+auth},json=payload)
-        response.raise_for_status()
-        candidate=response.json()["candidates"][0]
-        if candidate.get("finishReason")!="STOP":
-            return ""
-        return "".join(p.get("text","") for p in candidate["content"]["parts"] if not p.get("thought"))
+    from routes import KEY, ROUTER, models, deny
+    async with httpx.AsyncClient(timeout=40, trust_env=False) as client:
+        for route in models("generate"):
+            model = route["model_id"]
+            try:
+                if route["harness"] == "qwen_agent":
+                    response = await client.post(ROUTER+"/chat/completions",
+                        headers={"Authorization":"Bearer "+KEY.read_text().strip()},
+                        json=dict(model=model, messages=[dict(role="system",content=system),
+                                  dict(role="user",content=text)],max_tokens=max_tokens))
+                    response.raise_for_status()
+                    return response.json()["choices"][0]["message"]["content"]
+                cfg = {"maxOutputTokens":max_tokens,"thinkingConfig":thinking(model)}
+                if json_mode:
+                    cfg["responseMimeType"]="application/json"
+                payload = {"systemInstruction":{"parts":[{"text":system}]},
+                           "contents":[{"role":"user","parts":[{"text":text}]}], "generationConfig":cfg}
+                auth = await asyncio.to_thread(token)
+                response=await client.post(endpoint("generateContent",model),
+                                           headers={"Authorization":"Bearer "+auth},json=payload)
+                response.raise_for_status()
+                candidate=response.json()["candidates"][0]
+                if candidate.get("finishReason")!="STOP":
+                    return ""
+                return "".join(p.get("text","") for p in candidate["content"]["parts"] if not p.get("thought"))
+            except httpx.HTTPStatusError as exc:
+                if route["harness"] == "vertex":
+                    deny("generate", model, exc.response.status_code)
+                if exc.response.status_code not in (401,403,404,408,429) and exc.response.status_code<500:
+                    raise
+            except httpx.TransportError:
+                continue
+    return ""
 
 
 def image(path):
@@ -65,7 +88,7 @@ def run(req):
     contents.append({"role":"user","parts":[{"text":req["prompt"]}]+[image(p) for p in req["images"]]})
     payload={"contents":contents, "systemInstruction":{"parts":[{"text":req["system_suffix"]}]},
              "tools":[{"functionDeclarations":tools}],
-             "generationConfig":{"thinkingConfig":{"thinkingLevel":"LOW"},"maxOutputTokens":8192}}
+             "generationConfig":{"thinkingConfig":thinking(os.environ["CC_MODEL"]),"maxOutputTokens":8192}}
     with httpx.Client(timeout=150,trust_env=False) as api:
         for _ in range(20):
             parts=[]
@@ -76,11 +99,15 @@ def run(req):
                             headers={"Authorization":"Bearer "+token()},json=payload) as reply:
                 if not reply.is_success:
                     print("Vertex status",reply.status_code,file=sys.stderr)
+                    reply.read()
                     reply.raise_for_status()
                 for line in reply.iter_lines():
                     if not line.startswith("data:"):
                         continue
                     data=json.loads(line[5:])
+                    if data.get("promptFeedback",{}).get("blockReason"):
+                        emit(type="done",final_text='{"status":"insufficient","claims":[]}')
+                        return
                     for candidate in data.get("candidates",[]):
                         finish=candidate.get("finishReason",finish)
                         for part in candidate.get("content",{}).get("parts",[]):
@@ -93,6 +120,9 @@ def run(req):
                                 if len(claims)>sent:
                                     emit(type="live_claims",claims=claims)
                                     sent=len(claims)
+            if finish in ("SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "RECITATION"):
+                emit(type="done",final_text='{"status":"insufficient","claims":[]}')
+                return
             if finish!="STOP":
                 raise ValueError("Incomplete Vertex response")
             calls=[p["functionCall"] for p in parts if "functionCall" in p]
@@ -123,5 +153,6 @@ if __name__=="__main__":
     try:
         run(json.load(sys.stdin))
     except Exception as exc:
-        emit(type="error", message=type(exc).__name__)
+        code = str(exc.response.status_code) if isinstance(exc,httpx.HTTPStatusError) else type(exc).__name__
+        emit(type="error", message=code)
         sys.exit(1)

@@ -4,6 +4,14 @@ This deployment is a research demonstration. The model serving the interactive d
 
 The cloud build stages selected files from `../../harness` and `../app` in a temporary directory. The hosting overlay runs inside the image. Set `MODEL` to a supported model ID for the global Vertex AI endpoint. The adapter streams complete claims to the existing citation checks and passes tool calls back to the CardioCite tool service. The Modal application performs retrieval against its existing embedding volume. The Tavus PAL delegates guideline questions to that same service. No OpenRouter key, Google JSON key or token file belongs in the image or repository.
 
+## Model routing
+
+The cloud demo tries Gemini 3.8 Flash and then Gemini 2.5 Flash on Vertex AI. Set `MODEL` and `SECONDARY_MODEL` to choose supported models. An empty `SECONDARY_MODEL` disables the second attempt. An access denial (403 or 404) pauses attempts for that model and operation for five minutes in the current process. Model availability depends on the project.
+
+OpenRouter is optional. To enable it, store the raw key in Secret Manager, grant the service account access to that secret and set `ROUTER_SECRET` to a versioned reference such as `cardiocite-router:1`. Set `ROUTER_MODEL` to a vision and tool model. The default is Qwen4 35B A3B. Only enable this route if the provider may process questions, conversation context and retrieved guideline text and images. Disclose all providers to users before collecting input.
+
+Provider failures can trigger a new attempt with the same question and a fresh tool session. A returned insufficient-evidence answer ends the request.
+
 ## Infrastructure prerequisites
 
 Use a dedicated Google Cloud project with billing and the Run, Artifact Registry, Vertex AI, IAM, Cloud Storage and Secret Manager APIs enabled. Provision a private Docker repository and a private bucket with uniform bucket-level access and enforced public access prevention. The run service account is named `cardiocite-run`. Grant it these scoped permissions:

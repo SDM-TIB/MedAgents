@@ -29,5 +29,5 @@ stage "$core" app/runtime \
 stage "$app" app requirements.lock.txt modal_bridge.py \
     runtime/{activation,call_contract,ipguard,server,video_call}.py \
     web/{AI-Elements-LICENSE.txt,app.css,app.js,app.js.LEGAL.txt,cardiocite.svg,index.html,mark.svg,sky.svg,style.css}
-stage "$here" cloud {boot,overlay,vertex,vertex_adapter}.py
+stage "$here" cloud {boot,overlay,routes,vertex,vertex_adapter}.py
 docker build --file "$here/Dockerfile" --tag "${IMAGE:?Provide an image name}" "$context"

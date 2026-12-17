@@ -57,7 +57,7 @@ const errors = {
   citation: "A source could not be verified.",
   format: "The answer was incomplete.",
   startup: "The agent could not start. Please try again.",
-  service: "The search was interrupted. Please try again.",
+  service: "Luna couldn’t finish the answer. Please try again.",
 };
 const examples = [
   "What does a Class I recommendation mean?",
