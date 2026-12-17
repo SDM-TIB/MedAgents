@@ -66,7 +66,7 @@ function layout(question) {
   )
     return "Compare";
   if (
-    /\b(?:anschaulic(?:\s?h)?\w*|veranschaulic(?:\s?h)?\w*|visuell\w*|bildlich\w*|visual\w*|grafi[ks]\w*|diagram\w*|illustrat\w*|infogra\w*|schaubild|abbildung|show (?:me )?(?:a |the )?(?:figure|picture|chart|page|image)|zeig\w* .*(?:bild|grafik|seite)|schritt für schritt|step.by.step)\b/i.test(
+    /\b(?:chart|graph|infographic|overview diagram|anschaulic(?:\s?h)?\w*|veranschaulic(?:\s?h)?\w*|visuell\w*|bildlich\w*|visual\w*|grafi[ks]\w*|diagram\w*|illustrat\w*|infogra\w*|schaubild|abbildung|show (?:me )?(?:a |the )?(?:figure|picture|chart|page|image)|zeig\w* .*(?:bild|grafik|seite)|schritt für schritt|step.by.step)\b/i.test(
       question,
     )
   )
@@ -105,118 +105,80 @@ function Original({ turn, claim, pid, german }) {
   );
 }
 
-function Sheet({ turn, claim, german, large }) {
+// Display only literal labels from this statement. Never infer a score or order.
+function labels(text) {
+  const pattern = /\b(?:(?:Class|Klasse|Empfehlungsklasse)\s+(?:III|II[ab]?|I)|(?:Level of evidence|Evidence level|Evidenzgrad|Evidenzniveau|Level)\s+[ABC](?:-\w+)?)\b/gi;
+  const tags = [...new Set(text.match(pattern) || [])];
+  return tags.length <= 2 && !/\b(?:not|kein\w*|nicht|except|unless)\b/i.test(text) ? tags : [];
+}
+
+function Finding({ turn, index, german }) {
+  const claim = turn.r.claims[index];
   const pages = [...new Set(claim.pages)];
-  const [selected, setSelected] = useState(0);
-  const pid = pages[selected],
-    page = turn.r.sources[pid];
+  const [selected, select] = useState(0);
+  const pid = pages[selected], page = turn.r.sources[pid];
+  const tags = labels(claim.text);
   return (
-    <div className={"aidSheet" + (large ? " aidFocus" : "")}>
+    <article className="aidSheet">
       <div className="aidBar">
-        <span>
-          {[page.issuer, page.year].filter(Boolean).join(", ") ||
-            (german ? "Leitlinie" : "Guideline")}
-        </span>
+        <span className="aidIndex">{String(index+1).padStart(2,"0")}</span>
         <Original {...{ turn, claim, pid, german }} />
       </div>
-      <div className="aidBody">
-        <button
-          type="button"
-          className="aidPage"
-          onClick={() => view(turn, pid, claim, true)}
-          aria-label={
-            (german ? "Seite öffnen, " : "Open page, ") + page.title
-          }
-        >
-          <img
-            loading="lazy"
-            src={pageUrl(turn, pid)}
-            alt=""
-            onError={imageError}
-          />
-        </button>
-        <div>
-          <p>{claim.text}</p>
-          <small>{page.title}</small>
-          {pages.length > 1 && (
-            <div className="aidPills">
-              {pages.map((id, i) => (
-                <button
-                  type="button"
-                  key={id}
-                  onClick={() => setSelected(i)}
-                  aria-pressed={selected === i}
-                  title={turn.r.sources[id].title}
-                >
-                  {german ? "Quelle" : "Source"}{" "}
-                  {Object.keys(turn.r.sources).indexOf(id) + 1}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+      {tags.length > 0 && <div className="aidTags">{tags.map(tag => <b key={tag}>{tag}</b>)}</div>}
+      <p>{claim.text}</p>
+      <button className="aidPage" onClick={() => view(turn,pid,claim,true)}>
+        <img src={pageUrl(turn,pid)} loading="lazy" alt="" onError={imageError} />
+        <span><small>{[page.issuer,page.year].filter(Boolean).join(" ") || (german ? "Leitlinie" : "Guideline")}</small>{page.title}</span>
+        <ArrowUpRight size={16} />
+      </button>
+      {pages.length > 1 && <div className="aidPills">{pages.map((id,i) =>
+        <button key={id} aria-pressed={i===selected} onClick={() => select(i)}>
+          PDF {turn.r.sources[id].sheet}
+        </button>)}</div>}
+    </article>
   );
 }
 
-// Each card preserves one complete statement and its page set, with no free
-// form markup, model-supplied links, or executable actions in the JSON spec.
-function Guide({ turn, compare, german }) {
+export function canVisualize(r) {
+  return r.status === "answered" && !!r.claims?.length &&
+    r.claims.every(c => c.pages?.length && c.pages.every(pid => r.sources?.[pid]));
+}
+
+function Board({ turn, german, compare }) {
   const claims = turn.r.claims;
   const [first, setFirst] = useState(0);
   const count = compare ? 2 : 1;
-  const end = Math.min(first + count, claims.length);
-  const title = compare
-    ? german
-      ? "Im Vergleich"
-      : "Side by side"
-    : german
-      ? "Mit der Leitlinie mitlesen"
-      : "Follow along in the guideline";
-  return (
-    <section className="visualAid" aria-label={title}>
-      <div className="aidToolbar">
-        {compare ? <Columns2 /> : <BookOpen />}
-        <strong>{title}</strong>
-        {claims.length > count && (
-          <div className="aidNav">
-            <button
-              type="button"
-              disabled={!first}
-              aria-label={german ? "Zurück" : "Previous"}
-              onClick={() => setFirst(first - 1)}
-            >
-              <ChevronLeft />
-            </button>
-            <span aria-live="polite">
-              {first + 1}
-              {compare ? "–" + end : ""} / {claims.length}
-            </span>
-            <button
-              type="button"
-              disabled={end === claims.length}
-              aria-label={german ? "Weiter" : "Next"}
-              onClick={() => setFirst(first + 1)}
-            >
-              <ChevronRight />
-            </button>
-          </div>
-        )}
-      </div>
-      <div className={compare ? "aidPair" : "aidSingle"}>
-        {claims.slice(first, end).map((claim, i) => (
-          <Sheet
-            key={first + i}
-            {...{ turn, claim, german }}
-            large={!compare}
-          />
-        ))}
-      </div>
-    </section>
-  );
+  const starts = claims.map((_,i)=>i).filter(i=>i%count===0);
+  const ids = claims.map((_,i)=>i).slice(first,first+count);
+  // Only indexes enter json-render. The renderer resolves them to validated
+  // statements and local page IDs, including for previously saved chats.
+  const spec = {root:"board",elements:{
+    board:{type:compare?"Comparison":"Spotlight",props:{},children:ids.map(i=>"item"+i)},
+    ...Object.fromEntries(ids.map(i=>["item"+i,{type:"Finding",props:{index:i}}]))
+  }};
+  const registry = React.useMemo(()=>({
+    Spotlight:({children})=><div className="aidSingle">{children}</div>,
+    Comparison:({children})=><div className="aidPair">{children}</div>,
+    Finding:({element:{props}})=><Finding key={props.index} index={props.index} turn={turn} german={german}/>
+  }),[turn.r,turn.key,german]);
+  const title = compare ? (german?"Im Vergleich":"Side by side") : (german?"Auf einen Blick":"At a glance");
+  return <section className="visualAid" aria-label={title}>
+    <div className="aidToolbar">
+      {compare?<Columns2 size={18}/>:<BookOpen size={18}/>}<strong>{title}</strong>
+      {starts.length>1 && <div className="aidNav">
+        <button disabled={!first} aria-label={german?"Zurück":"Previous"} onClick={()=>setFirst(first-count)}><ChevronLeft size={16}/></button>
+        <span aria-live="polite">{first/count+1} / {starts.length}</span>
+        <button disabled={first+count>=claims.length} aria-label={german?"Weiter":"Next"} onClick={()=>setFirst(first+count)}><ChevronRight size={16}/></button>
+      </div>}
+    </div>
+    {starts.length>1 && <div className="aidTrack">{starts.map(i=>
+      <button key={i} aria-pressed={i===first} onClick={()=>setFirst(i)}
+        aria-label={(german?"Ansicht ":"View ")+(i/count+1)} />)}</div>}
+    <JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider>
+  </section>;
 }
-export function Assets({ turn }) {
+
+export function Assets({ turn, direct }) {
   const { r } = turn;
   const q = turn.invitation?.question || turn.q || "";
   const allowSuggestion =
@@ -227,7 +189,7 @@ export function Assets({ turn }) {
     allowSuggestion && ["Reader", "Compare"].includes(r.visual)
       ? r.visual
       : null;
-  const type = layout(q) || (turn.visualOnly ? "Reader" : suggested);
+  const type = layout(q) || suggested || (direct ? "Reader" : null);
   if (
     !type ||
     r.status !== "answered" ||
@@ -241,8 +203,8 @@ export function Assets({ turn }) {
     /[äöüß]|\b(?:ich|wir|der|die|das|mit|was|bitte|vergleich\w*|unterschied\w*|anschaulic(?:\s?h)?\w*|zeig\w*|grafik|schaubild|tabelle\w*|visuell\w*|diagramm|dazu)\b/i.test(
       q,
     );
-  const content = <VisualRenderer turn={turn} type={type} german={german} />;
-  if (!layout(q) && !turn.visualOnly)
+  const content = <Board turn={turn} german={german} compare={r.claims.length > 1 && (type === "Compare" || (direct && r.visual === "Compare"))} />;
+  if (!direct)
     return (
       <details className="visualSuggestion">
         <summary>
@@ -255,31 +217,4 @@ export function Assets({ turn }) {
       </details>
     );
   return content;
-}
-function VisualRenderer({ turn, type, german }) {
-  const { r } = turn;
-  const spec = {
-    root: "visual",
-    elements: {
-      visual: { type: r.claims.length === 1 ? "Reader" : type, props: {} },
-    },
-  };
-  // Keep all question text and data outside the spec and its expression engine.
-  const components = React.useMemo(
-    () =>
-      Object.fromEntries(
-        ["Reader", "Compare"].map((key) => [
-          key,
-          () => (
-            <Guide turn={turn} german={german} compare={key === "Compare"} />
-          ),
-        ]),
-      ),
-    [turn.id, turn.key, turn.r, german],
-  );
-  return (
-    <JSONUIProvider registry={components}>
-      <Renderer spec={spec} registry={components} />
-    </JSONUIProvider>
-  );
 }

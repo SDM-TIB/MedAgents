@@ -11,6 +11,7 @@ import {
   german,
 } from "./conversation";
 import {
+  PanelsTopLeft,
   ArrowUp,
   ArrowUpRight,
   PanelLeft,
@@ -31,7 +32,7 @@ import {
 import { api, view, meta } from "./viewer";
 import "./chat.css";
 import { Meeting } from "./meeting";
-import { Assets, Source, wantsVisual } from "./assets";
+import { Assets, Source, wantsVisual, canVisualize } from "./assets";
 import "./cloud.css";
 import "./meeting.css";
 import "./luna.css";
@@ -115,6 +116,9 @@ function Statement({ turn, claim, ids }) {
 function Reply({ turn, retry, ask }) {
   const { r, q } = turn,
     [copied, setCopied] = useState(false);
+  const [mode, setMode] = useState(null);
+  const requested = mode ?? (turn.visualOnly || wantsVisual(q));
+  const visual = requested && (canVisualize(r) || r.status === "writing");
   const ids = Object.keys(r.sources || {});
   // Replies already in history render immediately. For new replies, reveal
   // incoming text in small groups and attach each citation to its final word.
@@ -123,7 +127,7 @@ function Reply({ turn, retry, ask }) {
   useEffect(() => {
     if (
       !limit ||
-      turn.visualOnly ||
+      visual ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       setShown(limit);
@@ -137,9 +141,9 @@ function Reply({ turn, retry, ask }) {
       });
     }, 32);
     return () => clearInterval(timer);
-  }, [limit, turn.visualOnly]);
+  }, [limit, visual]);
   let remaining = shown;
-  const writing = r.status === "writing" || shown < limit;
+  const writing = r.status === "writing" || (!visual && shown < limit);
   async function copy() {
     const text = r.claims
       .map(
@@ -218,7 +222,7 @@ function Reply({ turn, retry, ask }) {
             </div>
           ) : (
             <>
-              {!turn.visualOnly &&
+              {!visual &&
                 r.claims.map((c, i) => {
                   const size = remaining;
                   remaining -= c.text.length;
@@ -233,7 +237,7 @@ function Reply({ turn, retry, ask }) {
                 })}
               {!writing && (
                 <>
-                  <Assets turn={turn} />
+                  {mode !== false && <Assets turn={turn} direct={visual} />}
                   <div className="replyActions">
                     <details className="evidenceList">
                       <summary>
@@ -247,6 +251,13 @@ function Reply({ turn, retry, ask }) {
                         ))}
                       </div>
                     </details>
+                    {canVisualize(r) && (
+                      <button className="switchView" aria-pressed={!!visual}
+                        onClick={() => setMode(!visual)}>
+                        <PanelsTopLeft size={15}/>
+                        {visual ? "Read text" : "Visualize"}
+                      </button>
+                    )}
                     <button
                       onClick={copy}
                       title="Copy answer and citations"
@@ -275,7 +286,7 @@ function presentationOnly(q) {
   return (
     words.length > 0 &&
     words.every((w) =>
-      /^(?:a|as|an|in|the|of|that|it|this|show|make|please|can|you|me|visuali[sz]e|visually|visual|chart|diagram|table|graphic|overview|summary|gib|zeig|bitte|mach|mir|mal|das|dazu|als|ein|eine|einer|was+|gut|aus|übersicht|übersichtlich|tabelle|grafik|bild|diagramm|visualisiere|anschaulich\w*|anschaulic|hdazu)$/.test(
+      /^(?:a|as|an|in|the|of|that|it|this|show|make|please|can|you|me|visuali[sz]e|visually|visual|chart|diagram|table|graphic|overview|summary|gib|zeig|bitte|mach|mir|mal|das|dazu|als|ein|eine|einer|was+|gut|aus|übersicht|übersichtlich|tabelle|grafik|bild|diagramm|visualisier(?:e|en)?|visualisierung|bitte|anschaulich\w*|anschaulic|hdazu)$/.test(
         w,
       ),
     )

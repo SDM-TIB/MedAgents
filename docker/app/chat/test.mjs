@@ -76,6 +76,10 @@ w.fetch = async (url, options) => {
       result.claims.push({...result.claims[0],text:"Second finding"});
       result.visual="Compare";
     }
+    if (questions.at(-1)?.question === "Visualize the recommendation classes" && result.status === "answered") {
+      result.claims[0].text = "Class I (Level A)";
+      result.claims.push({...result.claims[0],text:"Class IIb (Level C)"});
+    }
     if (questions.length === 1 && result.status === "answered") {
       if (url.includes("reading-")) {
         await pause(85);
@@ -343,6 +347,13 @@ $(".compose button").click();
 await pause(130);
 assert.equal(questions.length, 2);
 assert($(".visualAid .openOriginal"));
+assert(![...w.document.querySelectorAll(".pair")].at(-1).querySelector(".statement"));
+$(".visualAid").closest(".pair").querySelector(".switchView").click();
+await pause(45);
+assert(!$(".visualAid"));
+[...w.document.querySelectorAll(".switchView")].at(-1).click();
+await pause(45);
+assert($(".visualAid"));
 $(".visualAid .openOriginal").click();
 assert($("#image").src.endsWith("/result/2/p1"));
 $("#viewer .x").click();
@@ -423,6 +434,14 @@ assert.equal(questions.at(-1).localTurns[0].question,"Was kannst du?");
 assert.equal(questions.at(-1).parent,undefined);
 assert($(".chatStream").textContent.includes("Wie unterscheiden sich zwei Messverfahren?"));
 assert($(".cite"));
+$(".newChat").click();await pause(50);
+type("Visualize the recommendation classes");await pause(40);
+$(".compose button").click();await pause(350);
+assert(!$(".statement"));
+assert.equal($(".aidTags b").textContent,"Class I");
+$(".aidNav button:last-child").click();await pause(40);
+assert.equal($(".aidTags b").textContent,"Class IIb");
+assert($(".openOriginal"));
 w.close();
 console.log(
   "Chat, live tools, original pages, follow-ups, sidebar and deletion passed",

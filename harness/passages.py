@@ -15,6 +15,11 @@ GUIDE = """
   or reformat a table. For a purely visual finding use an empty quote. In why, describe in one short
   sentence in the user's language what this passage contributes to this claim.
   Do not add any new facts, recommendations or private reasoning.
+- For an explicit visualization request, write for interactive cards. Use one
+  short, self-contained statement per card, with the key distinction first.
+  Keep all necessary conditions, exceptions, units and uncertainty in that same
+  statement. Prefer two parallel statements for a comparison. The interface
+  provides the page links. Do not write an introduction, recap or diagram code.
 - Usually omit visual. Only if a patient would benefit from seeing a difficult
   contrast or a multi-part explanation alongside the original pages, you may
   add the optional top-level key "visual" to an answered object. Its only allowed
