@@ -30,9 +30,7 @@ To run the assistant with your own vision and tool-calling model, use [Docker De
 | [04 CardioCite](04_cardiocite/) | Model selection, harness, tools, audience skills and context experiments |
 | [05 Evaluation](05_evaluation/) | Answer records, scoring, paired analyses, errors and figure data |
 
-The [original split](02_benchmark_construction/question_set/) contains 102 development and 114 test formulations. The [repeated evaluation](05_evaluation/correctness/s1_inputs/audit.json) excludes one test pair. Of the 112 remaining questions, 92 have reference pages and 20 probe evidence gaps. Retrieval metrics require a reference page. Correctness includes both groups. The archived decisions yield 108/112 for Qwen4 and 111/112 for Astra. These results describe a reused test set. Page overlap alone cannot establish clinical correctness.
-
-See the [study sequence](docs/study.md), [protocol amendments](protocols/DEVIATIONS.md), [record inventory](RECORDS.md) and [figure data](05_evaluation/figures/). Difficulty predictions extrapolate a review selection and should be treated as exploratory.
+See the [study guide](docs/study.md), [record inventory](RECORDS.md) and [figure data](05_evaluation/figures/).
 
 ## Reuse and citation
 

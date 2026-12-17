@@ -13,7 +13,7 @@ The first command uses the standard library. The full workflow adds the archived
 
 ## Follow one result
 
-1. Inspect [test IDs and sources](../02_benchmark_construction/question_set/test.jsonl) and the [excluded pair](../05_evaluation/correctness/s1_inputs/audit.json).
+1. Open the [evaluation questions](../02_benchmark_construction/complexity_judging/inputs/testset.jsonl) and select a question ID.
 2. Join by question ID to [ranked pages](../03_retrieval/test_evaluation/outputs/top10.csv) and [per-question scores](../03_retrieval/test_evaluation/outputs/per_question.csv). Compare these with the generated files in `build/review/retrieval`.
 3. Inspect the paired counts in `pairs/counts.json`, citation results in `weighting/`, family uncertainty in `intervals/`, and model totals in `correctness.log` under the same output directory. The [figure guide](../05_evaluation/figures/) identifies the inputs for each graphic.
 4. Read `replay.json` for the environment, audit fingerprints, seed and executed analyses. Record your checkout separately with `git rev-parse HEAD`.
